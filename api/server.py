@@ -18,7 +18,7 @@ from api.tts import router as tts_router
 
 SERVICE_INDEX = {
     "service": "sntiq-api",
-    "operator": "SNTIQ n.e.V. — https://sntiq.com",
+    "operator": "SNTIQ — https://sntiq.com",
     "services": {
         "taper": {
             "status": "live",
@@ -150,8 +150,11 @@ INDEX_HTML = """<!doctype html>
     font-size: 0.85rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 18px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 1.25rem;
   }
+  footer .operator { flex-basis: 100%; text-align: center; }
   @media (max-width: 480px) {
     main { padding: 40px 18px 32px; }
     header h1 { font-size: 1.45rem; }
@@ -227,7 +230,7 @@ INDEX_HTML = """<!doctype html>
   </section>
 
   <footer>
-    <span><a href="https://sntiq.com">SNTIQ n.e.V.</a></span>
+    <span class="operator"><a href="https://sntiq.com">SNTIQ</a></span>
     <span>Public API · rate-limited</span>
     <span><a href="mailto:contact@sntiq.com">contact@sntiq.com</a></span>
   </footer>
