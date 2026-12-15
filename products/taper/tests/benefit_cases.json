@@ -1,0 +1,3727 @@
+[
+ {
+  "id": "01-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=01001000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Flensburg, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=01001000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Flensburg - Grundsicherung außerhalb von Einrichtungen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=01001000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Flensburg - Grundsicherung außerhalb von Einrichtungen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=01001000&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Stadt Flensburg - Fachbereich Einwohnerservice, Schutz und Ordnung - Bürgerbüro",
+    "Stadt Flensburg - Fachbereich Einwohnerservice, Schutz und Ordnung - Einwanderungsbüro - Immigration Office"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=01001000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für Zuwanderung und Flüchtlinge Schleswig-Holstein",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "01-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=01051001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Dithmarschen",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=01051001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Kreis Dithmarschen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=01051001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Kreis Dithmarschen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=01051001&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Kreis Dithmarschen",
+    "Kreis Dithmarschen - Fachdienst 110 - Soziale Teilhabe - Standorte: Heide & Brunsbüttel",
+    "Kreis Dithmarschen - Fachdienst 121 - Wirtschaftliche Jugendhilfe"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "01-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=01051001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für Zuwanderung und Flüchtlinge Schleswig-Holstein",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "02-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=02000000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter team.arbeit.hamburg - Standort Altona",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "02-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=02000000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Altona - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Bergedorf - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "02-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=02000000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Altona - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Bergedorf - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "02-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=02000000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Amt für Migration - Leistungen für Asylbewerber Referat M43",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "02-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=02000000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Amt für Migration - Leistungen für Asylbewerber Referat M43",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "03-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=03101000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Braunschweig, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=03101000&kind=sgb12_kap4",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=03101000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Niedersächsisches Ministerium für Soziales, Arbeit, Gesundheit und Gleichstellung",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=03101000&kind=asylblg_grund",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Niedersächsisches Ministerium für Inneres, Sport und Digitalisierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=03101000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesaufnahmebehörde Niedersachsen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "03-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=03151001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Gifhorn",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=03151001&kind=sgb12_kap4",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=03151001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Niedersächsisches Ministerium für Soziales, Arbeit, Gesundheit und Gleichstellung",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=03151001&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landkreis Gifhorn - 3 - Ordnung, Verkehr und VeterinÃ¤rwesen - 3.2 - Allgemeine Hoheitsangelegenheiten, Asylbewerberleistungsstelle - Asylbewerberleistungsstelle",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Niedersächsisches Ministerium für Inneres, Sport und Digitalisierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "03-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=03151001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesaufnahmebehörde Niedersachsen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "04-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=04011000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Bremen, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=04011000&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Die Senatorin für Arbeit, Soziales, Jugend und Integration",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=04011000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=04011000&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=04011000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Die Senatorin für Arbeit, Soziales, Jugend und Integration",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "04-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=04012000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Bremerhaven, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=04012000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Die Senatorin für Arbeit, Soziales, Jugend und Integration",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=04012000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=04012000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Sozialamt/Hilfe für Asylbewerber und Bürgerkriegsflüchtlinge",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "04-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=04012000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Die Senatorin für Arbeit, Soziales, Jugend und Integration",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "05-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=05111000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Düsseldorf, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=05111000&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Bezirksregierung Düsseldorf",
+     [
+      "Fachaufsicht"
+     ]
+    ],
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=05111000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=05111000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt Düsseldorf",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Bezirksregierung Düsseldorf",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=05111000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Bezirksregierung Düsseldorf",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "05-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=05154004&kind=sgb2_traeger",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Jobcenter - Leistungsgewährung",
+    "Stadt Kevelaer - Abteilung 4.2 - Jobcenter",
+    "Stadt Rees - Fachbereich 5 - Arbeit und Soziales"
+   ],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=05154004&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Bezirksregierung Düsseldorf",
+     [
+      "Fachaufsicht"
+     ]
+    ],
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=05154004&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=05154004&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "05-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=05154004&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Bezirksregierung Düsseldorf",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "06-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=06411000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Darmstadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=06411000&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=06411000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=06411000&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Amt für Soziales und Prävention, Abteilung Existenzsicherung SGB XII",
+    "Amt für Soziales und Prävention, Abteilung Unterbringungsmanagement und soziale Hilfen für Geflüchtete und Wohnungslose"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=06411000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierungspräsidium Gießen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "06-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=06431001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Kreisverwaltung Bergstraße - Eigenbetrieb Neue Wege Kreis Bergstraße -Kommunales Jobcenter-",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=06431001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Kreisverwaltung Bergstraße - Grundsicherung / Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=06431001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Kreisverwaltung Bergstraße - Grundsicherung / Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=06431001&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Kreisverwaltung Bergstraße - Team Flüchtlinge und Aussiedler",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "06-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=06431001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierungspräsidium Gießen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "07-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=07111000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Stadt Koblenz - Jobcenter Stadt Koblenz",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=07111000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Koblenz - Existenzsichernde Leistungen (Sozialamt)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Frauen, Familie und Jugend des Landes Rheinland-Pfalz",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=07111000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Koblenz - Existenzsichernde Leistungen (Sozialamt)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Aufsichts- und Dienstleistungsdirektion (ADD)",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=07111000&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Stadt Koblenz",
+    "Stadt Koblenz - Existenzsichernde Leistungen (Sozialamt)"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Aufsichts- und Dienstleistungsdirektion (ADD)",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=07111000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Aufsichts- und Dienstleistungsdirektion (ADD)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "07-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=07131001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Ahrweiler",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=07131001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Verbandsgemeinde Adenau - 3 - Ordnung, Soziales und Schulen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Frauen, Familie und Jugend des Landes Rheinland-Pfalz",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=07131001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Verbandsgemeinde Adenau - 3 - Ordnung, Soziales und Schulen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Aufsichts- und Dienstleistungsdirektion (ADD)",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=07131001&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Kreisverwaltung Ahrweiler - Abteilung 3.1 - Ordnungsangelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Aufsichts- und Dienstleistungsdirektion (ADD)",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "07-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=07131001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Aufsichts- und Dienstleistungsdirektion (ADD)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "08-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=08111000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Stuttgart",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=08111000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Arbeit und Gesundheit Baden-Württemberg",
+     [
+      "Fachaufsicht"
+     ]
+    ],
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=08111000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Arbeit und Gesundheit Baden-Württemberg",
+     [
+      "Rechtsaufsicht"
+     ]
+    ],
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=08111000&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Amt für Soziales und Teilhabe, Abteilung Sozialleistungen, Leistungen nach dem Asylbewerberleistungsgesetz (AsylbLG)",
+    "Stadt Stuttgart"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=08111000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierungspräsidium Stuttgart",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium der Justiz und für Migration Baden-Württemberg",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "08-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=08115001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Landkreis Böblingen - Regionales Jobcenter Sindelfingen",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=08115001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Soziale Hilfen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Arbeit und Gesundheit Baden-Württemberg",
+     [
+      "Fachaufsicht"
+     ]
+    ],
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=08115001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Soziale Hilfen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Soziales, Arbeit und Gesundheit Baden-Württemberg",
+     [
+      "Rechtsaufsicht"
+     ]
+    ],
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=08115001&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Landratsamt Böblingen",
+    "Migration und Flüchtlinge"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Stuttgart",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "08-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=08115001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierungspräsidium Stuttgart",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium der Justiz und für Migration Baden-Württemberg",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "09-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=09161000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Stadt Ingolstadt - Jobcenter Ingolstadt",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=09161000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Ingolstadt - Amt für Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=09161000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Ingolstadt - Amt für Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=09161000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Stadt Ingolstadt - Flucht und Integration - Asylbewerberleistungen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=09161000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierung von Oberbayern",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "09-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=09171111&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Altötting",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=09171111&kind=sgb12_kap4",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Landratsamt Altötting - Fachbereich Hilfen nach dem SGB XII (Sozialhilfe)",
+    "Landratsamt Altötting - Sg. 35 - Besondere Soziale Angelegenheiten"
+   ],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=09171111&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Landratsamt Altötting - Fachbereich Hilfen nach dem SGB XII (Sozialhilfe)",
+    "Landratsamt Altötting - Sg. 35 - Besondere Soziale Angelegenheiten"
+   ],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=09171111&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landratsamt Altötting - Fachbereich Asylbewerberleistungen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "09-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=09171111&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierung von Oberbayern",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "10-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=10041100&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Regionalverband Saarbrücken",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=10041100&kind=sgb12_kap4",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=10041100&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=10041100&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=10041100&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesverwaltungsamt des Saarlandes",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "10-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=10042111&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Landkreis Merzig-Wadern - Jobcenter Merzig-Wadern",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=10042111&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landkreis Merzig-Wadern - Dezernat 3 - Amt für soziale Angelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=10042111&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landkreis Merzig-Wadern - Dezernat 3 - Amt für soziale Angelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=10042111&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "10-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=10042111&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesverwaltungsamt des Saarlandes",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "11-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=11000000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Jobcenter Charlottenburg-Wilmersdorf",
+    "Jobcenter Friedrichshain-Kreuzberg",
+    "Jobcenter Lichtenberg",
+    "Jobcenter Marzahn-Hellersdorf",
+    "Jobcenter Mitte",
+    "Jobcenter Neukölln",
+    "Jobcenter Pankow",
+    "Jobcenter Reinickendorf",
+    "Jobcenter Spandau",
+    "Jobcenter Steglitz-Zehlendorf",
+    "Jobcenter Tempelhof-Schöneberg",
+    "Jobcenter Treptow-Köpenick"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "11-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=11000000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Bezirksaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "11-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=11000000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Bezirksaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "11-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=11000000&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales",
+    "Landesamt für Flüchtlingsangelegenheiten und Unterbringung (LFU) Berlin"
+   ],
+   "needs": [
+    "address",
+    "status"
+   ],
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "11-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=11000000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für Flüchtlingsangelegenheiten und Unterbringung (LFU) Berlin",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "12-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=12051000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Brandenburg an der Havel, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=12051000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=12051000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=12051000&kind=asylblg_grund",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Sonderaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=12051000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Zentrale Ausländerbehörde des Landes Brandenburg",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "12-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=12060005&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Barnim",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=12060005&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landkreis Barnim - Landrat - Dezernat für Jugend, Gesundheit und Soziales - Grundsicherungsamt - Monetäre Hilfen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=12060005&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landkreis Barnim - Landrat - Dezernat für Jugend, Gesundheit und Soziales - Grundsicherungsamt - Monetäre Hilfen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=12060005&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landkreis Barnim - Landrat - Dezernat für Jugend, Gesundheit und Soziales - Grundsicherungsamt - Ausländerbetreuung",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+     [
+      "Sonderaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "12-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=12060005&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Zentrale Ausländerbehörde des Landes Brandenburg",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "13-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=13003000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Rostock, Hansestadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=13003000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=13003000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=13003000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Amt für Soziales und Teilhabe | Sachgebiet Leistungen Asyl",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=13003000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern - Amt für Migration und Flüchtlingsangelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "13-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=13071001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Mecklenburgische Seenplatte",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=13071001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landkreis Mecklenburgische Seenplatte - Sozialamt / Grundsicherung / Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=13071001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landkreis Mecklenburgische Seenplatte - Sozialamt / Grundsicherung / Hilfe zum Lebensunterhalt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=13071001&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landkreis Mecklenburgische Seenplatte - Sozialamt / Asylbewerberleistung",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "13-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=13071001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern - Amt für Migration und Flüchtlingsangelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "14-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=14511000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Chemnitz",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=14511000&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Sächsisches Staatsministerium für Soziales, Gesundheit und Gesellschaftlichen Zusammenhalt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=14511000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Landesdirektion Sachsen",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=14511000&kind=asylblg_grund",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Landesdirektion Sachsen",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=14511000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesdirektion Sachsen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "14-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=14521010&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "34000 Jobcenter Erzgebirgskreis",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=14521010&kind=sgb12_kap4",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Sächsisches Staatsministerium für Soziales, Gesundheit und Gesellschaftlichen Zusammenhalt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=14521010&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Landesdirektion Sachsen",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=14521010&kind=asylblg_grund",
+  "expect": {
+   "status": "partial",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Landesdirektion Sachsen",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "14-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=14521010&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesdirektion Sachsen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "15-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=15001000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Dessau-Roßlau",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=15001000&kind=sgb12_kap4",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=15001000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=15001000&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=15001000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=15081026&kind=sgb2_traeger",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Gardelegen",
+    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Klötze",
+    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Salzwedel"
+   ],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=15081026&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Altmarkkreis Salzwedel - Dezernat III - Sozialamt - Sachgebiet Hilfe in besonderen Lebenslagen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=15081026&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Altmarkkreis Salzwedel - Dezernat III - Sozialamt - Sachgebiet Hilfe in besonderen Lebenslagen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=15081026&kind=asylblg_grund",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Altmarkkreis Salzwedel - Dezernat II - Ordnungsamt - Sachgebiet Ausländer- und Asylrecht",
+    "Altmarkkreis Salzwedel - Dezernat III - Sozialamt - Sachgebiet SGB XII Asylbewerberleistungsgesetz"
+   ],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "15-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=15081026&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-stadt-sgb2_traeger",
+  "url": "/resolve/authority?ags=16051000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Erfurt, Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-stadt-sgb12_kap4",
+  "url": "/resolve/authority?ags=16051000&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landeshauptstadt Erfurt, Stadtverwaltung - Soziales, Bildung und Jugend - Amt für Soziales - Leistung I (Wohnungsnotfallhilfe, Schwerbehindertenfeststellung, Migration, Leistungen nach SGB XII) - Leistungen innerhalb SGB XII (Grundsicherung, HLU, Sinnesbehindertengeld etc.)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Thüringer Landesverwaltungsamt",
+     [
+      "Rechts- und Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-stadt-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=16051000&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landeshauptstadt Erfurt, Stadtverwaltung - Soziales, Bildung und Jugend - Amt für Soziales - Leistung I (Wohnungsnotfallhilfe, Schwerbehindertenfeststellung, Migration, Leistungen nach SGB XII) - Leistungen innerhalb SGB XII (Grundsicherung, HLU, Sinnesbehindertengeld etc.)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Thüringer Landesverwaltungsamt",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-stadt-asylblg_grund",
+  "url": "/resolve/authority?ags=16051000&kind=asylblg_grund",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt Erfurt, Stadtverwaltung - Sicherheit, Bürgerservice und Gesundheit - Bürgeramt - Bürgerservice - Ausländerbehörde - Asylangelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-stadt-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=16051000&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Thüringer Landesverwaltungsamt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "16-kreis-sgb2_traeger",
+  "url": "/resolve/authority?ags=16061001&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Landratsamt Landkreis Eichsfeld - Grundsicherungsamt - Jobcenter",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-kreis-sgb12_kap4",
+  "url": "/resolve/authority?ags=16061001&kind=sgb12_kap4",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landratsamt Landkreis Eichsfeld - Sozialamt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Thüringer Landesverwaltungsamt",
+     [
+      "Rechts- und Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-kreis-sgb12_kap3_ortlich",
+  "url": "/resolve/authority?ags=16061001&kind=sgb12_kap3_ortlich",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landratsamt Landkreis Eichsfeld - Sozialamt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Thüringer Landesverwaltungsamt",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-kreis-asylblg_grund",
+  "url": "/resolve/authority?ags=16061001&kind=asylblg_grund",
+  "expect": {
+   "status": "not_found_in_searched_scope",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "16-kreis-asylblg_behoerde-aufnahme",
+  "url": "/resolve/authority?ags=16061001&kind=asylblg_behoerde&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Thüringer Landesverwaltungsamt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "edge-month-35",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=duldung&months_of_stay=35&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-month-36",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=duldung&months_of_stay=36&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_analog",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-analog-36"
+   ]
+  }
+ },
+ {
+  "id": "edge-month-missing-same-office",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=duldung&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-facility-missing",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=duldung",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Landeshauptstadt München",
+    "Regierung von Oberbayern"
+   ],
+   "needs": [
+    "facility"
+   ],
+   "supervisory": [],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-recognised-same-month",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=recognised&status_since=2026-10-15&as_of=2026-10-31&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-recognised-next-month-ewf",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=recognised&status_since=2026-10-15&as_of=2026-11-01&ewf=true",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter München",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-rechtskreiswechsel",
+    "existenz-ewf"
+   ]
+  }
+ },
+ {
+  "id": "edge-recognised-next-month-not-ewf",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=recognised&status_since=2026-10-15&as_of=2026-11-01&ewf=false&benefit_chapter=4&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-rechtskreiswechsel",
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "edge-recognised-no-date",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=recognised&facility=none",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Jobcenter München",
+    "Landeshauptstadt München"
+   ],
+   "needs": [
+    "ewf",
+    "status_since"
+   ],
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-ukraine-title-zkt",
+  "url": "/resolve/authority?ags=06435010&kind=asylblg_behoerde&status=residence_title_24&status_since=2026-03-02&as_of=2026-12-02&ewf=true",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Main-Kinzig-Kreis - Kommunales Center für Arbeit (KCA) Jobcenter - Anstalt des öffentlichen Rechts des Main-Kinzig-Kreises - Kommunales Center für Arbeit (KCA) Jobcenter - Anstalt des öffentlichen Rechts des Main-Kinzig-Kreises - Region Gelnhausen",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-rechtskreiswechsel",
+    "existenz-ewf"
+   ]
+  }
+ },
+ {
+  "id": "edge-age-limit",
+  "url": "/resolve/authority?ags=09162000&kind=sgb2_traeger&age_limit_reached=true&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "existenz-age-limit"
+   ]
+  }
+ },
+ {
+  "id": "edge-age-limit-zkt-kreis",
+  "url": "/resolve/authority?ags=06435010&kind=sgb2_traeger&age_limit_reached=true&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Main-Kinzig-Kreis - Sozialamt - Amt für soziale Teilhabe und Förderung - Existenzsicherung",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierungspräsidium Darmstadt",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-age-limit"
+   ]
+  }
+ },
+ {
+  "id": "edge-sgb2-duldung",
+  "url": "/resolve/authority?ags=09162000&kind=sgb2_traeger&status=duldung&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-asylblg-status",
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-zkt-kreis",
+  "url": "/resolve/authority?ags=06435010&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Main-Kinzig-Kreis - Kommunales Center für Arbeit (KCA) Jobcenter - Anstalt des öffentlichen Rechts des Main-Kinzig-Kreises - Kommunales Center für Arbeit (KCA) Jobcenter - Anstalt des öffentlichen Rechts des Main-Kinzig-Kreises - Region Gelnhausen",
+   "legal_form": "zkT",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-hanau-ge",
+  "url": "/resolve/authority?ags=06435014&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Hanau, Brüder-Grimm-Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-eu-excluded",
+  "url": "/resolve/authority?ags=09162000&kind=sgb2_traeger&status=eu_excluded",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-eu-excluded"
+   ]
+  }
+ },
+ {
+  "id": "edge-sozialamt-chapter-7-by",
+  "url": "/resolve/authority?ags=09162000&kind=sozialamt&benefit_chapter=7",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_ueberortlich",
+   "resolved": "Bezirk Oberbayern",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-5-9"
+   ]
+  }
+ },
+ {
+  "id": "edge-sozialamt-no-facts-legacy",
+  "url": "/resolve/authority?ags=09162000&kind=sozialamt",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": null,
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-sozialamt-ewf-to-jobcenter",
+  "url": "/resolve/authority?ags=09162000&kind=sozialamt&ewf=true",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter München",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "existenz-ewf"
+   ]
+  }
+ },
+ {
+  "id": "edge-reception-by",
+  "url": "/resolve/authority?ags=09162000&kind=asylblg_behoerde&status=asylum_seeker&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierung von Oberbayern",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "edge-reception-nw",
+  "url": "/resolve/authority?ags=05315000&kind=asylblg_behoerde&status=asylum_seeker&facility=land_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Bezirksregierung Köln",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-land-reception"
+   ]
+  }
+ },
+ {
+  "id": "edge-reception-bw",
+  "url": "/resolve/authority?ags=08311000&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Regierungspräsidium Freiburg",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium der Justiz und für Migration Baden-Württemberg",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-berlin-sgb2-districts",
+  "url": "/resolve/authority?ags=11000000&kind=sgb2_traeger",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Jobcenter Charlottenburg-Wilmersdorf",
+    "Jobcenter Friedrichshain-Kreuzberg",
+    "Jobcenter Lichtenberg",
+    "Jobcenter Marzahn-Hellersdorf",
+    "Jobcenter Mitte",
+    "Jobcenter Neukölln",
+    "Jobcenter Pankow",
+    "Jobcenter Reinickendorf",
+    "Jobcenter Spandau",
+    "Jobcenter Steglitz-Zehlendorf",
+    "Jobcenter Tempelhof-Schöneberg",
+    "Jobcenter Treptow-Köpenick"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-berlin-laf",
+  "url": "/resolve/authority?ags=11000000&kind=asylblg_behoerde&status=asylum_seeker&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landesamt für Flüchtlingsangelegenheiten und Unterbringung (LFU) Berlin",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-hamburg-kap4",
+  "url": "/resolve/authority?ags=02000000&kind=sozialamt&benefit_chapter=4&facility=none",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Altona - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Bergedorf - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": [
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "edge-hamburg-asyl",
+  "url": "/resolve/authority?ags=02000000&kind=asylblg_behoerde&status=duldung&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Amt für Migration - Leistungen für Asylbewerber Referat M43",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "edge-as-of-before-register",
+  "url": "/resolve/authority?ags=09162000&kind=sgb12_kap4&as_of=2020-01-01",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landeshauptstadt München",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-court-kind-facts",
+  "url": "/resolve/authority?ags=09162000&kind=auslaenderbehoerde&status=duldung",
+  "expect": {
+   "status": "invalid_argument",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-legacy-temporal",
+  "url": "/resolve/authority?ags=09162000&kind=auslaenderbehoerde&as_of=2026-01-01",
+  "expect": {
+   "status": "unsupported_temporal_request",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "edge-bad-value",
+  "url": "/resolve/authority?ags=09162000&kind=sgb2_traeger&months_of_stay=-1",
+  "expect": {
+   "status": "invalid_argument",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-berlin-plz-one-bezirk",
+  "url": "/resolve/authority?ags=11000000&kind=sozialamt&benefit_chapter=4&plz=10115&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Bezirksamt Mitte von Berlin - Amt für Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Bezirksaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-plz-ambiguous",
+  "url": "/resolve/authority?ags=11000000&kind=sgb12_kap4&plz=10178&facility=none",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Bezirksaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-street-decides",
+  "url": "/resolve/authority?ags=11000000&kind=sgb12_kap4&plz=10178&street=Karl-Liebknecht-Str.&house_number=8&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Bezirksamt Mitte von Berlin - Amt für Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Bezirksaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-jobcenter-plz",
+  "url": "/resolve/authority?ags=11000000&kind=sgb2_traeger&plz=12043",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb2_traeger",
+   "resolved": "Jobcenter Neukölln",
+   "legal_form": "gE",
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "existenz-ewf"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-wohngeld-plz",
+  "url": "/resolve/authority?ags=11000000&kind=wohngeldstelle&plz=13353",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "wohngeldstelle",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Wohnungsamt",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Wohnungsamt",
+    "Bezirksamt Lichtenberg von Berlin - Wohnungsamt",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Bürgerdienste / Fachbereich Wohnen",
+    "Bezirksamt Mitte von Berlin - Wohnungsamt - Wohngeldstelle",
+    "Bezirksamt Neukölln von Berlin - Wohnungsamt",
+    "Bezirksamt Pankow von Berlin - Wohnungsamt",
+    "Bezirksamt Reinickendorf von Berlin - Fachbereich Wohnen",
+    "Bezirksamt Spandau von Berlin - Fachbereich Wohnen",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Wohnungsamt",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Fachbereich Wohnen",
+    "Bezirksamt Treptow-Köpenick von Berlin - Wohnungsamt"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": [
+    "wohngeld-office"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-duldung-bezirk",
+  "url": "/resolve/authority?ags=11000000&kind=asylblg_behoerde&status=duldung&facility=kommunale_unterkunft&months_of_stay=12&plz=13353",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "asylblg_grund",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "b-berlin-lfu",
+  "url": "/resolve/authority?ags=11000000&kind=asylblg_behoerde&status=asylum_seeker&facility=kommunale_unterkunft",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landesamt für Flüchtlingsangelegenheiten und Unterbringung (LFU) Berlin",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Senatsverwaltung für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung",
+     [
+      "Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "asylblg-grund"
+   ]
+  }
+ },
+ {
+  "id": "b-hamburg-street-decides",
+  "url": "/resolve/authority?ags=02000000&kind=sgb12_kap4&plz=22767&street=Alte%20K%C3%B6nigstra%C3%9Fe&house_number=29&facility=none",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Bezirksamt Altona - Fachamt Grundsicherung und Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "existenz-chapter-4"
+   ]
+  }
+ },
+ {
+  "id": "b-hamburg-wohngeld-central",
+  "url": "/resolve/authority?ags=02000000&kind=wohngeldstelle",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": null,
+   "resolved": "Wohngeld Zentrale Poststelle (für alle Hamburger Bezirksämter)",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-by-pflege-bezirk",
+  "url": "/resolve/authority?ags=09162000&kind=sozialamt&benefit_chapter=7",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_ueberortlich",
+   "resolved": "Bezirk Oberbayern",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Regierung von Oberbayern",
+     [
+      "Rechtsaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-5-9"
+   ]
+  }
+ },
+ {
+  "id": "b-nw-stationaer-lvr",
+  "url": "/resolve/authority?ags=05111000&kind=sozialamt&benefit_chapter=8&facility=stationaer",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_ueberortlich",
+   "resolved": "Landschaftsverband Rheinland",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Rechts- und Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-5-9"
+   ]
+  }
+ },
+ {
+  "id": "b-nw-chapter8-needs-facility",
+  "url": "/resolve/authority?ags=05111000&kind=sozialamt&benefit_chapter=8",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_ueberortlich",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Landschaftsverband Rheinland"
+   ],
+   "needs": [
+    "facility"
+   ],
+   "supervisory": [
+    [
+     "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
+     [
+      "Rechts- und Fachaufsicht"
+     ]
+    ]
+   ],
+   "rules": [
+    "existenz-chapter-5-9"
+   ]
+  }
+ },
+ {
+  "id": "b-reception-sh",
+  "url": "/resolve/authority?ags=01001000&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für Zuwanderung und Flüchtlinge Schleswig-Holstein",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-sl",
+  "url": "/resolve/authority?ags=10041100&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesverwaltungsamt des Saarlandes",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-mv",
+  "url": "/resolve/authority?ags=13003000&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern - Amt für Migration und Flüchtlingsangelegenheiten",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-bb",
+  "url": "/resolve/authority?ags=12067124&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Zentrale Ausländerbehörde des Landes Brandenburg",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-ni",
+  "url": "/resolve/authority?ags=03101000&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landesaufnahmebehörde Niedersachsen",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-hb",
+  "url": "/resolve/authority?ags=04011000&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Die Senatorin für Arbeit, Soziales, Jugend und Integration",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-reception-st-halberstadt",
+  "url": "/resolve/authority?ags=15085135&kind=asylblg_aufnahme",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "asylblg_aufnahme",
+   "resolved": "Landkreis Harz - Sozialamt, Außenstelle ZASt",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-wohngeld-pvog-fulda",
+  "url": "/resolve/authority?ags=06631009&kind=wohngeldstelle",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": null,
+   "resolved": "Kreisverwaltung Fulda - Sachgebiet Wohngeld, Ausbildungsförderung",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "b-bad-plz",
+  "url": "/resolve/authority?ags=11000000&kind=sgb12_kap4&plz=1017",
+  "expect": {
+   "status": "invalid_argument",
+   "resolved_kind": null,
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ }
+]

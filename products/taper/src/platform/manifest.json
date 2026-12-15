@@ -1,0 +1,11 @@
+{
+ "css_href": "/assets/sntiq-api.8b3a03c8bb.css",
+ "js_href": "/assets/sntiq-api.8b3a03c8bb.js",
+ "fonts": [
+  "IBMPlexMono-Regular-cyrillic.woff2",
+  "IBMPlexMono-Regular-latin.woff2",
+  "InterVariable-Italic.woff2",
+  "InterVariable.woff2"
+ ],
+ "facts_placeholder": "@@TAPER_FACTS@@"
+}

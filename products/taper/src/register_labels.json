@@ -1,0 +1,187 @@
+{
+  "abbreviations": [
+    [
+      "bverfg",
+      "bundesverfassungsgericht"
+    ],
+    [
+      "bgh",
+      "bundesgerichtshof"
+    ],
+    [
+      "bverwg",
+      "bundesverwaltungsgericht"
+    ],
+    [
+      "bfh",
+      "bundesfinanzhof"
+    ],
+    [
+      "bag",
+      "bundesarbeitsgericht"
+    ],
+    [
+      "bsg",
+      "bundessozialgericht"
+    ],
+    [
+      "bpatg",
+      "bundespatentgericht"
+    ],
+    [
+      "bayobl g",
+      "bayerisches oberstes landesgericht"
+    ],
+    [
+      "bayoblg",
+      "bayerisches oberstes landesgericht"
+    ],
+    [
+      "bayvgh",
+      "bayerischer verwaltungsgerichtshof"
+    ],
+    [
+      "kg",
+      "kammergericht"
+    ],
+    [
+      "ag",
+      "amtsgericht"
+    ],
+    [
+      "lg",
+      "landgericht"
+    ],
+    [
+      "olg",
+      "oberlandesgericht"
+    ],
+    [
+      "vg",
+      "verwaltungsgericht"
+    ],
+    [
+      "ovg",
+      "oberverwaltungsgericht"
+    ],
+    [
+      "vgh",
+      "verwaltungsgerichtshof"
+    ],
+    [
+      "sg",
+      "sozialgericht"
+    ],
+    [
+      "lsg",
+      "landessozialgericht"
+    ],
+    [
+      "arbg",
+      "arbeitsgericht"
+    ],
+    [
+      "lag",
+      "landesarbeitsgericht"
+    ],
+    [
+      "fg",
+      "finanzgericht"
+    ]
+  ],
+  "mapping_fields": [
+    "court_id",
+    "jurisdiction",
+    "official_name",
+    "xjustiz_id",
+    "ecli_court_code",
+    "ecli_basis",
+    "kind",
+    "level",
+    "land_code",
+    "status",
+    "unit_type",
+    "parent_court_id",
+    "source",
+    "observed_on"
+  ],
+  "registers": {
+    "justizadressen": {
+      "name": "Orts- und Gerichtsverzeichnis der Justiz (justizadressen.nrw.de)",
+      "url": "https://www.justizadressen.nrw.de/de/justiz/gericht"
+    },
+    "pvog": {
+      "name": "Portalverbund Online-Gateway (PVOG) Suchdienst: Zuständigkeitsfinder",
+      "url": "https://pvog.fitko.net/suchdienst/api"
+    },
+    "ba": {
+      "name": "Bundesagentur für Arbeit: Gebietsstruktur der Grundsicherungsträger",
+      "url": "https://statistik.arbeitsagentur.de/"
+    },
+    "bayernportal": {
+      "name": "BayernPortal: Behördenwegweiser und Organigramme",
+      "url": "https://www.bayernportal.de/"
+    },
+    "override": {
+      "name": "Taper curated correction (pipeline/overrides)",
+      "url": null
+    }
+  },
+  "derivations": {
+    "asylblg_title_filter": "PVOG named several offices for the AsylbLG probe service; this office was kept by unit-title patterns (heuristic).",
+    "asylblg_title_filter_higher_level": "Ranked as a higher-level body by unit-title patterns (heuristic); shown as supervisory, never as the primary answer.",
+    "ba_traeger_area_inherited_by_office": "The Kreis-level area is inherited from the BA Träger assignment of a Kreis with a single Träger (inference).",
+    "bayernportal_department_name_classification": "The office type was classified from the department name and the area from the organigram root (heuristic); it replaced the generic PVOG answer for this Kreis.",
+    "office_identity_merged_by_name": "A PVOG office and a BayernPortal unit with the same normalized name were merged into one node (identity heuristic).",
+    "benefit_kind_from_register_office": "The office of this benefit kind is the register's office of the legacy kind (Sozialamt / AsylbLG authority) at this place, because the Land law named in legal_basis assigns the benefit to that body (inference; the register does not state the benefit).",
+    "sgb2_traeger_from_ba_register": "The Jobcenter of the BA register's Träger for this Kreis, typed gE or zkT by the BA register (cross-checked with the KomtrZV list of both research runs).",
+    "sgb2_traeger_from_register_office": "No BA Kreis assignment names an office here; the register's Jobcenter office of this place is used (inference).",
+    "sgb2_traeger_offices_of_ba_traeger": "No register office covers this Gemeinde; every office that carries the BA Trägernummer of its Kreis is listed (inference; the Träger itself is certain)."
+  },
+  "court_kinds": [
+    "amtsgericht",
+    "arbeitsgericht",
+    "bundesgericht",
+    "eu_court",
+    "finanzgericht",
+    "generalstaatsanwaltschaft",
+    "landesarbeitsgericht",
+    "landessozialgericht",
+    "landgericht",
+    "oberlandesgericht",
+    "oberstes_landesgericht",
+    "oberverwaltungsgericht",
+    "sozialgericht",
+    "staatsanwaltschaft",
+    "verfassungsgericht",
+    "verwaltungsgericht"
+  ],
+  "edge_basis": {
+    "appeal": [
+      "derived_from_register_chain_adjacency",
+      "Next instance in an observed register chain; not proof that an appeal is available."
+    ],
+    "parent": [
+      "organigram_or_register_hierarchy",
+      "Organisational parent; not a statement of competence."
+    ],
+    "supervision": [
+      "pvog_title_heuristic",
+      "Higher-level body inferred from unit titles."
+    ]
+  },
+  "court_unresolved": {
+    "case_specific_applicability": {
+      "code": "case_specific_applicability",
+      "text": "The register maps the place and matter category to this chain. Competence for a concrete case can depend on facts not checked here (e.g. agreed or special jurisdiction, place of performance or of the act)."
+    },
+    "first_instance_by_value_or_assignment": {
+      "code": "first_instance_by_value_or_assignment",
+      "text": "Whether the Amtsgericht or the Landgericht decides in first instance depends on the value in dispute or a special assignment (§§ 23, 71 GVG); the register lists the instance sequence, not the case value."
+    },
+    "appeal_availability_not_assessed": {
+      "code": "appeal_availability_not_assessed",
+      "text": "Listed as a higher instance of the register chain. Whether an appeal is available, admissible and in time depends on procedure, decision type, value or leave and statutory exceptions; adjacency in the chain does not establish it."
+    }
+  }
+}

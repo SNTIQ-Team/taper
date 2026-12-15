@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "service": "taper",
+  "temporal": "current_only",
+  "temporal_scope": {
+    "mode": "current_only",
+    "historical_supported": false,
+    "basis": "latest register observations of this build; no dated assignment intervals are stored, so no historical competence is inferred"
+  },
+  "historical_arguments": "rejected with unsupported_temporal_request",
+  "unknown_arguments": "rejected with invalid_argument (HTTP 400)",
+  "snapshot_pinning": "snapshot_id argument; mismatch -> stale_snapshot",
+  "statuses": [
+    "ambiguous_identity",
+    "integrity_check_failed",
+    "invalid_argument",
+    "not_found_in_searched_scope",
+    "not_in_corpus",
+    "ok",
+    "partial",
+    "stale_snapshot",
+    "temporally_unresolved",
+    "unavailable",
+    "unsupported_temporal_request",
+    "upstream_representation_unusable"
+  ],
+  "http_status": {
+    "ok": 200,
+    "partial": 200,
+    "ambiguous_identity": 200,
+    "not_found_in_searched_scope": 404,
+    "not_in_corpus": 404,
+    "invalid_argument": 400,
+    "unsupported_temporal_request": 400,
+    "temporally_unresolved": 422,
+    "stale_snapshot": 409,
+    "unavailable": 503,
+    "integrity_check_failed": 503,
+    "upstream_representation_unusable": 502
+  },
+  "place_identity": {
+    "court_register_place": "place:jz:<PLZ>:<ORTK>",
+    "municipality": "place:ags:<AGS>",
+    "legacy_selectors": [
+      "plz",
+      "ort",
+      "ortk",
+      "ags"
+    ]
+  },
+  "court_identity": {
+    "de": "court:de:<XJustiz-ID>",
+    "eu": "court:eu:<ECLI court code>"
+  },
+  "ambiguity": "explicit candidates; nothing is selected implicitly",
+  "assignment_evidence": [
+    "register_observation",
+    "curated_source_review",
+    "statutory_assignment",
+    "official_publication"
+  ],
+  "caveat_scopes": [
+    "place",
+    "municipality",
+    "district",
+    "land",
+    "matter",
+    "authority",
+    "court",
+    "assignment",
+    "global"
+  ],
+  "operations": {
+    "place_resolve": "/resolve/place",
+    "competence_resolve": "/resolve/competence",
+    "court_chain": "/resolve/court",
+    "authority_resolution": "/resolve/authority",
+    "authority_detail": "/authorities/{authority_id}",
+    "court_detail": "/courts/{court_id}",
+    "court_lookup": "/courts/lookup",
+    "court_mapping": "/courts/mapping",
+    "court_search": "/courts",
+    "research": "/research"
+  },
+  "benefit_competence": {
+    "operations": [
+      "/resolve/authority",
+      "/resolve/competence (kind=...)"
+    ],
+    "benefit_kinds": {
+      "sgb2_traeger": "Jobcenter (gemeinsame Einrichtung or zugelassener kommunaler Träger); resolved.legal_form is 'gE' or 'zkT' from the BA register",
+      "sgb12_kap3_ortlich": "örtlicher Träger der Sozialhilfe, Hilfe zum Lebensunterhalt (3. Kapitel SGB XII)",
+      "sgb12_kap4": "Träger der Grundsicherung im Alter und bei Erwerbsminderung (4. Kapitel SGB XII)",
+      "sgb12_kap5_9_ortlich": "örtlicher Träger der Sozialhilfe, 5. bis 9. Kapitel SGB XII",
+      "sgb12_ueberortlich": "überörtlicher Träger der Sozialhilfe for the case groups that chapter and facility decide (Bezirke, Landschaftsverbände, LWV, KSV, Landesämter …); other case groups are stated in caveats",
+      "asylblg_grund": "AsylbLG authority after distribution, Grundleistungen (§ 3 AsylbLG)",
+      "asylblg_analog": "AsylbLG authority, Analogleistungen after 36 months (§ 2 AsylbLG)",
+      "asylblg_aufnahme": "AsylbLG authority during the Land reception (Erstaufnahme, ANKER, Landesunterkunft)"
+    },
+    "aliases": {
+      "sozialamt": "without facts: the legacy answer, unchanged; with facts: routed to the benefit kind (sgb12_* or sgb2_traeger)",
+      "asylblg_behoerde": "without facts: the legacy answer, unchanged; with facts: routed to asylblg_* or, after a Rechtskreiswechsel, to sgb2_traeger / sgb12_*",
+      "wohngeldstelle": "without facts: the register answer (PVOG harvest, BayernPortal; Berlin lists the twelve district offices, Hamburg the central postal address); with address facts in Berlin: the district office"
+    },
+    "facts": {
+      "status": [
+        "asylum_seeker",
+        "duldung",
+        "ausreisepflichtig",
+        "other_asylblg",
+        "recognised",
+        "residence_title_24",
+        "resident",
+        "eu_excluded"
+      ],
+      "months_of_stay": "integer 0..600: months in Germany without material interruption (§ 2 AsylbLG)",
+      "facility": [
+        "none",
+        "kommunale_unterkunft",
+        "land_aufnahme",
+        "stationaer",
+        "teilstationaer",
+        "ambulant_betreut",
+        "besondere_wohnform"
+      ],
+      "benefit_chapter": "integer 3..9: the SGB XII chapter of the benefit asked for",
+      "ewf": "true|false: erwerbsfähige leistungsberechtigte Person in the sense of § 7 Abs. 1 Satz 1 Nr. 1, 2 SGB II (15 years up to the age limit and erwerbsfähig)",
+      "age_limit_reached": "true|false: Altersgrenze nach § 7a SGB II / § 41 Abs. 2 SGB XII reached",
+      "status_since": "YYYY-MM-DD: date of the status decision (e.g. notice of recognition, residence title); decides the Rechtskreiswechsel month",
+      "as_of": "YYYY-MM-DD (default today): the benefit month for the routing rules; offices remain those observed by the register (a warning says so when as_of precedes the observation); for other kinds as_of stays unsupported_temporal_request",
+      "plz": "5-digit postcode of the home (Berlin, Hamburg: decides the Bezirk when it lies in one)",
+      "street": "street of the home (Berlin, Hamburg: needed when the postcode spans several Bezirke)",
+      "house_number": "house number with suffix (needed when a street spans several Bezirke)"
+    },
+    "facts_on_other_kinds": "invalid_argument (as_of: unsupported_temporal_request)",
+    "missing_facts": "status ambiguous_identity, ambiguity 'missing_facts', needs:[fact names]; 'address' = plz, street, house_number; candidates with for_kinds; a fact is needed only when it would change the office",
+    "answer_fields": {
+      "resolved_kind": "the benefit kind that answered (null when ambiguous)",
+      "routing": "{mode: direct|routed, requested_kind, resolved_kind, kind_changed, rules:[{rule_id, text_de, legal_basis}]}",
+      "facts": "{given, implied (by the kind), derived (phase, chapter_group, months_since_status, as_of)}",
+      "alternatives": "[{kind, authority_ids, needs, rules}]: every way the request could be answered",
+      "needs": "only when ambiguity is missing_facts",
+      "place_rule": "{text_de, legal_basis}: which place (AGS) to pass, § 36 SGB II, § 98 SGB XII, § 46b SGB XII, § 10a AsylbLG",
+      "candidates[].for_kinds": "benefit kinds each candidate answers for",
+      "supervisory[].supervision_types": "[{kind, type}] with type Rechtsaufsicht | Fachaufsicht | Rechts- und Fachaufsicht | Sonderaufsicht | Bezirksaufsicht | Aufsicht",
+      "assignments[].conditions": "[{fact, expected, value, state: satisfied|missing|not_satisfied}] for rows with conditions",
+      "assignments[].supervision_type": "for supervisory assignments with a type",
+      "assignments[].legal_basis": "[{norm, url, version, read_on, verified, text_sha256?, note?}]; verified=true only for provisions read for this build",
+      "assignments[].statutory_basis": "{status: recorded, source: competence.legal_basis, citations, legal_effect_verified} where a legal basis is stored",
+      "address_match": "Berlin/Hamburg: {plz, plz_bezirke, matched_by: plz|street|house_number|null, bezirk}"
+    },
+    "conditions": "assignment conditions are objects of facts (list = one of, {gte, lt, …} = range); any_of = list of alternative condition objects",
+    "district_data": "address → Bezirk from Adressen Berlin (WFS, dl-de/zero-2-0) and Zentraler AdressService Hamburg (dl-de/by-2-0, Freie und Hansestadt Hamburg, LGV); refreshed by the acquire source 'districts'"
+  }
+}

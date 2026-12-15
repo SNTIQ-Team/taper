@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["products/*"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+
+# Debug and test builds keep file and line numbers in backtraces but not full
+# variable-level debug info: every integration test links the whole crate, and
+# with full debug info each such binary was 340-375 MB.
+[profile.dev]
+debug = "line-tables-only"

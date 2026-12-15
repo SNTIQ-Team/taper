@@ -1,0 +1,118 @@
+[
+  {
+    "kind": "auslaenderbehoerde",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Aufenthaltserlaubnis",
+        "must_match": "aufenthalt"
+      },
+      {
+        "q": "Niederlassungserlaubnis",
+        "must_match": "niederlassung"
+      }
+    ]
+  },
+  {
+    "kind": "buergeramt",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Personalausweis beantragen",
+        "must_match": "personalausweis",
+        "required_leika": "99008001012000"
+      },
+      {
+        "q": "Anmeldung Wohnsitz",
+        "must_match": "anmeld|wohnsitz"
+      }
+    ]
+  },
+  {
+    "kind": "sozialamt",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Hilfe zum Lebensunterhalt",
+        "must_match": "lebensunterhalt|sozialhilfe"
+      },
+      {
+        "q": "Grundsicherung im Alter und bei Erwerbsminderung",
+        "must_match": "grundsicherung"
+      }
+    ]
+  },
+  {
+    "kind": "jobcenter",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Bürgergeld",
+        "must_match": "bürgergeld|grundsicherung|sgb ii|arbeitsuchende",
+        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
+        "require": "jobcenter|arbeitsförderung|arbeit",
+        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
+      },
+      {
+        "q": "Grundsicherung für Arbeitsuchende",
+        "must_match": "grundsicherung|bürgergeld|sgb ii|arbeitsuchende",
+        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
+        "require": "jobcenter|arbeitsförderung|arbeit",
+        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
+      },
+      {
+        "q": "Arbeitslosengeld II",
+        "must_match": "arbeitslosengeld ii|alg ii|bürgergeld|grundsicherung",
+        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
+        "require": "jobcenter|arbeitsförderung|arbeit",
+        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
+      }
+    ]
+  },
+  {
+    "kind": "asylblg_behoerde",
+    "multi": true,
+    "probes": [
+      {
+        "q": "Leistungen nach dem Asylbewerberleistungsgesetz",
+        "must_match": "asylbewerberleistung|asylblg",
+        "deny": "Schulverwaltung|Schule|Bundesamt für Migration"
+      },
+      {
+        "q": "Asylbewerberleistungsgesetz Grundleistungen",
+        "must_match": "asylbewerberleistung|asylblg|grundleistung",
+        "deny": "Schulverwaltung|Schule|Bundesamt für Migration"
+      }
+    ]
+  },
+  {
+    "kind": "jugendamt",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Beistandschaft",
+        "must_match": "beistandschaft|jugend"
+      }
+    ]
+  },
+  {
+    "kind": "standesamt",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Eheschließung anmelden",
+        "must_match": "eheschließung"
+      }
+    ]
+  },
+  {
+    "kind": "gewerbeamt",
+    "multi": false,
+    "probes": [
+      {
+        "q": "Gewerbe anmelden",
+        "must_match": "gewerbe"
+      }
+    ]
+  }
+]

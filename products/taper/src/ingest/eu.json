@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "verified_at": "2026-07-15",
+    "scope": "Curated institutional map of the seven institutions named in Article 13 TEU, the two courts which form the CJEU, and two independent EU bodies. It deliberately creates no edge to a German authority: EU competences, judicial remedies and national implementation are procedure-specific and must not be presented as a blanket supervisory hierarchy. CJEU rulings may bind a national court or Member State in treaty-defined procedures, but a preliminary ruling is judicial cooperation rather than an appeal from the national judgment; that class-level procedure is documented instead of being guessed as thousands of authority-to-authority edges.\n",
+    "legal_basis": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M013",
+    "procedural_basis": "https://eur-lex.europa.eu/eli/treaty/tfeu_2012/art_267/oj/deu"
+  },
+  "authorities": [
+    {
+      "key": "parliament",
+      "external_id": "EP",
+      "kind": "eu_institution",
+      "name": "Europäisches Parlament",
+      "street": "Rue Wiertz 60 / Wiertzstraat 60",
+      "plz": "B-1047",
+      "city": "Brüssel",
+      "postal_address": "Europäisches Parlament, Rue Wiertz 60, B-1047 Brüssel, Belgien",
+      "phone": "+32 2 284 21 11",
+      "email": "epbrussels@europarl.europa.eu",
+      "web": "https://www.europarl.europa.eu/portal/de",
+      "source_url": "https://www.europarl.europa.eu/portal/de/contact"
+    },
+    {
+      "key": "european_council",
+      "external_id": "EUCO",
+      "kind": "eu_institution",
+      "name": "Europäischer Rat",
+      "street": "Rue de la Loi / Wetstraat 175",
+      "plz": "B-1048",
+      "city": "Brüssel",
+      "postal_address": "Europäischer Rat, Rue de la Loi / Wetstraat 175, B-1048 Brüssel, Belgien",
+      "phone": "+32 2 281 61 11",
+      "fax": "+32 2 281 69 34",
+      "web": "https://www.consilium.europa.eu/de/european-council/",
+      "source_url": "https://www.consilium.europa.eu/de/contact/address/"
+    },
+    {
+      "key": "council",
+      "external_id": "CONSIL",
+      "kind": "eu_institution",
+      "name": "Rat der Europäischen Union",
+      "street": "Rue de la Loi / Wetstraat 175",
+      "plz": "B-1048",
+      "city": "Brüssel",
+      "postal_address": "Rat der Europäischen Union, Rue de la Loi / Wetstraat 175, B-1048 Brüssel, Belgien",
+      "phone": "+32 2 281 61 11",
+      "fax": "+32 2 281 69 34",
+      "web": "https://www.consilium.europa.eu/de/council-eu/",
+      "source_url": "https://www.consilium.europa.eu/de/contact/address/"
+    },
+    {
+      "key": "commission",
+      "external_id": "COM",
+      "kind": "eu_institution",
+      "name": "Europäische Kommission",
+      "street": "Rue de la Loi 200",
+      "plz": "1049",
+      "city": "Brüssel",
+      "postal_address": "Europäische Kommission, Rue de la Loi 200, 1049 Brüssel, Belgien",
+      "phone": "+32 2 299 11 11",
+      "web": "https://commission.europa.eu/index_de",
+      "source_url": "https://commission.europa.eu/about/contact_de"
+    },
+    {
+      "key": "cjeu",
+      "external_id": "CJEU",
+      "kind": "eu_institution",
+      "name": "Gerichtshof der Europäischen Union",
+      "plz": "L-2925",
+      "city": "Luxemburg",
+      "postal_address": "Gerichtshof der Europäischen Union, L-2925 Luxemburg",
+      "phone": "+352 4303-1",
+      "web": "https://curia.europa.eu/site/",
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5186/de/kontakt"
+    },
+    {
+      "key": "court_of_justice",
+      "external_id": "CJEU-CJ",
+      "kind": "eu_court",
+      "name": "Gerichtshof",
+      "street": "Rue du Fort Niedergrünewald",
+      "plz": "L-2925",
+      "city": "Luxemburg",
+      "postal_address": "Kanzlei des Gerichtshofs, Rue du Fort Niedergrünewald, L-2925 Luxemburg",
+      "phone": "+352 4303-1",
+      "email": "ECJ.Registry@curia.europa.eu",
+      "web": "https://curia.europa.eu/site/",
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5109/de/einreichung-von-verfahrensdokumenten"
+    },
+    {
+      "key": "general_court",
+      "external_id": "CJEU-GC",
+      "kind": "eu_court",
+      "name": "Gericht der Europäischen Union",
+      "street": "Rue du Fort Niedergrünewald",
+      "plz": "L-2925",
+      "city": "Luxemburg",
+      "postal_address": "Kanzlei des Gerichts der Europäischen Union, Rue du Fort Niedergrünewald, L-2925 Luxemburg",
+      "phone": "+352 4303-1",
+      "email": "GC.Registry@curia.europa.eu",
+      "web": "https://curia.europa.eu/site/",
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5113/de/einreichung-von-verfahrensdokumenten"
+    },
+    {
+      "key": "ecb",
+      "external_id": "ECB",
+      "kind": "eu_institution",
+      "name": "Europäische Zentralbank",
+      "street": "Sonnemannstraße 20",
+      "plz": "60314",
+      "city": "Frankfurt am Main",
+      "postal_address": "Europäische Zentralbank, 60640 Frankfurt am Main, Deutschland",
+      "phone": "+49 69 1344 0",
+      "web": "https://www.ecb.europa.eu/home/html/index.de.html",
+      "source_url": "https://www.ecb.europa.eu/ecb/contacts/address/html/index.de.html"
+    },
+    {
+      "key": "eca",
+      "external_id": "ECA",
+      "kind": "eu_institution",
+      "name": "Europäischer Rechnungshof",
+      "street": "12, rue Alcide De Gasperi",
+      "plz": "L-1615",
+      "city": "Luxemburg",
+      "postal_address": "Europäischer Rechnungshof, 12 rue Alcide De Gasperi, L-1615 Luxemburg",
+      "phone": "+352 4398-1",
+      "web": "https://www.eca.europa.eu/de/",
+      "source_url": "https://www.eca.europa.eu/de/contact"
+    },
+    {
+      "key": "ombudsman",
+      "external_id": "EO",
+      "kind": "eu_body",
+      "name": "Europäische Bürgerbeauftragte",
+      "street": "1 avenue du Président Robert Schuman",
+      "plz": "F-67001",
+      "city": "Straßburg Cedex",
+      "postal_address": "Europäische Bürgerbeauftragte, 1 avenue du Président Robert Schuman, CS 30403, F-67001 Straßburg Cedex, Frankreich",
+      "phone": "+33 3 88 17 23 13",
+      "web": "https://www.ombudsman.europa.eu/de/home",
+      "source_url": "https://www.ombudsman.europa.eu/de/contacts"
+    },
+    {
+      "key": "edps",
+      "external_id": "EDPS",
+      "kind": "eu_body",
+      "name": "Europäischer Datenschutzbeauftragter",
+      "street": "Rue Montoyer 30",
+      "plz": "B-1000",
+      "city": "Brüssel",
+      "postal_address": "Europäischer Datenschutzbeauftragter, Rue Wiertz 60, B-1047 Brüssel, Belgien",
+      "phone": "+32 2 283 19 00",
+      "email": "edps@edps.europa.eu",
+      "web": "https://www.edps.europa.eu/_de",
+      "source_url": "https://www.edps.europa.eu/about-edps/contact_de"
+    }
+  ],
+  "edges": [
+    {
+      "from": "court_of_justice",
+      "to": "cjeu",
+      "relation": "institutional_part",
+      "note": "Einer der beiden Gerichte des Gerichtshofs der Europäischen Union; institutionelle Zugehörigkeit, keine Aufsichtskette.\n",
+      "delta": 0.45,
+      "trust": 0.99,
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5390/de/ueber-den-gerichtshof-der-europaeischen-union"
+    },
+    {
+      "from": "general_court",
+      "to": "cjeu",
+      "relation": "institutional_part",
+      "note": "Einer der beiden Gerichte des Gerichtshofs der Europäischen Union; institutionelle Zugehörigkeit, keine Aufsichtskette.\n",
+      "delta": 0.45,
+      "trust": 0.99,
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5390/de/ueber-den-gerichtshof-der-europaeischen-union"
+    },
+    {
+      "from": "general_court",
+      "to": "court_of_justice",
+      "relation": "appeal",
+      "note": "Rechtsmittel gegen Entscheidungen des Gerichts gehen nur nach Maßgabe der Verträge, der Satzung und der Verfahrensordnung an den Gerichtshof; grundsätzlich auf Rechtsfragen beschränkt, teils mit Zulassungsverfahren.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://curia.europa.eu/site/jcms/d2_5391/de/ueber-den-gerichtshof"
+    },
+    {
+      "from": "commission",
+      "to": "parliament",
+      "relation": "political_accountability",
+      "note": "Die Kommission ist als Kollegium dem Europäischen Parlament politisch verantwortlich (Art. 17 Abs. 8 EUV); keine Verwaltungsaufsicht über einzelne Kommissionsdienststellen wird daraus modelliert.\n",
+      "delta": 0.7,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016M017"
+    },
+    {
+      "from": "parliament",
+      "to": "council",
+      "relation": "co_legislation",
+      "note": "Parlament und Rat beschließen im ordentlichen Gesetzgebungsverfahren gemeinsam; die symmetrische Kante bezeichnet keine Hierarchie.\n",
+      "delta": 0.0,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E294"
+    },
+    {
+      "from": "ecb",
+      "to": "parliament",
+      "relation": "reporting_accountability",
+      "note": "Bericht, Aussprache und Anhörungen nach Art. 284 Abs. 3 AEUV; die Unabhängigkeit der EZB nach Art. 130 AEUV bleibt unberührt, daher keine Weisungs- oder Aufsichtskante.\n",
+      "delta": 0.55,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E284"
+    },
+    {
+      "from": "eca",
+      "to": "parliament",
+      "relation": "reporting_accountability",
+      "note": "Der Rechnungshof übermittelt Prüfungs- und Jahresberichte, die unter anderem der Haushaltsentlastung dienen; keine hierarchische Aufsicht.\n",
+      "delta": 0.55,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E287"
+    },
+    {
+      "from": "eca",
+      "to": "council",
+      "relation": "reporting_accountability",
+      "note": "Der Rechnungshof übermittelt Prüfungs- und Jahresberichte an Rat und Parlament; die Berichtslinie begründet keine hierarchische Aufsicht.\n",
+      "delta": 0.55,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E287"
+    },
+    {
+      "from": "ombudsman",
+      "to": "parliament",
+      "relation": "reporting_accountability",
+      "note": "Wahl und jährliche Berichterstattung nach Art. 228 AEUV; die Bürgerbeauftragte übt ihr Amt unabhängig aus und unterliegt keiner hierarchischen Aufsicht des Parlaments.\n",
+      "delta": 0.55,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "commission",
+      "to": "eca",
+      "relation": "financial_audit",
+      "note": "Prüfung der EU-Rechnungsführung sowie der Recht- und Ordnungsmäßigkeit von Einnahmen und Ausgaben nach Art. 287 AEUV; auf Finanzkontrolle begrenzt und keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 0.75,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E287"
+    },
+    {
+      "from": "parliament",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "european_council",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "council",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "commission",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "ecb",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "eca",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "edps",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit von EU-Organen und -Einrichtungen nach Art. 228 AEUV; kein gerichtliches Rechtsmittel, keine allgemeine Hierarchie und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "cjeu",
+      "to": "ombudsman",
+      "relation": "maladministration_review",
+      "note": "Prüfung möglicher Missstände in der Verwaltungstätigkeit des Unionsorgans nach Art. 228 AEUV; die rechtsprechende Tätigkeit der Unionsgerichte ist ausgenommen. Kein Rechtsmittel und keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.7,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E228"
+    },
+    {
+      "from": "parliament",
+      "to": "cjeu",
+      "relation": "judicial_review",
+      "note": "Gerichtliche Kontrolle nur im Rahmen der vertraglich und verfahrensrechtlich bestimmten Zuständigkeiten der Unionsgerichte (insbesondere Art. 263 AEUV); keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E263"
+    },
+    {
+      "from": "european_council",
+      "to": "cjeu",
+      "relation": "judicial_review",
+      "note": "Gerichtliche Kontrolle nur im Rahmen der vertraglich und verfahrensrechtlich bestimmten Zuständigkeiten der Unionsgerichte (insbesondere Art. 263 AEUV); keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E263"
+    },
+    {
+      "from": "council",
+      "to": "cjeu",
+      "relation": "judicial_review",
+      "note": "Gerichtliche Kontrolle nur im Rahmen der vertraglich und verfahrensrechtlich bestimmten Zuständigkeiten der Unionsgerichte (insbesondere Art. 263 AEUV); keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E263"
+    },
+    {
+      "from": "commission",
+      "to": "cjeu",
+      "relation": "judicial_review",
+      "note": "Gerichtliche Kontrolle nur im Rahmen der vertraglich und verfahrensrechtlich bestimmten Zuständigkeiten der Unionsgerichte (insbesondere Art. 263 AEUV); keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E263"
+    },
+    {
+      "from": "ecb",
+      "to": "cjeu",
+      "relation": "judicial_review",
+      "note": "Gerichtliche Kontrolle nur im Rahmen der vertraglich und verfahrensrechtlich bestimmten Zuständigkeiten der Unionsgerichte (insbesondere Art. 263 AEUV); keine allgemeine Verwaltungsaufsicht.\n",
+      "delta": 1.0,
+      "trust": 0.99,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016E263"
+    },
+    {
+      "from": "parliament",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "european_council",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "council",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "commission",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "ecb",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "eca",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "ombudsman",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht nur über die Verarbeitung personenbezogener Daten durch EU-Organe und -Einrichtungen nach Verordnung (EU) 2018/1725; keine Zuständigkeit für deutsche Behörden und keine allgemeine Aufsicht.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor_de"
+    },
+    {
+      "from": "cjeu",
+      "to": "edps",
+      "relation": "sectoral_oversight",
+      "note": "Datenschutzaufsicht über die Verarbeitung personenbezogener Daten durch das Unionsorgan nach Verordnung (EU) 2018/1725, jedoch nicht über die Verarbeitung durch die Unionsgerichte in ihrer justiziellen Tätigkeit; keine Zuständigkeit für deutsche Behörden.\n",
+      "delta": 0.85,
+      "trust": 0.98,
+      "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32018R1725"
+    }
+  ]
+}

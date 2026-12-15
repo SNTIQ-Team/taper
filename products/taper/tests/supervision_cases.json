@@ -1,0 +1,458 @@
+{
+ "comment": "Expected supervisory card of the local Ausländerbehörde per sample Gemeinde (kind=auslaenderbehoerde). Saarland's primary card must carry the house number. Hannover, Magdeburg and Bremen resolve to the general office; unconfirmed supervisor cards carry a caveat in assignments[].exceptions; specialised register units carry a caveat.",
+ "supervisory": [
+  {
+   "ags": "09161000",
+   "expected": {
+    "name": "Regierung von Oberbayern",
+    "street": "Maximilianstraße 39",
+    "plz": "80538",
+    "city": "München"
+   }
+  },
+  {
+   "ags": "09162000",
+   "expected": {
+    "name": "Regierung von Oberbayern",
+    "street": "Maximilianstraße 39",
+    "plz": "80538",
+    "city": "München"
+   }
+  },
+  {
+   "ags": "09261000",
+   "expected": {
+    "name": "Regierung von Niederbayern",
+    "street": "Regierungsplatz 540",
+    "plz": "84028",
+    "city": "Landshut"
+   }
+  },
+  {
+   "ags": "09362000",
+   "expected": {
+    "name": "Regierung der Oberpfalz",
+    "street": "Emmeramsplatz 8",
+    "plz": "93047",
+    "city": "Regensburg"
+   }
+  },
+  {
+   "ags": "09471145",
+   "expected": {
+    "name": "Regierung von Oberfranken",
+    "street": "Ludwigstraße 20",
+    "plz": "95444",
+    "city": "Bayreuth"
+   }
+  },
+  {
+   "ags": "09564000",
+   "expected": {
+    "name": "Regierung von Mittelfranken",
+    "street": "Promenade 27",
+    "plz": "91522",
+    "city": "Ansbach"
+   }
+  },
+  {
+   "ags": "09663000",
+   "expected": {
+    "name": "Regierung von Unterfranken",
+    "street": "Peterplatz 9",
+    "plz": "97070",
+    "city": "Würzburg"
+   }
+  },
+  {
+   "ags": "09761000",
+   "expected": {
+    "name": "Regierung von Schwaben",
+    "street": "Fronhof 10",
+    "plz": "86152",
+    "city": "Augsburg"
+   }
+  },
+  {
+   "ags": "08111000",
+   "expected": {
+    "name": "Regierungspräsidium Stuttgart",
+    "street": "Ruppmannstraße 21",
+    "plz": "70565",
+    "city": "Stuttgart"
+   }
+  },
+  {
+   "ags": "08212000",
+   "expected": {
+    "name": "Regierungspräsidium Karlsruhe",
+    "street": "Schlossplatz 1-3",
+    "plz": "76131",
+    "city": "Karlsruhe"
+   }
+  },
+  {
+   "ags": "08311000",
+   "expected": {
+    "name": "Regierungspräsidium Freiburg",
+    "street": "Kaiser-Joseph-Straße 167",
+    "plz": "79098",
+    "city": "Freiburg im Breisgau"
+   }
+  },
+  {
+   "ags": "08416041",
+   "expected": {
+    "name": "Regierungspräsidium Tübingen",
+    "street": "Konrad-Adenauer-Str. 20",
+    "plz": "72072",
+    "city": "Tübingen"
+   }
+  },
+  {
+   "ags": "05111000",
+   "expected": {
+    "name": "Bezirksregierung Düsseldorf",
+    "street": "Cecilienallee 2",
+    "plz": "40474",
+    "city": "Düsseldorf"
+   }
+  },
+  {
+   "ags": "05315000",
+   "expected": {
+    "name": "Bezirksregierung Köln",
+    "street": "Zeughausstraße 2-8",
+    "plz": "50667",
+    "city": "Köln"
+   }
+  },
+  {
+   "ags": "05515000",
+   "expected": {
+    "name": "Bezirksregierung Münster",
+    "street": "Domplatz 1-3",
+    "plz": "48143",
+    "city": "Münster"
+   }
+  },
+  {
+   "ags": "05711000",
+   "expected": {
+    "name": "Bezirksregierung Detmold",
+    "street": "Leopoldstraße 15",
+    "plz": "32756",
+    "city": "Detmold"
+   }
+  },
+  {
+   "ags": "05911000",
+   "expected": {
+    "name": "Bezirksregierung Arnsberg",
+    "street": "Seibertzstraße 1",
+    "plz": "59821",
+    "city": "Arnsberg"
+   }
+  },
+  {
+   "ags": "06411000",
+   "expected": {
+    "name": "Regierungspräsidium Darmstadt",
+    "street": "Luisenplatz 2",
+    "plz": "64283",
+    "city": "Darmstadt"
+   }
+  },
+  {
+   "ags": "06531005",
+   "expected": {
+    "name": "Regierungspräsidium Gießen",
+    "street": "Landgraf-Philipp-Platz 1-7",
+    "plz": "35390",
+    "city": "Gießen"
+   }
+  },
+  {
+   "ags": "06611000",
+   "expected": {
+    "name": "Regierungspräsidium Kassel",
+    "street": "Am Alten Stadtschloss 1",
+    "plz": "34117",
+    "city": "Kassel"
+   }
+  },
+  {
+   "ags": "14511000",
+   "expected": {
+    "name": "Landesdirektion Sachsen",
+    "street": "Altchemnitzer Straße 41",
+    "plz": "09120",
+    "city": "Chemnitz"
+   }
+  },
+  {
+   "ags": "14628060",
+   "expected": {
+    "name": "Landesdirektion Sachsen",
+    "street": "Altchemnitzer Straße 41",
+    "plz": "09120",
+    "city": "Chemnitz"
+   }
+  },
+  {
+   "ags": "15003000",
+   "expected": {
+    "name": "Landesverwaltungsamt Sachsen-Anhalt",
+    "street": "Ernst-Kamieth-Straße 2",
+    "plz": "06112",
+    "city": "Halle (Saale)"
+   }
+  },
+  {
+   "ags": "15081026",
+   "expected": {
+    "name": "Landesverwaltungsamt Sachsen-Anhalt",
+    "street": "Ernst-Kamieth-Straße 2",
+    "plz": "06112",
+    "city": "Halle (Saale)"
+   }
+  },
+  {
+   "ags": "16051000",
+   "expected": {
+    "name": "Thüringer Landesverwaltungsamt",
+    "street": "Jorge-Semprún-Platz 4",
+    "plz": "99423",
+    "city": "Weimar"
+   }
+  },
+  {
+   "ags": "16061001",
+   "expected": {
+    "name": "Thüringer Landesverwaltungsamt",
+    "street": "Jorge-Semprún-Platz 4",
+    "plz": "99423",
+    "city": "Weimar"
+   }
+  },
+  {
+   "ags": "07111000",
+   "expected": {
+    "name": "Aufsichts- und Dienstleistungsdirektion (ADD)",
+    "street": "Willy-Brandt-Platz 3",
+    "plz": "54290",
+    "city": "Trier"
+   }
+  },
+  {
+   "ags": "07131003",
+   "expected": {
+    "name": "Aufsichts- und Dienstleistungsdirektion (ADD)",
+    "street": "Willy-Brandt-Platz 3",
+    "plz": "54290",
+    "city": "Trier"
+   }
+  },
+  {
+   "ags": "03101000",
+   "expected": {
+    "name": "Niedersächsisches Ministerium für Inneres, Sport und Digitalisierung",
+    "street": "Schiffgraben 12",
+    "plz": "30159",
+    "city": "Hannover"
+   }
+  },
+  {
+   "ags": "03241001",
+   "expected": {
+    "name": "Niedersächsisches Ministerium für Inneres, Sport und Digitalisierung",
+    "street": "Schiffgraben 12",
+    "plz": "30159",
+    "city": "Hannover"
+   }
+  },
+  {
+   "ags": "01004000",
+   "expected": {
+    "name": "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+    "street": "Adolf-Westphal-Straße 4",
+    "plz": "24143",
+    "city": "Kiel"
+   }
+  },
+  {
+   "ags": "01051011",
+   "expected": {
+    "name": "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+    "street": "Adolf-Westphal-Straße 4",
+    "plz": "24143",
+    "city": "Kiel"
+   }
+  },
+  {
+   "ags": "13004000",
+   "expected": {
+    "name": "Ministerium für Inneres, Kommunales und Bau des Landes Mecklenburg-Vorpommern",
+    "street": "Alexandrinenstraße 1",
+    "plz": "19055",
+    "city": "Schwerin"
+   }
+  },
+  {
+   "ags": "13071107",
+   "expected": {
+    "name": "Ministerium für Inneres, Kommunales und Bau des Landes Mecklenburg-Vorpommern",
+    "street": "Alexandrinenstraße 1",
+    "plz": "19055",
+    "city": "Schwerin"
+   }
+  },
+  {
+   "ags": "12054000",
+   "expected": {
+    "name": "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+    "street": "Henning-von-Tresckow-Straße 2-13",
+    "plz": "14467",
+    "city": "Potsdam"
+   }
+  },
+  {
+   "ags": "12067124",
+   "expected": {
+    "name": "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+    "street": "Henning-von-Tresckow-Straße 2-13",
+    "plz": "14467",
+    "city": "Potsdam"
+   }
+  },
+  {
+   "ags": "12060005",
+   "expected": {
+    "name": "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+    "street": "Henning-von-Tresckow-Straße 2-13",
+    "plz": "14467",
+    "city": "Potsdam"
+   }
+  },
+  {
+   "ags": "11000000",
+   "expected": {
+    "name": "Senatsverwaltung für Inneres und Sport",
+    "street": "Klosterstraße 47",
+    "plz": "10179",
+    "city": "Berlin"
+   }
+  },
+  {
+   "ags": "04011000",
+   "expected": {
+    "name": "Die Senatorin für Inneres und Sport",
+    "street": "Contrescarpe 22/24",
+    "plz": "28203",
+    "city": "Bremen"
+   }
+  },
+  {
+   "ags": "04012000",
+   "expected": {
+    "name": "Die Senatorin für Inneres und Sport",
+    "street": "Contrescarpe 22/24",
+    "plz": "28203",
+    "city": "Bremen"
+   }
+  },
+  {
+   "ags": "10041100",
+   "expected": {
+    "name": "Ministerium für Inneres, Bauen und Sport",
+    "street": "Franz-Josef-Röder-Straße 21",
+    "plz": "66119",
+    "city": "Saarbrücken"
+   }
+  },
+  {
+   "ags": "10044115",
+   "expected": {
+    "name": "Ministerium für Inneres, Bauen und Sport",
+    "street": "Franz-Josef-Röder-Straße 21",
+    "plz": "66119",
+    "city": "Saarbrücken"
+   }
+  },
+  {
+   "ags": "10046111",
+   "expected": {
+    "name": "Ministerium für Inneres, Bauen und Sport",
+    "street": "Franz-Josef-Röder-Straße 21",
+    "plz": "66119",
+    "city": "Saarbrücken"
+   }
+  },
+  {
+   "ags": "02000000",
+   "expected": {
+    "name": "Behörde für Inneres und Sport",
+    "street": "Johanniswall 4",
+    "plz": "20095",
+    "city": "Hamburg"
+   }
+  }
+ ],
+ "no_supervisor": [],
+ "primary_cards": [
+  {
+   "ags": "10041100",
+   "street": "Dillinger Straße 67",
+   "plz": "66822"
+  },
+  {
+   "ags": "10044115",
+   "street": "Dillinger Straße 67",
+   "plz": "66822"
+  },
+  {
+   "ags": "10046111",
+   "street": "Dillinger Straße 67",
+   "plz": "66822"
+  }
+ ],
+ "partial_without_primary": [],
+ "primary_names": [
+  {
+   "ags": "03241001",
+   "name": "Landeshauptstadt Hannover - Fachbereich Öffentliche Ordnung - Ausländerangelegenheiten und Staatsangehörigkeit (Ausländerbehörde)"
+  },
+  {
+   "ags": "15003000",
+   "name": "Landeshauptstadt Magdeburg - Ausländerbehörde"
+  },
+  {
+   "ags": "04011000",
+   "name": "Migrationsamt Bremen"
+  },
+  {
+   "ags": "04012000",
+   "name": "Bürger- und Ordnungsamt/Abteilung für Migration und Einbürgerung"
+  }
+ ],
+ "caveated_supervisors": [
+  "15003000",
+  "13004000"
+ ],
+ "uncaveated_supervisors": [
+  "09161000",
+  "05315000",
+  "14511000",
+  "12054000",
+  "10041100",
+  "16051000",
+  "05711000",
+  "04011000",
+  "02000000"
+ ],
+ "specialised_primary": [
+  "02000000",
+  "05124000",
+  "07338001"
+ ]
+}

@@ -1,0 +1,754 @@
+{
+  "court_names": [
+    [
+      "generalstaatsanwaltschaft",
+      "generalstaatsanwaltschaft"
+    ],
+    [
+      "staatsanwaltschaft",
+      "staatsanwaltschaft"
+    ],
+    [
+      "oberlandesgericht",
+      "oberlandesgericht"
+    ],
+    [
+      "oberstes landesgericht",
+      "oberstes_landesgericht"
+    ],
+    [
+      "kammergericht",
+      "oberlandesgericht"
+    ],
+    [
+      "bundesgericht",
+      "bundesgericht"
+    ],
+    [
+      "bundesfinanzhof",
+      "bundesgericht"
+    ],
+    [
+      "bundesarbeitsgericht",
+      "bundesgericht"
+    ],
+    [
+      "bundessozialgericht",
+      "bundesgericht"
+    ],
+    [
+      "bundesverwaltungsgericht",
+      "bundesgericht"
+    ],
+    [
+      "bundesgerichtshof",
+      "bundesgericht"
+    ],
+    [
+      "verfassungsgericht",
+      "verfassungsgericht"
+    ],
+    [
+      "landessozialgericht",
+      "landessozialgericht"
+    ],
+    [
+      "landesarbeitsgericht",
+      "landesarbeitsgericht"
+    ],
+    [
+      "oberverwaltungsgericht",
+      "oberverwaltungsgericht"
+    ],
+    [
+      "verwaltungsgerichtshof",
+      "oberverwaltungsgericht"
+    ],
+    [
+      "landgericht",
+      "landgericht"
+    ],
+    [
+      "amtsgericht",
+      "amtsgericht"
+    ],
+    [
+      "mahngericht",
+      "amtsgericht"
+    ],
+    [
+      "ag ",
+      "amtsgericht"
+    ],
+    [
+      "vollstreckungsgericht",
+      "amtsgericht"
+    ],
+    [
+      "sozialgericht",
+      "sozialgericht"
+    ],
+    [
+      "verwaltungsgericht",
+      "verwaltungsgericht"
+    ],
+    [
+      "arbeitsgericht",
+      "arbeitsgericht"
+    ],
+    [
+      "finanzgericht",
+      "finanzgericht"
+    ]
+  ],
+  "extra_court_names": [
+    [
+      "bundespatentgericht",
+      "bundesgericht"
+    ],
+    [
+      "staatsgerichtshof",
+      "verfassungsgericht"
+    ],
+    [
+      "anwaltsgericht",
+      "berufsgericht"
+    ],
+    [
+      "berufsgericht",
+      "berufsgericht"
+    ],
+    [
+      "dienstgericht",
+      "dienstgericht"
+    ]
+  ],
+  "core_matters": [
+    "zivil",
+    "familie",
+    "mahn",
+    "insolv",
+    "insolvver",
+    "sozial",
+    "arbeit",
+    "verwaltung"
+  ],
+  "identity": {
+    "meta": {
+      "verified_at": "2026-09-28"
+    },
+    "xjustiz_land_prefix": {
+      "X": "01",
+      "K": "02",
+      "P": "03",
+      "H": "04",
+      "R": "05",
+      "M": "06",
+      "T": "07",
+      "B": "08",
+      "D": "09",
+      "V": "10",
+      "F": "11",
+      "G": "12",
+      "N": "13",
+      "U": "14",
+      "W": "15",
+      "Y": "16"
+    },
+    "federal_courts": [
+      {
+        "xjustiz": "B6232",
+        "short": "BVerfG",
+        "kind": "verfassungsgericht",
+        "ecli": "BVerfG",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "A1000",
+        "short": "BGH",
+        "kind": "bundesgericht",
+        "ecli": "BGH",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "U8572",
+        "short": "BVerwG",
+        "kind": "bundesgericht",
+        "ecli": "BVerwG",
+        "ecli_basis": "observed_in_federal_portal_xml"
+      },
+      {
+        "xjustiz": "D6263",
+        "short": "BFH",
+        "kind": "bundesgericht",
+        "ecli": "BFH",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "Y6010",
+        "short": "BAG",
+        "kind": "bundesgericht",
+        "ecli": "BAG",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "M6246",
+        "short": "BSG",
+        "kind": "bundesgericht",
+        "ecli": "BSG",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "D6261",
+        "short": "BPatG",
+        "kind": "bundesgericht",
+        "ecli": "BPatG",
+        "ecli_basis": "federal_portal_convention"
+      },
+      {
+        "xjustiz": "M6091",
+        "short": null,
+        "kind": "bundesgericht",
+        "ecli": null,
+        "ecli_basis": null
+      }
+    ],
+    "federal_ecli_source_url": "https://www.rechtsprechung-im-internet.de/",
+    "eu_courts": [
+      {
+        "eu_official": "CJEU-CJ",
+        "ecli": "C",
+        "short": "EuGH"
+      },
+      {
+        "eu_official": "CJEU-GC",
+        "ecli": "T",
+        "short": "EuG"
+      }
+    ]
+  },
+  "evidence": {
+    "entries": []
+  },
+  "asyl_core": "sozial|grundsicherung|asyl|flücht|migra|leistung|materielle hilfen|wohnen|unterkunft|landratsamt|kreisverwaltung|ordnungsamt|^landeshauptstadt|^stadt |^kreis |^gemeinde |^bezirksamt|^magistrat|^regionalverband|^amt ",
+  "asyl_noise": "kindertag|frühkindlich|entgelt|frauen|tagestreff|bildung|schul|kultur|sport|senioren(?!.*asyl)|jobcenter|job-center|\\bstandesamt|gewerbeamt|zulassungsstelle|\\bkfz\\b|führerschein|fahrerlaubnis|meldebeh|einwohnermeldeamt|personalausweis|reisepass|\\bwahlamt|friedhof|sozialgericht|verwaltungsgericht|amtsgericht|landgericht",
+  "asyl_ober": "^Regierung von|^Bezirksregierung|Landesverwaltungsamt|^Landesamt|Ministerium|^Senatsverwaltung|^Behörde für |^Senator(in)? für ",
+  "caveat_texts": {
+    "AsylbLG in Bayern": "AsylbLG in Bayern: Während des Aufenthalts in einer staatlichen Aufnahmeeinrichtung (z. B. ANKER-Einrichtung) gewährt die Regierung des Bezirks die Leistungen; erst nach der Zuweisung an einen Landkreis / eine kreisfreie Stadt ist die dortige Behörde zuständig (DVAsyl). Im Einzelfall, je nach Unterbringungsphase, telefonisch bestätigen.",
+    "EU-Kanten bilden": "EU-Kanten bilden nur die ausdrücklich bezeichnete, quellenbelegte Rechtsbeziehung ab. Sie begründen weder eine allgemeine Weisungs- oder Aufsichtskette noch eine direkte Zuständigkeit für deutsche Behörden.",
+    "Zugang, Zuständigkeit": "Zugang, Zuständigkeit und Rechtsmittel zu den Unionsgerichten richten sich nach Verträgen, Satzung und Verfahrensordnungen; die Graphkante ist kein direkter Einreichungsweg.",
+    "Dieses Jobcenter": "Dieses Jobcenter liegt im Gebiet mehrerer SGB-II-Träger mit unterschiedlicher Rechtsform. Trägerschaft bitte direkt beim Jobcenter erfragen."
+  },
+  "departments": [
+    [
+      "asyl",
+      "asylblg_behoerde"
+    ],
+    [
+      "ausländer",
+      "auslaenderbehoerde"
+    ],
+    [
+      "jobcenter|grundsicherung für arbeit",
+      "jobcenter"
+    ],
+    [
+      "jugendamt|jugend(hilfe)?\\b|vormundschaft|beistandschaft",
+      "jugendamt"
+    ],
+    [
+      "sozial(e|es|amt)?\\b|wirtschaftliche hilfen|grundsicherung(?!.*arbeit)",
+      "sozialamt"
+    ],
+    [
+      "wohngeld",
+      "wohngeldstelle"
+    ],
+    [
+      "gewerbe",
+      "gewerbeamt"
+    ],
+    [
+      "bürgerbüro|bürgeramt|bürgerservice|einwohnerwesen",
+      "buergeramt"
+    ],
+    [
+      "standesamt",
+      "standesamt"
+    ]
+  ],
+  "department_exclusions": [
+    [
+      "sozialamt",
+      "wohnungswesen|wohnungsamt|wohnberechtigung|soziale stadt|soziale dienste|jugendamt"
+    ],
+    [
+      "auslaenderbehoerde",
+      "sozialdienst|unbegleitete minderjährige"
+    ]
+  ],
+  "department_replace_requires": [
+    [
+      "sozialamt",
+      "sozialamt|amt für soziales|sozialhilfe|grundsicherung|sgb xii|wirtschaftliche hilfen|soziale sicherung|soziale leistungen"
+    ]
+  ],
+  "specialised_units": [
+    {
+      "kind": "auslaenderbehoerde",
+      "pattern": "fachkr[äa]fte|studierende|erwerbst[äa]tigkeit|besch[äa]ftigung|business immigration|welcome cent|firmenservice",
+      "text_de": "Spezialisierte Stelle: „{name}“ ist nach ihrer Bezeichnung nur für einen Teil der Ausländerangelegenheiten zuständig (etwa Fachkräfte, Studierende oder Erwerbstätigkeit). Die allgemeine Ausländerbehörde des Ortes ist im Register nicht verzeichnet. Zuständigkeit vor dem Versand prüfen."
+    }
+  ],
+  "wohngeld_roles": {
+    "land_rules": {
+      "06": {
+        "source": "https://wirtschaft.hessen.de/wohnen-bauen/bezahlbarer-wohnraum-in-hessen/wohngeld",
+        "city_decides": {
+          "06435014": "Hanau (AG-Schlüssel vor 2026)",
+          "06434001": "Bad Homburg vor der Höhe",
+          "06534014": "Marburg",
+          "06433012": "Rüsselsheim am Main",
+          "06532023": "Wetzlar"
+        },
+        "county_directory": {
+          "06431": "https://www.kreis-bergstrasse.de/unser-buergerservice/soziales-und-teilhabe/wohngeldbehoerde/",
+          "06432": "https://www.ladadi.de/umwelt-soziales/soziale-hilfen/wohngeld/",
+          "06433": "https://www.kreisgg.de/gesellschaft/soziales/soziale-hilfen/wohngeldbehoerde",
+          "06434": "https://www.hochtaunuskreis.de/Arbeit_+Jugend+_+Soziales/Wohngeld.html",
+          "06435": "https://www.mkk.de/buergerservice/lebenslagen_1/bauen_und_wohnen/wohngeld_1/wohngeld.html",
+          "06436": "https://www.mtk.org/Leistungen-19.htm?hftab=1&pstid=8967519",
+          "06437": "https://www.odenwaldkreis.de/de/dienstleistungen/bauen-und-wohnen/wohngeldbehoerde/wohngeld-beantragen/",
+          "06438": "https://www.kreis-offenbach.de/B%C3%BCrgerservice/%C3%84mter/Wohngeldstelle/",
+          "06439": "https://www.rheingau-taunus.de/soziales/wohngeld.html",
+          "06440": "https://wetteraukreis.de/service/soziales/dienstleistungen/wohngeld",
+          "06531": "https://www.lkgi.de/gesundheit-und-soziales/soziales/wohngeld",
+          "06532": "https://www.lahn-dill-kreis.de/buergerservice/soziales/wohngeld/",
+          "06533": "https://buergerservice.landkreis-limburg-weilburg.de/buergerservice-2/leistungen/HES:entry:49061-VLR/wohngeld/",
+          "06534": "https://www.marburg-biedenkopf.de/vv/produkte/tsabus/wohngeld_8967519.php",
+          "06535": "https://www.vogelsbergkreis.de/buerger-service/soziale-leistungen-hilfen/besondere-rechtliche-und-soziale-hilfen/wohngeld/",
+          "06631": "https://www.landkreis-fulda.de/buergerservice/arbeit-und-soziales/soziale-leistungen-hilfen/wohngeld",
+          "06632": "https://www.hef-rof.de/landratsamt/arbeit-soziales/wohngeld",
+          "06633": "https://www.landkreiskassel.de/service/produkte/lkks/soziales/wohngeld/wohngeld.php",
+          "06634": "https://www.schwalm-eder-kreis.de/Aemter/50-5-Wohngeldbehoerde.html?#substart",
+          "06635": "https://www.landkreis-waldeck-frankenberg.de/buergerservice/leistungen/HES:entry:52953-VLR/wohngeld/",
+          "06636": "https://www.werra-meissner-kreis.de/fachbereiche-einrichtungen/fb-4-jugend-familie-senioren-und-soziales/47-sicherung-aktivierung-der-lebensgrundlagen/wohngeld-1"
+        }
+      },
+      "07": {
+        "source": "https://mkbwk.rlp.de/themen/bauen-und-wohnen/wohngeld",
+        "filing_law": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00005C6CNN00000000002",
+        "city_decides": {
+          "07137003": "Andernach",
+          "07133006": "Bad Kreuznach",
+          "07339005": "Bingen am Rhein",
+          "07134045": "Idar-Oberstein",
+          "07339030": "Ingelheim am Rhein",
+          "07141075": "Lahnstein",
+          "07137068": "Mayen",
+          "07138045": "Neuwied"
+        }
+      }
+    },
+    "application_receipt": {
+      "source": "https://www.gesetze-im-internet.de/sgb_1/__16.html",
+      "norm": "§ 16 Abs. 1 und 2 SGB I"
+    },
+    "office_reviews": [
+      {
+        "territory": "ags",
+        "prefix": "12070316",
+        "deciding_oe": "L100041.OE.124857710",
+        "intake_oe": "L100041.OE.108388109",
+        "source": "https://www.pritzwalk.de/seite/436774/wohngeldstelle.html"
+      },
+      {
+        "territory": "ars",
+        "prefix": "073395003",
+        "deciding_oe": "L100039.OE.251098591",
+        "intake_oe": "L100039.OE.208974454",
+        "source": "https://www.mainz-bingen.de/de/Aemter-Abteilungen/Soziales/Wohngeld/"
+      },
+      {
+        "territory": "ars",
+        "prefix": "073385007",
+        "deciding_oe": "L100039.OE.208535114",
+        "intake_oe": "L100039.OE.278957621",
+        "source": "https://www.rhein-pfalz-kreis.de/buergerservice/mitarbeiter/RLP:employee:154699/strauss-desiree/"
+      },
+      {
+        "territory": "ags",
+        "prefix": "06635",
+        "deciding_oe": "L100001.OE.365597057",
+        "source": "https://www.landkreis-waldeck-frankenberg.de/buergerservice/leistungen/HES:entry:52953-VLR/wohngeld/"
+      },
+      {
+        "territory": "ars",
+        "prefix": "071325010",
+        "deciding_oe": "L100039.OE.204345251",
+        "intake_oe": "L100039.OE.259130692",
+        "source": "https://www.kreis-altenkirchen.de/INTERNET/B%C3%BCrgerservice/Was-erledige-ich-wo-/Wohngeld.php?FID=2154.66.1&ModID=10"
+      },
+      {
+        "territory": "ars",
+        "prefix": "073355011",
+        "deciding_oe": "L100039.OE.259248911",
+        "intake_oe": "L100039.OE.262359531",
+        "source": "https://www.landstuhl.de/verbandsgemeinde-landstuhl/buergerservice/abteilungen/RLP%3Adepartment%3A349876/fachbereich-soziales-schulen-und-kultur/"
+      },
+      {
+        "territory": "ags",
+        "prefix": "12060052",
+        "deciding_oe": "L100041.OE.109558142",
+        "intake_oe": "L100041.OE.114491906",
+        "source": "https://service.brandenburg.de/service/de/adressen/weitere-verzeichnisse/verzeichnisliste/~wohngeldbehoerden"
+      },
+      {
+        "territory": "ags",
+        "prefix": "12064472",
+        "deciding_oe": "L100041.OE.113434457",
+        "intake_oe": "L100041.OE.101664736",
+        "source": "https://service.lkmol.de/dienstleistungen/-/egov-bis-detail/dienstleistung/18831/show"
+      },
+      {
+        "territory": "ags",
+        "prefix": "12070424",
+        "deciding_oe": "L100041.OE.109891451",
+        "intake_oe": "L100041.OE.124857710",
+        "source": "https://service.brandenburg.de/service/de/adressen/weitere-verzeichnisse/verzeichnisliste/~wohngeldbehoerden"
+      },
+      {
+        "territory": "ags",
+        "prefix": "06532023",
+        "deciding_oe": "L100001.OE.346597527",
+        "intake_oe": "L100001.OE.9142009",
+        "source": "https://www.wetzlar.de/vv/produkte/tsabus/188010100000006592.php"
+      },
+      {
+        "territory": "ags",
+        "prefix": "07134045",
+        "deciding_oe": "L100039.OE.272257124",
+        "intake_oe": "L100039.OE.266511897",
+        "source": "https://www.idar-oberstein.de/buergerservice/leistungen/RLP%3Aentry%3A2675071%3AANLR-VLR/wohngeld-erstmalig-oder-neu-beantragen/"
+      },
+      {
+        "territory": "ags",
+        "prefix": "07138045",
+        "deciding_oe": "L100039.OE.237850582",
+        "intake_oe": "L100039.OE.208443859",
+        "source": "https://www.neuwied.de/stadtleben/rathaus/aemter-und-abteilungen/detail/stadtverwaltung-neuwied-amt-fuer-soziales-senioren-und-integration-237850582"
+      }
+    ],
+    "reviewed_districts": {
+      "06431": {
+        "deciding_oe": "L100001.OE.355716717",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_355716717",
+        "filing_by_territory": {
+          "06431004": {
+            "L100001.OE.372979605": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_372979605"
+          },
+          "06431005": {
+            "L100001.OE.391683070": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_391683070"
+          },
+          "06431012": {
+            "L100001.OE.9161749": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9161749"
+          },
+          "06431014": {
+            "L100001.OE.377596317": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_377596317"
+          }
+        }
+      },
+      "06432": {
+        "deciding_oe": "L100001.OE.386620593",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_386620593",
+        "filing_by_territory": {
+          "06432011": {
+            "L100001.OE.9026381": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9026381",
+            "L100001.OE.375972522": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_375972522"
+          },
+          "06432015": {
+            "L100001.OE.357687447": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_357687447"
+          }
+        }
+      },
+      "06434": {
+        "deciding_oe": "L100001.OE.9758556",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9758556",
+        "filing_by_territory": {
+          "06434006": {
+            "L100001.OE.350249904": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_350249904"
+          },
+          "06434008": {
+            "L100001.OE.9125516": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9125516"
+          },
+          "06434010": {
+            "L100001.OE.9045345": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9045345"
+          }
+        }
+      },
+      "06435": {
+        "deciding_oe": "L100001.OE.10166436",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_10166436",
+        "filing_by_territory": {
+          "06435008": {
+            "L100001.OE.9220707": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9220707"
+          },
+          "06435023": {
+            "L100001.OE.9126855": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9126855"
+          }
+        }
+      },
+      "06436": {
+        "deciding_oe": "L100001.OE.431308994",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_431308994",
+        "filing_by_territory": {
+          "06436011": {
+            "L100001.OE.10709803": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_10709803"
+          }
+        }
+      },
+      "06438": {
+        "deciding_oe": "L100001.OE.355711168",
+        "source": "https://www.kreis-offenbach.de/Service/%C3%84mter/Sozialamt/Wohngeldstelle/Kontakt-zur-Wohngeldstelle/",
+        "filing_by_territory": {
+          "06438002": {
+            "L100001.OE.380690868": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_380690868"
+          },
+          "06438006": {
+            "L100001.OE.379073601": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_379073601"
+          },
+          "06438008": {
+            "L100001.OE.420298991": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_420298991"
+          },
+          "06438013": {
+            "L100001.OE.351248569": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_351248569"
+          }
+        }
+      },
+      "06631": {
+        "deciding_oe": "L100001.OE.350271012",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_350271012",
+        "filing_by_territory": {
+          "06631021": {
+            "L100001.OE.430153126": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_430153126"
+          }
+        }
+      },
+      "06632": {
+        "deciding_oe": "L100001.OE.389158717",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_389158717",
+        "filing_by_territory": {
+          "06632008": {
+            "L100001.OE.9123543": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9123543"
+          }
+        }
+      },
+      "06633": {
+        "deciding_oe": "L100001.OE.386860553",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_386860553",
+        "filing_by_territory": {
+          "06633001": {
+            "L100001.OE.9397431": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9397431"
+          },
+          "06633010": {
+            "L100001.OE.9066461": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9066461"
+          },
+          "06633019": {
+            "L100001.OE.9158355": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9158355"
+          },
+          "06633020": {
+            "L100001.OE.420360512": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_420360512"
+          }
+        }
+      },
+      "06634": {
+        "deciding_oe": "L100001.OE.382733704",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_382733704",
+        "filing_by_territory": {
+          "06634001": {
+            "L100001.OE.354583615": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_354583615"
+          },
+          "06634017": {
+            "L100001.OE.356802276": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_356802276"
+          },
+          "06634022": {
+            "L100001.OE.443521031": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_443521031"
+          }
+        }
+      },
+      "06635": {
+        "deciding_oe": "L100001.OE.365597057",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_365597057",
+        "filing_by_territory": {
+          "06635003": {
+            "L100001.OE.346885823": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_346885823"
+          },
+          "06635007": {
+            "L100001.OE.9053013": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9053013"
+          },
+          "06635018": {
+            "L100001.OE.9194467": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9194467",
+            "L100001.OE.9189627": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9189627"
+          },
+          "06635021": {
+            "L100001.OE.9202259": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9202259"
+          }
+        }
+      },
+      "06636": {
+        "deciding_oe": "L100001.OE.393555942",
+        "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_393555942",
+        "filing_by_territory": {
+          "06636001": {
+            "L100001.OE.9161193": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9161193"
+          },
+          "06636010": {
+            "L100001.OE.9044035": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9044035"
+          }
+        }
+      },
+      "07131": {
+        "deciding_oe": "L100039.OE.266267370",
+        "source": "https://kreis-ahrweiler.de/gesundheit_soziales/wohngeld-aw/",
+        "filing_by_territory": {
+          "07131077": {
+            "L100039.OE.208406670": null
+          }
+        }
+      },
+      "07137": {
+        "deciding_oe": "L100039.OE.316890755",
+        "source": "https://www.kvmyk.de/buergerservice-views/leistungen/RLP%3Aentry%3A114553%3AANLR-VLR/wohngeld-erstmalig-oder-neu-beantragen/",
+        "filing_by_territory": {
+          "071375007": {
+            "L100039.OE.228806920": null,
+            "L100039.OE.228806942": "https://www.vg-vallendar.de/buergerservice-views/abteilungen/RLP%3Adepartment%3A346079/teilbereich-3-1-bildung-soziales-und-buergerservice/"
+          }
+        }
+      },
+      "07138": {
+        "deciding_oe": "L100039.OE.208443859",
+        "source": "https://www.kreis-neuwied.de/buergerservice-views/leistungen/RLP%3Aentry%3A2225563%3AANLR-VLR/wohngeld-erstmalig-oder-neu-beantragen/",
+        "filing_by_territory": {
+          "071385001": {
+            "L100039.OE.230575348": "https://www.vg-asbach.de/buergerservice/leistungen/RLP%3Aentry%3A104762%3AANLR-VLR/wohngeldantraege-kreis-neuwied/"
+          },
+          "071385004": {
+            "L100039.OE.278596071": "https://www.vg-linz.de/buergerservice-views/abteilungen/RLP%3Adepartment%3A368662/soziales/"
+          }
+        }
+      },
+      "12061": {
+        "deciding_oe": "L100041.OE.110370902",
+        "source": "https://www.wildau.de/dienstleistung/wohngeldantrag/",
+        "filing_by_territory": {
+          "12061540": {
+            "L100041.OE.108388162": null
+          }
+        }
+      },
+      "12062": {
+        "deciding_oe": "L100041.OE.115747925",
+        "source": "https://www.lkee.de/Aktuelles-Kreistag/Pressemitteilungen/PressPI-Wohngeld.php?FID=2112.4946.1&ModID=255",
+        "filing_by_territory": {
+          "12062461": {
+            "L100041.OE.109361500": null
+          }
+        }
+      },
+      "12063": {
+        "deciding_oe": "L100041.OE.108393806",
+        "source": "https://www.havelland.de/buergerservice/anliegen-a-z/einzelansicht/anliegen/wohngeld/",
+        "filing_by_territory": {
+          "12063189": {
+            "L100041.OE.108387173": null
+          }
+        }
+      },
+      "12064": {
+        "deciding_oe": "L100041.OE.101664736",
+        "source": "https://service.lkmol.de/dienstleistungen/-/egov-bis-detail/dienstleistung/18831/show",
+        "filing_by_territory": {
+          "12064227": {
+            "L100041.OE.108387140": null
+          },
+          "12064336": {
+            "L100041.OE.108387179": null
+          }
+        }
+      },
+      "12065": {
+        "deciding_oe": "L100041.OE.117039342",
+        "source": "https://serviceportal.oberhavel.de/dienstleistungen/-/egov-bis-detail/dienstleistung/1593/show",
+        "filing_by_territory": {
+          "12065193": {
+            "L100041.OE.108387157": null
+          },
+          "12065225": {
+            "L100041.OE.108387175": null
+          },
+          "12065356": {
+            "L100041.OE.120012299": "https://serviceportal.dikom-bb.de/stadt-zehdenick/einrichtung/einwohnermeldeamt"
+          }
+        }
+      },
+      "12067": {
+        "deciding_oe": "L100041.OE.129938074",
+        "source": "https://www.erkner.de/rathaus-und-buergerservice/buergerservice/anliegen-a-z/wohngeld.html",
+        "filing_by_territory": {
+          "12067124": {
+            "L100041.OE.108387108": null
+          }
+        }
+      },
+      "12068": {
+        "deciding_oe": "L100041.OE.116219096",
+        "source": "https://www.kyritz.de/dienstleistung/anzeigen/id/10543/wohngeld.html?browser=1",
+        "filing_by_territory": {
+          "12068181": {
+            "L100041.OE.108387136": null
+          },
+          "12068264": {
+            "L100041.OE.109402114": "https://www.kyritz.de/dienstleistung/anzeigen/id/10543/wohngeld.html?browser=1"
+          },
+          "12068353": {
+            "L100041.OE.108388113": null
+          },
+          "12068477": {
+            "L100041.OE.108388167": null
+          }
+        }
+      },
+      "12071": {
+        "deciding_oe": "L100041.OE.110094337",
+        "source": "https://www.lkspn.de/buergerservice/dezernate-fachbereiche/186-sachgebiet-sg-wohngeld.html",
+        "filing_by_territory": {
+          "12071057": {
+            "L100041.OE.108387101": null
+          },
+          "12071244": {
+            "L100041.OE.108387148": null
+          },
+          "12071408": {
+            "L100041.OE.108388159": null
+          }
+        }
+      },
+      "12073": {
+        "deciding_oe": "L100041.OE.117137014",
+        "source": "https://portal.uckermark.de/dienstleistungen/-/egov-bis-detail/dienstleistung/2150/show",
+        "filing_by_territory": {
+          "12073008": {
+            "L100041.OE.108384671": null
+          },
+          "12073069": {
+            "L100041.OE.108384686": null
+          },
+          "12073384": {
+            "L100041.OE.108387167": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3235 @@
+[
+  [
+    "2026-06-11-berlin-bis-demote.yaml",
+    {
+      "action": "remove_competence",
+      "reason": "The Business Immigration Service is LEA's employer/skilled-worker branch, not the general Ausländerbehörde for residents; replaced as THE Berlin ABH answer by the general LEA record (2026-06-11-berlin-lea.yaml).\n",
+      "source": "https://www.berlin.de/einwanderung/ueber-uns/",
+      "date": "2026-06-11",
+      "expires": "2026-12-31",
+      "match": {
+        "name": "LEA, Business Immigration Service (BIS)"
+      },
+      "competence": {
+        "kind": "auslaenderbehoerde",
+        "area_prefix": "11000000"
+      }
+    }
+  ],
+  [
+    "2026-06-11-berlin-laf.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Berlin's primary authority for asylum seekers' benefits (AsylbLG) during and after reception is the Landesamt für Flüchtlingsangelegenheiten (LAF); the PVOG harvest surfaces only the district Sozialämter (responsible after assignment to a Bezirk). Both are legitimate; LAF is added as an additional rank-0 candidate; the existing multi-candidate caveat correctly tells users to confirm which applies to their situation.\n",
+      "source": "https://www.berlin.de/laf/",
+      "date": "2026-06-11",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "asylblg_behoerde",
+        "name": "Landesamt für Flüchtlingsangelegenheiten (LAF) Berlin",
+        "city": "Berlin",
+        "web": "https://www.berlin.de/laf/"
+      },
+      "competences": [
+        {
+          "kind": "asylblg_behoerde",
+          "level": "gemeinde",
+          "area": "11000000",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-06-11-berlin-lea.yaml",
+    {
+      "action": "add_authority",
+      "reason": "PVOG surfaces only \"LEA, Business Immigration Service (BIS)\"; the employer/skilled-worker branch; as Berlin's Ausländerbehörde. The general immigration authority for residents is the Landesamt für Einwanderung (LEA) itself.\n",
+      "source": "https://www.berlin.de/einwanderung/",
+      "date": "2026-06-11",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "auslaenderbehoerde",
+        "name": "Landesamt für Einwanderung (LEA) Berlin",
+        "city": "Berlin",
+        "web": "https://www.berlin.de/einwanderung/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "gemeinde",
+          "area": "11000000",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-06-11-ingolstadt-asylblg-dedupe.yaml",
+    {
+      "action": "remove_competence",
+      "reason": "PVOG lists both the generic \"Stadt Ingolstadt - Amt für Soziales\" and the precise \"Stadt Ingolstadt - Flucht und Integration - Asylbewerberleistungen\" as AsylbLG offices. The latter is the actual intake unit; the generic Amt für Soziales keeps its sozialamt competence and is removed only as an AsylbLG candidate to avoid a fake ambiguity.\n",
+      "source": "https://www.ingolstadt.de/ (Verwaltungsgliederung: Flucht und Integration)",
+      "date": "2026-06-11",
+      "expires": "2026-12-31",
+      "match": {
+        "name": "Stadt Ingolstadt - Amt für Soziales"
+      },
+      "competence": {
+        "kind": "asylblg_behoerde",
+        "area_prefix": "09161"
+      }
+    }
+  ],
+  [
+    "2026-07-06-bamf-bamberg.yaml",
+    {
+      "action": "add_authority",
+      "reason": "BAMF Außenstelle Bamberg (in der ANKER-Einrichtung Oberfranken); a regional branch (Außenstelle) of the BAMF headquarters in Nürnberg, added for SNTIQ's Bavaria focus. Applicants are assigned via the Land reception system, not a fixed per-Kreis territory, so a Bayern-wide land-level competence (area '09') at rank 1 models it honestly as a subordinate regional office. Parent relation to the Nürnberg HQ noted but not modelled (override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/DE/Behoerde/Aufbau/Standorte/standorte-node.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "BAMF - Außenstelle Bamberg (ANKER-Einrichtung Oberfranken)",
+        "street": "Buchenstraße 4",
+        "plz": "96050",
+        "city": "Bamberg",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bamf-deggendorf.yaml",
+    {
+      "action": "add_authority",
+      "reason": "BAMF Außenstelle Deggendorf (Niederbayern); a regional branch (Außenstelle) of the BAMF headquarters in Nürnberg, added for SNTIQ's Bavaria focus. Applicants are assigned via the Land reception system, not a fixed per-Kreis territory, so a Bayern-wide land-level competence (area '09') at rank 1 models it honestly as a subordinate regional office. Parent relation to the Nürnberg HQ noted but not modelled (override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/DE/Behoerde/Aufbau/Standorte/standorte-node.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "BAMF - Außenstelle Deggendorf",
+        "street": "Stadtfeldstraße 11",
+        "plz": "94469",
+        "city": "Deggendorf",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bamf-hq.yaml",
+    {
+      "action": "add_authority",
+      "reason": "The Bundesamt für Migration und Flüchtlinge (BAMF) is the federal authority that DECIDES asylum applications nationwide (§5 AsylG). Its processing delay is what triggers the §75 VwGO Untätigkeitsklage, yet the automated sources (PVOG/BayernPortal) surface only the local AsylbLG benefit offices; the deciding federal body was entirely absent. Added as the nationwide rank-0 asylum-decision authority: one land-level competence row per Bundesland (01..16), so every Gemeinde resolves to the BAMF for kind 'bamf'. Headquarters (Zentrale) in Nürnberg; regional Außenstellen are added separately (see the bamf-* branch overrides) and are subordinate to this HQ (parent relation noted but not modelled; the override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/DE/Behoerde/Aufbau/Standorte/standorte-node.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "Bundesamt für Migration und Flüchtlinge (BAMF) - Zentrale",
+        "street": "Frankenstraße 210",
+        "plz": "90461",
+        "city": "Nürnberg",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "01",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "02",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "03",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "04",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "05",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "06",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "07",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "08",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "10",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "11",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "12",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "13",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "14",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "15",
+          "rank": 0
+        },
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "16",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bamf-muenchen.yaml",
+    {
+      "action": "add_authority",
+      "reason": "BAMF Außenstelle München; a regional branch (Außenstelle) of the BAMF headquarters in Nürnberg, added for SNTIQ's Bavaria focus. As with all Außenstellen, applicants are assigned via the Land reception system rather than a fixed per-Kreis territory, so a Bayern-wide land-level competence (area '09') at rank 1 models it honestly as a subordinate regional office. Parent relation to the Nürnberg HQ noted but not modelled (override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/SharedDocs/Struktur/Organisationseinheiten/DE/Standorte/muenchen-liegenschaft-1-as-einheit.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "BAMF - Außenstelle München",
+        "street": "Streitfeldstraße 39",
+        "plz": "81673",
+        "city": "München",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bamf-regensburg.yaml",
+    {
+      "action": "add_authority",
+      "reason": "BAMF Außenstelle Regensburg (Oberpfalz); a regional branch (Außenstelle) of the BAMF headquarters in Nürnberg, added for SNTIQ's Bavaria focus. Applicants are assigned via the Land reception system, not a fixed per-Kreis territory, so a Bayern-wide land-level competence (area '09') at rank 1 models it honestly as a subordinate regional office. Parent relation to the Nürnberg HQ noted but not modelled (override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/DE/Behoerde/Aufbau/Standorte/standorte-node.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "BAMF - Außenstelle Regensburg",
+        "street": "Bajuwarenstraße 4",
+        "plz": "93053",
+        "city": "Regensburg",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bamf-zirndorf.yaml",
+    {
+      "action": "add_authority",
+      "reason": "BAMF Außenstelle Zirndorf (in der ANKER-Einrichtung Mittelfranken); a regional branch (Außenstelle) of the BAMF headquarters in Nürnberg, added for SNTIQ's Bavaria focus. Asylum applicants are distributed to branches via the Land reception system (EASY/Königsteiner Schlüssel), not by a fixed per-Kreis territory, so a Bayern-wide land-level competence (area '09') at rank 1 is the honest modelling: subordinate regional office, not THE local answer. Parent relation to the Nürnberg HQ noted but not modelled (override mechanism cannot add authority_edge rows).\n",
+      "source": "https://www.bamf.de/SharedDocs/Struktur/Organisationseinheiten/DE/Standorte/zirndorf-anker-einheit.html",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bamf",
+        "name": "BAMF - Außenstelle Zirndorf (ANKER-Einrichtung Mittelfranken)",
+        "street": "Rothenburger Straße 29",
+        "plz": "90513",
+        "city": "Zirndorf",
+        "web": "https://www.bamf.de"
+      },
+      "competences": [
+        {
+          "kind": "bamf",
+          "level": "land",
+          "area": "09",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-07-06-bundespolizei-praesidium.yaml",
+    {
+      "action": "add_authority",
+      "reason": "The Bundespolizei (Federal Police) is the federal authority for border control / Grenzübertritt (§2 BPolG); relevant to migration matters (entry, Zurückweisung, Grenzübertrittsbescheinigung) that sit alongside the BAMF asylum process, and entirely absent from the automated sources. Added at the level of the Bundespolizeipräsidium in Potsdam with a nationwide land-level competence (one row per Bundesland 01..16). The subordinate Bundespolizeidirektionen/-inspektionen are intentionally NOT added; their per-region boundaries could not be verified cheaply and honesty is preferred over unverified coverage.\n",
+      "source": "https://www.bundespolizei.de/die-bundespolizei/organisation/bundespolizeipraesidium-potsdam",
+      "date": "2026-07-06",
+      "expires": "2026-12-31",
+      "authority": {
+        "kind": "bundespolizei",
+        "name": "Bundespolizeipräsidium",
+        "street": "Heinrich-Mann-Allee 103",
+        "plz": "14473",
+        "city": "Potsdam",
+        "web": "https://www.bundespolizei.de"
+      },
+      "competences": [
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "01",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "02",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "03",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "04",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "05",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "06",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "07",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "08",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "09",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "10",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "11",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "12",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "13",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "14",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "15",
+          "rank": 0
+        },
+        {
+          "kind": "bundespolizei",
+          "level": "land",
+          "area": "16",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-bb-masgz.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 7 Abs. 2 OBG BB (zuletzt geändert durch Artikel 41 des Gesetzes vom 5. März 2024): die Aufsicht über die Kreisordnungsbehörden führt der jeweilige Fachminister; § 1 Abs. 1 Nr. 1 AuslRZV (zuletzt geändert durch Verordnung vom 30. Oktober 2026): Ausländerbehörden sind die kreisfreien Städte und Landkreise als Kreisordnungsbehörden; Fachminister for 'Ausländer- und Asylrecht' is the MASGZ according to the Bekanntmachung der Geschäftsbereiche der obersten Landesbehörden vom 5. Juni 2026 (GVBl. II/26 Nr. 25, mit Wirkung vom 18. März 2026), https://bravors.brandenburg.de/verordnungen/gbol, read 2026-12-02 (not MIK). Exception not modelled: the Große kreisangehörige Stadt Schwedt/Oder is its own Ausländerbehörde (§ 1 Abs. 1 Nr. 1 AuslRZV) under the Aufsicht of the Landrat Uckermark (§ 7 Abs. 1 OBG); the register lists the Landkreis Uckermark office for Schwedt. Card from https://masgz.brandenburg.de/masgz/de/impressum/, read 2026-12-02.\n",
+      "source": "https://bravors.brandenburg.de/gesetze/obg",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Ministerium für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt des Landes Brandenburg",
+        "street": "Henning-von-Tresckow-Straße 2-13",
+        "plz": "14467",
+        "city": "Potsdam",
+        "phone": "+49 331 866-0",
+        "fax": "+49 331 866-5108",
+        "email": "poststelle@masgz.brandenburg.de",
+        "web": "https://masgz.brandenburg.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "12",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-be-seninnsport.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 1 EinwLAErG (Gesetz zur Errichtung eines Landesamtes für Einwanderung vom 9. Oktober 2019, zuletzt geändert 11.07.2023): das Landesamt für Einwanderung ist nachgeordnete Behörde der für Inneres zuständigen Senatsverwaltung; § 2: das LEA nimmt die Aufgaben der Ausländerbehörde wahr (soweit nicht die Bezirksämter nach Nr. 22a Abs. 2 ZustKat Ord zuständig sind). Read on gesetze.berlin.de (juris, via the VPS) 2026-12-02. Card from https://www.berlin.de/sen/inneres/impressum/, read 2026-12-02.\n",
+      "source": "https://gesetze.berlin.de/perma?d=jlr-NNLBE00004DB7",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Senatsverwaltung für Inneres und Sport",
+        "street": "Klosterstraße 47",
+        "plz": "10179",
+        "city": "Berlin",
+        "web": "https://www.berlin.de/sen/inneres/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "11",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-bw-freiburg.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the unteren Ausländerbehörden of Regierungsbezirk Freiburg (AGS 083xx): § 2 Satz 1 Nr. 2 und 3 AAZuVO vom 2. Dezember 2008 (GBl. 2008, 465), zuletzt geändert durch Verordnung vom 20. Februar 2025 (GBl. 2025 Nr. 27): Regierungspräsidien sind höhere, die unteren Verwaltungsbehörden untere Ausländerbehörden; § 20 Abs. 2 LVG (Fachaufsicht über die Landratsämter) und § 21 Abs. 2 LVG (Stadtkreise, Große Kreisstädte) vom 14. Oktober 2008. Read on landesrecht-bw.de (juris, via the VPS) 2026-12-02. Card as verified by the Chamfer session from rp.baden-wuerttemberg.de on 2026-12-02 (competence.ts BW_RP), not re-read here.\n",
+      "source": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007F1D",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Freiburg",
+        "street": "Kaiser-Joseph-Straße 167",
+        "plz": "79098",
+        "city": "Freiburg im Breisgau",
+        "phone": "0761 208-0",
+        "fax": "0761 208-394200",
+        "email": "poststelle@rpf.bwl.de",
+        "web": "https://rp.baden-wuerttemberg.de/rpf/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08311",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08315",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08316",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08317",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08325",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08326",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08327",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08335",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08336",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08337",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-bw-karlsruhe.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the unteren Ausländerbehörden of Regierungsbezirk Karlsruhe (AGS 082xx): § 2 Satz 1 Nr. 2 und 3 AAZuVO vom 2. Dezember 2008 (GBl. 2008, 465), zuletzt geändert durch Verordnung vom 20. Februar 2025 (GBl. 2025 Nr. 27): Regierungspräsidien sind höhere, die unteren Verwaltungsbehörden untere Ausländerbehörden; § 20 Abs. 2 LVG (Fachaufsicht über die Landratsämter) und § 21 Abs. 2 LVG (Stadtkreise, Große Kreisstädte) vom 14. Oktober 2008. Read on landesrecht-bw.de (juris, via the VPS) 2026-12-02. Card as verified by the Chamfer session from rp.baden-wuerttemberg.de on 2026-12-02 (competence.ts BW_RP), not re-read here.\n",
+      "source": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007F1D",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Karlsruhe",
+        "street": "Schlossplatz 1-3",
+        "plz": "76131",
+        "city": "Karlsruhe",
+        "phone": "0721 926-0",
+        "fax": "0721 926-6211",
+        "web": "https://rp.baden-wuerttemberg.de/rpk/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08211",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08212",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08215",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08216",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08221",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08222",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08225",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08226",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08231",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08235",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08236",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08237",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-bw-stuttgart.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the unteren Ausländerbehörden of Regierungsbezirk Stuttgart (AGS 081xx): § 2 Satz 1 Nr. 2 und 3 AAZuVO vom 2. Dezember 2008 (GBl. 2008, 465), zuletzt geändert durch Verordnung vom 20. Februar 2025 (GBl. 2025 Nr. 27): Regierungspräsidien sind höhere, die unteren Verwaltungsbehörden untere Ausländerbehörden; § 20 Abs. 2 LVG (Fachaufsicht über die Landratsämter) und § 21 Abs. 2 LVG (Stadtkreise, Große Kreisstädte) vom 14. Oktober 2008. Read on landesrecht-bw.de (juris, via the VPS) 2026-12-02. Card as verified by the Chamfer session from rp.baden-wuerttemberg.de on 2026-12-02 (competence.ts BW_RP), not re-read here.\n",
+      "source": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007F1D",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Stuttgart",
+        "street": "Ruppmannstraße 21",
+        "plz": "70565",
+        "city": "Stuttgart",
+        "phone": "0711 904-0",
+        "fax": "0711 904-11190",
+        "email": "poststelle@rps.bwl.de",
+        "web": "https://rp.baden-wuerttemberg.de/rps/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08111",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08115",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08116",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08117",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08118",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08119",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08121",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08125",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08126",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08127",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08128",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08135",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08136",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-bw-tuebingen.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the unteren Ausländerbehörden of Regierungsbezirk Tübingen (AGS 084xx): § 2 Satz 1 Nr. 2 und 3 AAZuVO vom 2. Dezember 2008 (GBl. 2008, 465), zuletzt geändert durch Verordnung vom 20. Februar 2025 (GBl. 2025 Nr. 27): Regierungspräsidien sind höhere, die unteren Verwaltungsbehörden untere Ausländerbehörden; § 20 Abs. 2 LVG (Fachaufsicht über die Landratsämter) und § 21 Abs. 2 LVG (Stadtkreise, Große Kreisstädte) vom 14. Oktober 2008. Read on landesrecht-bw.de (juris, via the VPS) 2026-12-02. Card as verified by the Chamfer session from rp.baden-wuerttemberg.de on 2026-12-02 (competence.ts BW_RP), not re-read here.\n",
+      "source": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007F1D",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Tübingen",
+        "street": "Konrad-Adenauer-Str. 20",
+        "plz": "72072",
+        "city": "Tübingen",
+        "phone": "07071 757-0",
+        "web": "https://rp.baden-wuerttemberg.de/rpt/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08415",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08416",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08417",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08421",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08425",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08426",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08435",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08436",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "08437",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-mittelfranken.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Mittelfranken (AGS 095xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.mittelfranken.bayern.de/meta/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Mittelfranken",
+        "street": "Promenade 27",
+        "plz": "91522",
+        "city": "Ansbach",
+        "phone": "0981 53-0",
+        "fax": "0981 53-1456",
+        "email": "poststelle@reg-mfr.bayern.de",
+        "web": "https://www.regierung.mittelfranken.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09561",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09562",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09563",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09564",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09565",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09571",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09572",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09573",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09574",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09575",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09576",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09577",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09561",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09562",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09563",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09564",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09565",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09571",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09572",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09573",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09574",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09575",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09576",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09577",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-niederbayern.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Niederbayern (AGS 092xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.niederbayern.bayern.de/meta/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Niederbayern",
+        "street": "Regierungsplatz 540",
+        "plz": "84028",
+        "city": "Landshut",
+        "phone": "+49 871 808-01",
+        "fax": "+49 871 808-1002",
+        "email": "poststelle@reg-nb.bayern.de",
+        "web": "https://www.regierung.niederbayern.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09261",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09262",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09263",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09271",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09272",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09273",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09274",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09275",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09276",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09277",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09278",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09279",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09261",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09262",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09263",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09271",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09272",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09273",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09274",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09275",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09276",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09277",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09278",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09279",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-oberbayern.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Oberbayern (AGS 091xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.oberbayern.bayern.de/meta/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Oberbayern",
+        "street": "Maximilianstraße 39",
+        "plz": "80538",
+        "city": "München",
+        "phone": "+49 89 2176-0",
+        "fax": "+49 89 2176-2914",
+        "email": "poststelle@reg-ob.bayern.de",
+        "web": "https://www.regierung.oberbayern.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09161",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09162",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09163",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09171",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09172",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09173",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09174",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09175",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09176",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09177",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09178",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09179",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09180",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09181",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09182",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09183",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09184",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09185",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09186",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09187",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09188",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09189",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09190",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09161",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09162",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09163",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09171",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09172",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09173",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09174",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09175",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09176",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09177",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09178",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09179",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09180",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09181",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09182",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09183",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09184",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09185",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09186",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09187",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09188",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09189",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09190",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-oberfranken.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Oberfranken (AGS 094xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.oberfranken.bayern.de/service/hilfe/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Oberfranken",
+        "street": "Ludwigstraße 20",
+        "plz": "95444",
+        "city": "Bayreuth",
+        "phone": "0921 604-0",
+        "fax": "0921 604-41258",
+        "email": "poststelle@reg-ofr.bayern.de",
+        "web": "https://www.regierung.oberfranken.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09461",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09462",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09463",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09464",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09471",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09472",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09473",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09474",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09475",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09476",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09477",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09478",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09479",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09461",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09462",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09463",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09464",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09471",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09472",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09473",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09474",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09475",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09476",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09477",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09478",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09479",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-oberpfalz.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Oberpfalz (AGS 093xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.oberpfalz.bayern.de/meta/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung der Oberpfalz",
+        "street": "Emmeramsplatz 8",
+        "plz": "93047",
+        "city": "Regensburg",
+        "phone": "+49 941 5680-0",
+        "fax": "+49 941 5680-1199",
+        "email": "poststelle@reg-opf.bayern.de",
+        "web": "https://www.regierung.oberpfalz.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09361",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09362",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09363",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09371",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09372",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09373",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09374",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09375",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09376",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09377",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09361",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09362",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09363",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09371",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09372",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09373",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09374",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09375",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09376",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09377",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-schwaben.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Schwaben (AGS 097xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.schwaben.bayern.de/meta/impressum/index.html, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Schwaben",
+        "street": "Fronhof 10",
+        "plz": "86152",
+        "city": "Augsburg",
+        "phone": "+49 821 327-01",
+        "fax": "+49 821 327-2289",
+        "email": "poststelle@reg-schw.bayern.de",
+        "web": "https://www.regierung.schwaben.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09761",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09762",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09763",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09764",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09771",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09772",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09773",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09774",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09775",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09776",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09777",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09778",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09779",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09780",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09761",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09762",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09763",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09764",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09771",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09772",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09773",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09774",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09775",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09776",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09777",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09778",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09779",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09780",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-by-unterfranken.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Unterfranken (AGS 096xx): § 1 Nr. 1 und Nr. 2 Buchst. a ZustVAuslR vom 27. August 2018 (GVBl. S. 714, 738), zuletzt geändert durch Verordnung vom 19. Juni 2026 (GVBl. S. 362): Kreisverwaltungsbehörden sind untere, die Regierungen Höhere Ausländerbehörden; für kreisfreie Städte (übertragener Wirkungskreis) zusätzlich Art. 115 Abs. 1 Satz 2 i. V. m. Art. 110 Satz 2 GO. Read on BAYERN.RECHT 2026-12-02. Also sozialamt (örtliche Träger der Sozialhilfe = kreisfreie Gemeinden und Landkreise, § 3 Abs. 2 SGB XII): Rechtsaufsicht only, Art. 80 Abs. 1 Satz 3 und Abs. 2 AGSG (Aufgaben im eigenen Wirkungskreis; \"Die Rechtsaufsicht obliegt den Regierungen\"), https://www.gesetze-bayern.de/Content/Document/BayAGSG-80, read 2026-12-02; the Bezirke are überörtliche Träger for the benefits of Art. 82 AGSG (not modelled). Card from the Regierung's Impressum https://www.regierung.unterfranken.bayern.de/meta/kontakt_impressum/index.php, read 2026-12-02.\n",
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayZustVAuslR-1",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierung von Unterfranken",
+        "street": "Peterplatz 9",
+        "plz": "97070",
+        "city": "Würzburg",
+        "phone": "0931 380-00",
+        "fax": "0931 380-2222",
+        "email": "poststelle@reg-ufr.bayern.de",
+        "web": "https://www.regierung.unterfranken.bayern.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09661",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09662",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09663",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09671",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09672",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09673",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09674",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09675",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09676",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09677",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09678",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "09679",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09661",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09662",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09663",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09671",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09672",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09673",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09674",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09675",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09676",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09677",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09678",
+          "rank": 1
+        },
+        {
+          "kind": "sozialamt",
+          "level": "kreis",
+          "area": "09679",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-hb-senatorin-inneres.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 1 und § 3 Abs. 1 der Bremer Verordnung über die Zuständigkeit der Verwaltungsbehörden nach dem Aufenthaltsgesetz vom 28. November 2017 (Brem.GBl. 2017, 581; zuletzt geändert durch Geschäftsverteilung des Senats vom 02.09.2025): Ausländerbehörden sind das Migrationsamt (Stadtgemeinde Bremen) und der Magistrat Bremerhaven; der Senator für Inneres und Sport ist oberste Landesbehörde im Sinne des Aufenthaltsgesetzes. § 130 Abs. 1 und § 131 BremPolG (Stand: Gesetz vom 26.05.2026): Fachaufsicht über die Ortspolizeibehörden und Sonderpolizeibehörden führt die fachlich zuständige Senatorin, mit Weisungsrecht; the Senatorin states on https://www.inneres.bremen.de/inneres/buerger-und-staat/auslaenderangelegenheiten-2103 (read 2026-12-02) that she 'übt auch die Fachaufsicht über die kommunalen Ausländerbehörden aus'; OVG Bremen 2 B 300/20 and 2 LC 166/20 apply the BremPolG supervision to both offices (as cited by two independent research runs; not re-read here). Read on transparenz.bremen.de 2026-12-02. Card from https://www.inneres.bremen.de/impressum-744, read 2026-12-02.\n",
+      "source": "https://www.transparenz.bremen.de/metainformationen/verordnung-ueber-die-zustaendigkeit-der-verwaltungsbehoerden-nach-dem-aufenthaltsgesetz-vom-28-november-2017-296336?asl=bremen203_tpgesetz.c.55340.de&template=20_gp_ifg_meta_detail_d",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Die Senatorin für Inneres und Sport",
+        "street": "Contrescarpe 22/24",
+        "plz": "28203",
+        "city": "Bremen",
+        "web": "https://www.inneres.bremen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "04",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-he-darmstadt.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Darmstadt (AGS 064xx): § 1 Satz 2 HessAuslZustV vom 4. Juni 2018, zuletzt geändert durch Verordnung vom 23. September 2026 (GVBl. 2026 Nr. 63): Ausländerbehörde ist die Kreisordnungsbehörde, in Sonderstatus-Städten die örtliche Ordnungsbehörde; § 86 Abs. 1 Nr. 2, Abs. 4 HSOG: Aufsichtsbehörde für diese ist das Regierungspräsidium (Dienst- und Fachaufsicht). Read on rv.hessenrecht.hessen.de (juris, via the VPS) 2026-12-02. Card from https://rp-darmstadt.hessen.de/impressum, read 2026-12-02.\n",
+      "source": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000050AF",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Darmstadt",
+        "street": "Luisenplatz 2",
+        "plz": "64283",
+        "city": "Darmstadt",
+        "phone": "+49 6151 12 0",
+        "fax": "+49 6151 12 6347",
+        "email": "poststelle@rpda.hessen.de",
+        "web": "https://rp-darmstadt.hessen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06411",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06412",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06413",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06414",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06431",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06432",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06433",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06434",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06435",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06436",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06437",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06438",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06439",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06440",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-he-giessen.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Gießen (AGS 065xx): § 1 Satz 2 HessAuslZustV vom 4. Juni 2018, zuletzt geändert durch Verordnung vom 23. September 2026 (GVBl. 2026 Nr. 63): Ausländerbehörde ist die Kreisordnungsbehörde, in Sonderstatus-Städten die örtliche Ordnungsbehörde; § 86 Abs. 1 Nr. 2, Abs. 4 HSOG: Aufsichtsbehörde für diese ist das Regierungspräsidium (Dienst- und Fachaufsicht). Read on rv.hessenrecht.hessen.de (juris, via the VPS) 2026-12-02. Card from https://rp-giessen.hessen.de/impressum, read 2026-12-02.\n",
+      "source": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000050AF",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Gießen",
+        "street": "Landgraf-Philipp-Platz 1-7",
+        "plz": "35390",
+        "city": "Gießen",
+        "phone": "+49 641 303 0",
+        "fax": "+49 641 303 2197",
+        "email": "poststelle@rpgi.hessen.de",
+        "web": "https://rp-giessen.hessen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06531",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06532",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06533",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06534",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06535",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-he-kassel.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Fachaufsicht over the Ausländerbehörden of Regierungsbezirk Kassel (AGS 066xx): § 1 Satz 2 HessAuslZustV vom 4. Juni 2018, zuletzt geändert durch Verordnung vom 23. September 2026 (GVBl. 2026 Nr. 63): Ausländerbehörde ist die Kreisordnungsbehörde, in Sonderstatus-Städten die örtliche Ordnungsbehörde; § 86 Abs. 1 Nr. 2, Abs. 4 HSOG: Aufsichtsbehörde für diese ist das Regierungspräsidium (Dienst- und Fachaufsicht). Read on rv.hessenrecht.hessen.de (juris, via the VPS) 2026-12-02. Card from https://rp-kassel.hessen.de/impressum, read 2026-12-02.\n",
+      "source": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000050AF",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Regierungspräsidium Kassel",
+        "street": "Am Alten Stadtschloss 1",
+        "plz": "34117",
+        "city": "Kassel",
+        "phone": "0561 106-0",
+        "email": "poststelle@rpks.hessen.de",
+        "web": "https://rp-kassel.hessen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06611",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06631",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06632",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06633",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06634",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06635",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "06636",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-mv-innenministerium.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 124 Abs. 2 KV M-V (Neufassung vom 16.05.2024): Fachaufsichtsbehörde für die Landrätinnen und Landräte ist die fachlich zuständige oberste Landesbehörde; § 86 Abs. 3 KV M-V: ebenso für die Oberbürgermeister der kreisfreien Städte; § 1 Abs. 1 Nr. 3, Abs. 2 ZuwZLVO M-V (zuletzt geändert durch Verordnung vom 25. Januar 2024): Landräte und Oberbürgermeister der kreisfreien Städte sind kommunale Ausländerbehörden im übertragenen Wirkungskreis; Nr. 1: das für Ausländerrecht zuständige Ministerium. Read on landesrecht-mv.de (juris, via the VPS) 2026-12-02. Ministry name and its subject 'Integration und Migration' from https://land-mv.de/landesregierung/ministerium-fuer-inneres-kommunales-und-bau (new legislative period, portal being rebuilt), read 2026-12-02; name, street and e-mail from the Landesregierung's privacy page https://land-mv.de/datenschutz, read 2026-12-02. Not confirmed: a post-election Organisationserlass allocating Ausländerrecht (caveat).\n",
+      "source": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV000070E5",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Ministerium für Inneres, Kommunales und Bau des Landes Mecklenburg-Vorpommern",
+        "street": "Alexandrinenstraße 1",
+        "plz": "19055",
+        "city": "Schwerin",
+        "email": "poststelle@im.mv-regierung.de",
+        "web": "https://land-mv.de/landesregierung/ministerium-fuer-inneres-kommunales-und-bau"
+      },
+      "caveats": [
+        {
+          "matter": null,
+          "severity": "warn",
+          "source": "override:unverified_card",
+          "text_de": "Karte nicht aus amtlicher Quelle bestätigt: Anschrift und E-Mail amtlich bestätigt (land-mv.de/datenschutz), die Zuständigkeit für das Ausländerrecht nach dem Regierungswechsel 2026 aber nicht durch einen geänderten Organisationserlass belegt; vor dem Versand prüfen."
+        }
+      ],
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "13",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-ni-innenministerium.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 171 Abs. 5 Satz 1 Nr. 1 NKomVG (zuletzt geändert durch Artikel 2 des Gesetzes vom 7. Oktober 2026): Fachaufsicht über Landkreise, Region Hannover, kreisfreie und große selbständige Städte, Landeshauptstadt Hannover und Stadt Göttingen führt die fachlich zuständige oberste Landesbehörde; § 1 Abs. 1 ZustVO-ASVS (Fassung ab 1. Juli 2025): die Landkreise und kreisfreien Städte sind Ausländerbehörde, die Zuständigkeit der selbständigen Gemeinden ist ausgeschlossen. The ministry lists 'Migration und Asyl' among its subjects. Read on NI-VORIS 2026-12-02. Card: provider address per § 5 DDG from https://www.mi.niedersachsen.de/startseite/service/impressum/impressum-63132.html, read 2026-12-02 (no general phone given there).\n",
+      "source": "https://voris.wolterskluwer-online.de/browse/document/a4d9cad0-aecd-3c7b-bae5-ccc26fbb6d22",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Niedersächsisches Ministerium für Inneres, Sport und Digitalisierung",
+        "street": "Schiffgraben 12",
+        "plz": "30159",
+        "city": "Hannover",
+        "web": "https://www.mi.niedersachsen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "03",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-nw-arnsberg.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Aufsicht over the unteren Ausländerbehörden of Regierungsbezirk Arnsberg (AGS 059xx): § 18 Abs. 5 ZustAVO NRW in der Fassung gültig ab 6. Dezember 2024: \"Die Aufsicht über die unteren Ausländerbehörden führt die Bezirksregierung.\" (untere Ausländerbehörden: § 1 Satz 1 Nr. 4 ZustAVO; Befugnisse §§ 8 bis 10 OBG, § 18 Abs. 6). Read on recht.nrw.de 2026-12-02. Card: https://www.bra.nrw.de/bezirksregierung/impressum, read 2026-12-02.\n",
+      "source": "https://recht.nrw.de/lrgv/rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo/#ss-18-aufsichtsbehorden",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Bezirksregierung Arnsberg",
+        "street": "Seibertzstraße 1",
+        "plz": "59821",
+        "city": "Arnsberg",
+        "phone": "02931 82-0",
+        "fax": "02931 82-2520",
+        "email": "poststelle@bra.nrw.de",
+        "web": "https://www.bra.nrw.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05911",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05913",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05914",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05915",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05916",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05954",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05958",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05962",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05966",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05970",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05974",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05978",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-nw-detmold.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Aufsicht over the unteren Ausländerbehörden of Regierungsbezirk Detmold (AGS 057xx): § 18 Abs. 5 ZustAVO NRW in der Fassung gültig ab 6. Dezember 2024: \"Die Aufsicht über die unteren Ausländerbehörden führt die Bezirksregierung.\" (untere Ausländerbehörden: § 1 Satz 1 Nr. 4 ZustAVO; Befugnisse §§ 8 bis 10 OBG, § 18 Abs. 6). Read on recht.nrw.de 2026-12-02. Card: https://serviceportal-detmold.de/detail/-/vr-bis-detail/einrichtung/17311/show (official service portal of the Stadt Detmold, Behördeninformationssystem), read 2026-12-02 (the Bezirksregierung's own site did not answer).\n",
+      "source": "https://recht.nrw.de/lrgv/rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo/#ss-18-aufsichtsbehorden",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Bezirksregierung Detmold",
+        "street": "Leopoldstraße 15",
+        "plz": "32756",
+        "city": "Detmold",
+        "phone": "05231 710",
+        "email": "poststelle@brdt.nrw.de",
+        "web": "https://www.bezreg-detmold.nrw.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05711",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05754",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05758",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05762",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05766",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05770",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05774",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-nw-duesseldorf.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Aufsicht over the unteren Ausländerbehörden of Regierungsbezirk Düsseldorf (AGS 051xx): § 18 Abs. 5 ZustAVO NRW in der Fassung gültig ab 6. Dezember 2024: \"Die Aufsicht über die unteren Ausländerbehörden führt die Bezirksregierung.\" (untere Ausländerbehörden: § 1 Satz 1 Nr. 4 ZustAVO; Befugnisse §§ 8 bis 10 OBG, § 18 Abs. 6). Read on recht.nrw.de 2026-12-02. Card: https://www.brd.nrw.de/impressum, read 2026-12-02.\n",
+      "source": "https://recht.nrw.de/lrgv/rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo/#ss-18-aufsichtsbehorden",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Bezirksregierung Düsseldorf",
+        "street": "Cecilienallee 2",
+        "plz": "40474",
+        "city": "Düsseldorf",
+        "phone": "0211 475-0",
+        "fax": "0211 475-2671",
+        "email": "poststelle@brd.nrw.de",
+        "web": "https://www.brd.nrw.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05111",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05112",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05113",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05114",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05116",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05117",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05119",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05120",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05122",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05124",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05154",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05158",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05162",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05166",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05170",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-nw-koeln.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Aufsicht over the unteren Ausländerbehörden of Regierungsbezirk Köln (AGS 053xx): § 18 Abs. 5 ZustAVO NRW in der Fassung gültig ab 6. Dezember 2024: \"Die Aufsicht über die unteren Ausländerbehörden führt die Bezirksregierung.\" (untere Ausländerbehörden: § 1 Satz 1 Nr. 4 ZustAVO; Befugnisse §§ 8 bis 10 OBG, § 18 Abs. 6). Read on recht.nrw.de 2026-12-02. Card: https://www.bezreg-koeln.nrw.de/impressum, read 2026-12-02.\n",
+      "source": "https://recht.nrw.de/lrgv/rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo/#ss-18-aufsichtsbehorden",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Bezirksregierung Köln",
+        "street": "Zeughausstraße 2-8",
+        "plz": "50667",
+        "city": "Köln",
+        "phone": "+49 221 147-0",
+        "email": "poststelle@bezreg-koeln.nrw.de",
+        "web": "https://www.bezreg-koeln.nrw.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05314",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05315",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05316",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05334",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05358",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05362",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05366",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05370",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05374",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05378",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05382",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-nw-muenster.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Aufsicht over the unteren Ausländerbehörden of Regierungsbezirk Münster (AGS 055xx): § 18 Abs. 5 ZustAVO NRW in der Fassung gültig ab 6. Dezember 2024: \"Die Aufsicht über die unteren Ausländerbehörden führt die Bezirksregierung.\" (untere Ausländerbehörden: § 1 Satz 1 Nr. 4 ZustAVO; Befugnisse §§ 8 bis 10 OBG, § 18 Abs. 6). Read on recht.nrw.de 2026-12-02. Card: https://www.brms.nrw.de/impressum, read 2026-12-02.\n",
+      "source": "https://recht.nrw.de/lrgv/rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo/#ss-18-aufsichtsbehorden",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Bezirksregierung Münster",
+        "street": "Domplatz 1-3",
+        "plz": "48143",
+        "city": "Münster",
+        "phone": "+49 251 411-0",
+        "fax": "+49 251 411-2525",
+        "email": "poststelle@brms.nrw.de",
+        "web": "https://www.bezreg-muenster.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05512",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05513",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05515",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05554",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05558",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05562",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05566",
+          "rank": 1
+        },
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "kreis",
+          "area": "05570",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-rp-add.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 107 Abs. 2 Satz 3 POG RP: \"Die Aufsichts- und Dienstleistungsdirektion führt die Fachaufsicht über die nachgeordneten allgemeinen Ordnungsbehörden.\"; § 1 Abs. 1 AufenthGZustV RP vom 14. Januar 2020 (GVBl. 2020, 29), zuletzt geändert durch § 44 des Gesetzes vom 22.12.2025: die Kreisordnungsbehörde ist Ausländerbehörde. Read on landesrecht.rlp.de (juris; AufenthGZustV from Kerf's held copy, POG via the VPS) 2026-12-02. Card from https://add.rlp.de/ueber-uns/impressum, read 2026-12-02.\n",
+      "source": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00005BDB",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Aufsichts- und Dienstleistungsdirektion (ADD)",
+        "street": "Willy-Brandt-Platz 3",
+        "plz": "54290",
+        "city": "Trier",
+        "phone": "+49 651 9494-0",
+        "fax": "+49 651 9494-170",
+        "email": "poststelle@add.rlp.de",
+        "web": "https://add.rlp.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "07",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-sh-sozialministerium.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 17 Abs. 2 LVwG SH: Fachaufsichtsbehörde über die Behörden der Kreise und kreisfreien Städte ist die fachlich zuständige oberste Landesbehörde; § 3 Abs. 1 AuslAufnVO (zuletzt geändert durch LVO vom 05.08.2025, GVOBl. 2025 Nr. 126): Ausländerbehörden sind die Landrätinnen und Landräte und die Bürgermeisterinnen und Bürgermeister der kreisfreien Städte als Kreisordnungsbehörden. Read on gesetze-rechtsprechung.sh.juris.de (via the VPS) 2026-12-02. Fachlich zuständig for Zuwanderung: the ministry named on https://www.schleswig-holstein.de/DE/landesregierung/themen/inneres-sicherheit-verwaltung/zuwanderung/zuwanderung_node (contact box), read 2026-12-02; card from the ministry page viii_node, read 2026-12-02.\n",
+      "source": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?d=jlr-NNLSH00002B40",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Ministerium für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung des Landes Schleswig-Holstein",
+        "street": "Adolf-Westphal-Straße 4",
+        "plz": "24143",
+        "city": "Kiel",
+        "email": "Poststelle@sozmi.landsh.de",
+        "web": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/VIII/viii_node"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "01",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-sl-mibs.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 3 Abs. 1 LVwAG SL vom 21. November 2007 (Amtsbl. 2007, 2393): \"Das Landesverwaltungsamt untersteht der Dienst- und Fachaufsicht des Ministeriums für Inneres, Familie, Frauen und Sport\" (today: Ministerium für Inneres, Bauen und Sport, as the PVOG record of the Zentrale Ausländerbehörde names it); § 2 Abs. 1 Nr. 2: the Landesverwaltungsamt took over the tasks of the Landkreise, the Stadtverband and the Landeshauptstadt Saarbrücken as Ausländerbehörden. Read on recht.saarland.de (juris, via the VPS) 2026-12-02. Card from the federal BIBB directory of competent bodies https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/competent_body/5_67676778/ and the Förderdatenbank des Bundes contact page, read 2026-12-02 (saarland.de answered 403, not bypassed).\n",
+      "source": "https://recht.saarland.de/perma?d=jlr-NNLSL0000A2FE",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Ministerium für Inneres, Bauen und Sport",
+        "street": "Franz-Josef-Röder-Straße 21",
+        "plz": "66119",
+        "city": "Saarbrücken",
+        "phone": "0681 501-00",
+        "fax": "0681 501-2146",
+        "email": "poststelle@innen.saarland.de",
+        "web": "https://www.saarland.de/mibs"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "10",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-sn-landesdirektion.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 2 Abs. 4 SächsAuslZuG (REVOSax, Fassung 9523.4, held copy observed 2026-11-26): \"Die Fachaufsicht über die unteren Ausländerbehörden führt die höhere Ausländerbehörde.\"; § 2 Abs. 1 Nr. 2: höhere Ausländerbehörde ist die Landesdirektion Sachsen; Nr. 3: Landkreise und Kreisfreie Städte sind untere Ausländerbehörden. Card from https://www.lds.sachsen.de/?art_param=376 (Impressum; Postadresse 09105 Chemnitz), read 2026-12-02.\n",
+      "source": "https://www.revosax.sachsen.de/vorschrift/9523#p2",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Landesdirektion Sachsen",
+        "street": "Altchemnitzer Straße 41",
+        "plz": "09120",
+        "city": "Chemnitz",
+        "phone": "0371 532-0",
+        "fax": "0371 532-1929",
+        "email": "post@lds.sachsen.de",
+        "web": "https://www.lds.sachsen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "14",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-st-landesverwaltungsamt.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 86 Abs. 1 Nr. 2 SOG LSA in der Fassung der Bekanntmachung vom 20. Mai 2014 (GVBl. LSA 2014, 182): Fachaufsicht über die Landkreise und kreisfreien Städte führen das Landesverwaltungsamt und die Fachministerien; § 1 Abs. 1 Nr. 13 AllgZustVO-Kom (GVBl. LSA 1994, 568) weist die Aufgaben der Ausländerbehörde nach § 71 Abs. 1 Satz 1 AufenthG den Landkreisen und kreisfreien Städten zu; § 155 Abs. 1 KVG LSA verweist für die Fachaufsicht auf die besonderen Gesetze. Inference: the Ausländerbehörde acts as Sicherheitsbehörde in the sense of the SOG (Gefahrenabwehr); no norm naming the Fachaufsicht in Ausländerrecht expressly was found. § 17 Abs. 2 OrgG LSA (GVBl. LSA 2015, 554): \"Fachaufsichtsbehörde ist die fachlich zuständige übergeordnete Landesbehörde, soweit durch Rechtsvorschrift nichts anderes bestimmt ist\"; the LVwA lists 'Fachaufsicht über die Ausländerbehörden' as a task of its Referat on https://lvwa.sachsen-anhalt.de/das-lvwa/kommunales-ordnung-verbraucherschutz-migration/auslaenderangelegenheiten-koordinierung-erstaufnahme (read 2026-12-02). Read on landesrecht.sachsen-anhalt.de (juris, via the VPS) 2026-12-02. Card from https://lvwa.sachsen-anhalt.de/das-lvwa (postal address and switchboard), read 2026-12-02.\n",
+      "source": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST00004123NN00000000232",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Landesverwaltungsamt Sachsen-Anhalt",
+        "street": "Ernst-Kamieth-Straße 2",
+        "plz": "06112",
+        "city": "Halle (Saale)",
+        "phone": "+49 345 514-0",
+        "web": "https://lvwa.sachsen-anhalt.de"
+      },
+      "caveats": [
+        {
+          "matter": null,
+          "severity": "warn",
+          "source": "override:unverified_card",
+          "text_de": "Karte nicht aus amtlicher Quelle bestätigt: Rechtsgrundlage nur allgemein: § 17 Abs. 2 OrgG LSA (fachlich zuständige übergeordnete Landesbehörde) und § 86 Abs. 1 Nr. 2 SOG LSA; das Landesverwaltungsamt nennt die Fachaufsicht über die Ausländerbehörden als Aufgabe, eine ausländerrechtliche Spezialnorm wurde nicht gefunden; vor dem Versand prüfen."
+        }
+      ],
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "15",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-abh-aufsicht-th-landesverwaltungsamt.yaml",
+    {
+      "action": "add_authority",
+      "reason": "§ 118 Abs. 5 Satz 1 ThürKO (GVBl. 2003, 41): \"Das Landesverwaltungsamt ist Fachaufsichtsbehörde für die kreisfreien Städte, die Großen Kreisstädte und die Landkreise\"; § 2 Abs. 1 der Thüringer Verordnung über Zuständigkeiten im Geschäftsbereich des Innenministeriums vom 15. April 2008 (GVBl. 2008, 102): Ausländerbehörden sind die Landkreise und kreisfreien Städte im übertragenen Wirkungskreis. Read on landesrecht.thueringen.de (juris, via the VPS) 2026-12-02. Card: from the Landesverwaltungsamt's own imprint https://www.aw-landesverwaltungsamt.thueringen.de/impressum (Herausgeber: Thüringer Landesverwaltungsamt; Postanschrift Postfach 2249, 99403 Weimar), read 2026-12-02; landesverwaltungsamt.thueringen.de itself shows a Link11 CAPTCHA (not bypassed).\n",
+      "source": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH000037F7",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "aufsichtsbehoerde",
+        "name": "Thüringer Landesverwaltungsamt",
+        "street": "Jorge-Semprún-Platz 4",
+        "plz": "99423",
+        "city": "Weimar",
+        "phone": "0361 57 332 1000",
+        "fax": "0361 57 332 1190",
+        "email": "poststelle@tlvwa.thueringen.de"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "16",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-allgemein-bremen-2-allgemein.yaml",
+    {
+      "action": "add_authority",
+      "reason": "The register (PVOG snapshot 2026-06-10) has no Ausländerbehörde for the Stadtgemeinde Bremen (the harvest found no ARS for 04011000). § 1 Nr. 2 of the Bremen Verordnung über die Zuständigkeit der Verwaltungsbehörden nach dem Aufenthaltsgesetz vom 28. November 2017: Ausländerbehörde für die Stadtgemeinde Bremen ist das Migrationsamt. Card from the official service page, read 2026-12-02.\n",
+      "source": "https://www.service.bremen.de/die-senatorin-fuer-inneres-und-sport/migrationsamt-100086",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "auslaenderbehoerde",
+        "name": "Migrationsamt Bremen",
+        "street": "Stresemannstraße 48",
+        "plz": "28207",
+        "city": "Bremen",
+        "phone": "0421 361-88630",
+        "email": "office@migrationsamt.bremen.de",
+        "web": "https://www.service.bremen.de/die-senatorin-fuer-inneres-und-sport/migrationsamt-100086"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "gemeinde",
+          "area": "04011000",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-allgemein-hannover-1-spezial.yaml",
+    {
+      "action": "remove_competence",
+      "reason": "The register lists only '32.33.5 - Fachkräfte und Studierende' (skilled workers and students) for Hannover; it is a sub-unit, not the general Ausländerbehörde, and is replaced by the general office (2026-12-02-auslaenderbehoerde-allgemein-hannover-2-allgemein.yaml), as for Berlin's BIS in 2026-06-11.\n",
+      "source": "https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Finanzen,-Ordnung-und-Feuerwehr/Fachbereich-%C3%96ffentliche-Ordnung",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "match": {
+        "external_id": {
+          "scheme": "pvog_oe",
+          "value": "L100040.OE.537842236"
+        }
+      },
+      "competence": {
+        "kind": "auslaenderbehoerde",
+        "area_prefix": "03241001"
+      }
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-allgemein-hannover-2-allgemein.yaml",
+    {
+      "action": "add_authority",
+      "reason": "General Ausländerbehörde of the Landeshauptstadt Hannover (§ 1 Abs. 1 ZustVO-ASVS: kreisfreie Städte, große selbständige Städte und Landeshauptstadt via § 17 NKomVG): the Fachbereich Öffentliche Ordnung, Bereich Standesamt und Staatsangehörigkeit, Sachgebiet Ausländerangelegenheiten und Staatsangehörigkeit, HannoverServiceCenter Am Schützenplatz 1; official page read 2026-12-02 (no general phone or e-mail stated there).\n",
+      "source": "https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Finanzen,-Ordnung-und-Feuerwehr/Fachbereich-%C3%96ffentliche-Ordnung",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "auslaenderbehoerde",
+        "name": "Landeshauptstadt Hannover - Fachbereich Öffentliche Ordnung - Ausländerangelegenheiten und Staatsangehörigkeit (Ausländerbehörde)",
+        "street": "Am Schützenplatz 1",
+        "plz": "30169",
+        "city": "Hannover",
+        "web": "https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Finanzen,-Ordnung-und-Feuerwehr/Fachbereich-%C3%96ffentliche-Ordnung"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "gemeinde",
+          "area": "03241001",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-allgemein-magdeburg-1-spezial.yaml",
+    {
+      "action": "remove_competence",
+      "reason": "The register lists only 'Erwerbstätigkeit' (residence for employment) for Magdeburg; it is a sub-unit of the Ausländerbehörde, not the general office, and is replaced by it (2026-12-02-auslaenderbehoerde-allgemein-magdeburg-2-allgemein.yaml).\n",
+      "source": "https://www.magdeburg.de/B%C3%BCrger-Stadt/System/Ausl%C3%A4nderbeh%C3%B6rde/",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "match": {
+        "external_id": {
+          "scheme": "pvog_oe",
+          "value": "L100008.OE.409624416"
+        }
+      },
+      "competence": {
+        "kind": "auslaenderbehoerde",
+        "area_prefix": "15003000"
+      }
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-allgemein-magdeburg-2-allgemein.yaml",
+    {
+      "action": "add_authority",
+      "reason": "General Ausländerbehörde of the Landeshauptstadt Magdeburg (§ 1 Abs. 1 Nr. 13 AllgZustVO-Kom: kreisfreie Städte): Lübecker Straße 53-63, Neustädter Höfe / Haus 1, 39124 Magdeburg, Telefon +49 391 540-4389 (dienstags); official page read 2026-12-02.\n",
+      "source": "https://www.magdeburg.de/B%C3%BCrger-Stadt/System/Ausl%C3%A4nderbeh%C3%B6rde/",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "auslaenderbehoerde",
+        "name": "Landeshauptstadt Magdeburg - Ausländerbehörde",
+        "street": "Lübecker Straße 53-63",
+        "plz": "39124",
+        "city": "Magdeburg",
+        "phone": "+49 391 540-4389",
+        "web": "https://www.magdeburg.de/B%C3%BCrger-Stadt/System/Ausl%C3%A4nderbeh%C3%B6rde/"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "gemeinde",
+          "area": "15003000",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  [
+    "2026-12-02-auslaenderbehoerde-aufsicht-hh-bis.yaml",
+    {
+      "action": "add_authority",
+      "reason": "Rechts- und Fachaufsicht over the Amt Hamburg Service as Ausländerbehörde: § 4 Abs. 4 Satz 3 VwBehG HA (\"Die Rechts- und Fachaufsicht wird durch die jeweils zuständige Fachbehörde gegenüber dem Amt Hamburg Service ausgeübt\"; Dienstaufsicht: Behörde für Finanzen und Bezirke, Satz 2) and Abschnitt VI der Anordnung über Zuständigkeiten im Ausländer- und Asylrecht vom 19. Juni 2018 (zuletzt geändert 23.09.2025): Fachbehörde nach § 4 Abs. 4 VwBehG ist die Behörde für Inneres und Sport; Abschnitt I: Ausländerbehörde ist das Amt Hamburg Service. Both read on landesrecht-hamburg.de (juris, via the VPS) 2026-12-02; matches two independent research runs. Card from the BIS organigram https://dokumente.hamburg.de/resource/blob/89786/cc752efdf7b58c9f8650d9580feebc69/organigramm-bis-pdf-data.pdf, read 2026-12-02.\n",
+      "source": "https://www.landesrecht-hamburg.de/perma?d=jlr-NNLHH000065E7",
+      "date": "2026-12-02",
+      "expires": "2027-06-30",
+      "authority": {
+        "kind": "ministerium",
+        "name": "Behörde für Inneres und Sport",
+        "street": "Johanniswall 4",
+        "plz": "20095",
+        "city": "Hamburg",
+        "phone": "115",
+        "email": "poststelle@bis.hamburg.de",
+        "web": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport"
+      },
+      "competences": [
+        {
+          "kind": "auslaenderbehoerde",
+          "level": "land",
+          "area": "02",
+          "rank": 1
+        }
+      ]
+    }
+  ]
+]

@@ -1,0 +1,10 @@
+{
+  "eu-ring": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#1baf7a] dark:text-[#199e70] \"><circle cx=\"7\" cy=\"7\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"></circle></svg>",
+  "de-ring": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#2a78d6] dark:text-[#3987e5] \"><circle cx=\"7\" cy=\"7\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"></circle></svg>",
+  "court-ring": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#eb6834] dark:text-[#d95926] \"><circle cx=\"7\" cy=\"7\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"></circle></svg>",
+  "neutral-ring": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[var(--c-text-muted)] \"><circle cx=\"7\" cy=\"7\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"></circle></svg>",
+  "eu-dot": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#1baf7a] dark:text-[#199e70] \"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"currentColor\"></circle></svg>",
+  "de-dot": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#2a78d6] dark:text-[#3987e5] \"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"currentColor\"></circle></svg>",
+  "court-diamond": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#eb6834] dark:text-[#d95926] \"><rect x=\"2.6\" y=\"2.6\" width=\"8.8\" height=\"8.8\" rx=\"1\" transform=\"rotate(45 7 7)\" fill=\"currentColor\"></rect></svg>",
+  "eu-diamond": "<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\" class=\"h-3.5 w-3.5 shrink-0 text-[#1baf7a] dark:text-[#199e70] \"><rect x=\"2.6\" y=\"2.6\" width=\"8.8\" height=\"8.8\" rx=\"1\" transform=\"rotate(45 7 7)\" fill=\"currentColor\"></rect></svg>"
+}
