@@ -598,7 +598,6 @@
       "areas": {
         "08436001": "084365007001",
         "08436003": "084365004003",
-        "08436004": "084365004004",
         "08436005": "084365001005",
         "08436006": "084365007006",
         "08436008": "084360008008",
@@ -616,7 +615,6 @@
         "08436039": "084365003039",
         "08436040": "084365001040",
         "08436047": "084365001047",
-        "08436049": "084360049049",
         "08436052": "084360052052",
         "08436053": "084365001053",
         "08436055": "084365004055",
@@ -627,11 +625,8 @@
         "08436079": "084365003079",
         "08436083": "084365008083",
         "08436085": "084365006085",
-        "08436087": "084365009087",
         "08436093": "084365001093",
-        "08436094": "084360094094",
-        "08436095": "084365008095",
-        "08436096": "084365009096"
+        "08436095": "084365008095"
       },
       "classification": "branches",
       "select_for": [],
@@ -698,6 +693,514 @@
           "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
           "observed_at": "2026-12-24T02:34:14.286586+01:00",
           "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        }
+      ]
+    },
+    "W002-Isny": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "08436049": "084360049049"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Die Stadt nennt für die Abgabe des Wohngeldantrags das Sozialamt in Isny. Aktueller Kontakt für Wohngeld im Fachbereich II, Wassertorstraße 1-3, 2. OG, Zimmer 214. Für ein Gespräch bitte einen Termin unter 07562 984-173 vereinbaren. Das Sozial- und Inklusionsamt bearbeitet Wohngeld nach Sozialräumen. Für Allgäu ist der Standort Wangen vorgesehen, für Landkreis Nord-West und Landkreis Süd-West der Standort Ravensburg. Bitte die Zuordnung des Wohnorts bei si@rv.de klären.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6003986"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Außenstelle Wangen",
+          "street": "Liebigstr. 1",
+          "plz": "88239",
+          "city": "Wangen im Allgäu",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6003986",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6017164"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Ravensburg",
+          "street": "Gartenstraße 107",
+          "plz": "88212",
+          "city": "Ravensburg",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6017164",
+          "role": "branch"
+        },
+        {
+          "external": null,
+          "body": "08436049",
+          "name": "Stadt Isny im Allgäu - Fachbereich II - Soziale Förderung & Ordnungswesen",
+          "street": "Wassertorstraße 1-3",
+          "plz": "88316",
+          "city": "Isny im Allgäu",
+          "level": "gemeinde",
+          "source": "override",
+          "ref": "service-review:W002-Isny:08436049",
+          "published_office": {
+            "body_name": "Stadt Isny im Allgäu",
+            "label": "Fachbereich II - Soziale Förderung & Ordnungswesen"
+          },
+          "phone": "07562 984-173",
+          "additional_source": 6,
+          "role": "filing",
+          "contact": {
+            "source": 7,
+            "additional_sources": [
+              6,
+              8,
+              9
+            ],
+            "scope": "Die Stadt nennt für die Abgabe des Wohngeldantrags das Sozialamt in Isny. Aktueller Kontakt für Wohngeld im Fachbereich II, Wassertorstraße 1-3, 2. OG, Zimmer 214. Für ein Gespräch bitte einen Termin unter 07562 984-173 vereinbaren.",
+            "phone": "07562 984-173",
+            "visiting_address": {
+              "street": "Wassertorstraße 1-3",
+              "plz": "88316",
+              "city": "Isny im Allgäu"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rv.de/landkreis/verwaltung/aemter/sozial-%20und%20inklusionsamt",
+          "observed_at": "2026-12-24T00:42:23.992621+01:00",
+          "sha256": "02c9042351301a66242f00b36ff68da2c7fcca9828b52d1eaa760cefbf5bef19"
+        },
+        {
+          "url": "https://www.gruenkraut.de/%2CLde/-/dienstleistungen/wohngeld-beantragen/vbid96",
+          "observed_at": "2026-12-24T00:44:53.720774+01:00",
+          "sha256": "94c88ca6539f09966c07469c6c9a54ce860baad7768aa407e0a9beb744fa9373"
+        },
+        {
+          "url": "https://onlinedienste.rv.de/detail/-/vr-bis-detail/dienstleistung/508091/show",
+          "observed_at": "2026-12-24T00:42:23.992328+01:00",
+          "sha256": "538120ed22ad8ca60becfb6333b8e86aeccd282693e4370e70aece92851f946b"
+        },
+        {
+          "url": "https://www.rv.de/site/LRA_RV_Responsive/get/documents_E880354050/chancenpool/LRA_Ravensburg_Objekte/02-Landkreis/Bekanntmachungen/Sozial-%20und%20Inklusionsamt/%C3%96ffentlich-rechtliche%20Vereinbarung%20Wohngeld.pdf#page=1",
+          "observed_at": "2026-12-24T00:42:23.992933+01:00",
+          "sha256": "3ce9c62f4f54ee514a2de7b7a33583d0daa744c7da36b4e668341b4518d3cf24"
+        },
+        {
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+          "observed_at": "2026-12-24T00:54:34Z",
+          "sha256": "24de4744f0b9187bfa40244c31f26e3f08089ca4b033686838d2b01857c8b664"
+        },
+        {
+          "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
+          "observed_at": "2026-12-24T02:34:14.286586+01:00",
+          "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        },
+        {
+          "url": "https://www.isny.de/rathaus-politik/stadtverwaltung/ihre-haeufigsten-fragen-zu-sozialen-leistungen-wohngeld.html",
+          "observed_at": "2026-12-24T04:50:25.860510+01:00",
+          "sha256": "6706eda76e35239bbfc33aa4ffaf57a2db4db4b0a0af0b35b81a55be15b453b5"
+        },
+        {
+          "url": "https://www.isny.de/rathaus-politik/stadtverwaltung/ansprechpartner/1726976-moscato-carmen.html",
+          "observed_at": "2026-12-24T04:50:25.860794+01:00",
+          "sha256": "c861294cfbaf689b2fe445f4fad9d22836ccf20353ec6e8948d89ca74d0ac458"
+        },
+        {
+          "url": "https://www.isny.de/rathaus-politik/service/was-erledige-ich-wo.html",
+          "observed_at": "2026-12-24T04:50:25.860877+01:00",
+          "sha256": "263ca7f5d0d997ad20586bd27422eb003dc73e8dfa2d51037de1c4aee6960559"
+        },
+        {
+          "url": "https://www.isny.de/rathaus-politik/stadtverwaltung/abteilungen-ansprechpartner/fachbereich-ii.html",
+          "observed_at": "2026-12-24T04:51:31.038260+01:00",
+          "sha256": "4955e15b741cbd0b7007e7b2f0f5aed7587c74997bf95697d9e1bd96a9f3f083"
+        }
+      ]
+    },
+    "W002-Fronreute": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "08436096": "084365009096"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Zur Weiterleitung nehmen beide Rathäuser in Fronreute den Wohngeldantrag entgegen. In Blitzenreute ist es die Schwommengasse 2, in Fronhofen die Rathausstraße 2. Die Sprechzeiten unterscheiden sich. Das Sozial- und Inklusionsamt bearbeitet Wohngeld nach Sozialräumen. Für Allgäu ist der Standort Wangen vorgesehen, für Landkreis Nord-West und Landkreis Süd-West der Standort Ravensburg. Bitte die Zuordnung des Wohnorts bei si@rv.de klären.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6003986"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Außenstelle Wangen",
+          "street": "Liebigstr. 1",
+          "plz": "88239",
+          "city": "Wangen im Allgäu",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6003986",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6017164"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Ravensburg",
+          "street": "Gartenstraße 107",
+          "plz": "88212",
+          "city": "Ravensburg",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6017164",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6001764"
+          ],
+          "body": "08436096",
+          "name": "Gemeinde Fronreute",
+          "street": "Schwommengasse 2",
+          "plz": "88273",
+          "city": "Fronreute",
+          "level": "gemeinde",
+          "source": "override",
+          "ref": "service-review:W002-Fronreute:L100022.OE.6001764",
+          "role": "filing",
+          "additional_source": 6,
+          "contact": {
+            "source": 7,
+            "additional_sources": [
+              6
+            ],
+            "phone": "07502 954-0",
+            "visiting_address": {
+              "street": "Schwommengasse 2",
+              "city": "Fronreute",
+              "plz": "88273"
+            },
+            "scope": "Rathaus Blitzenreute. Wohngeldformulare und Annahme der Anträge zur Weiterleitung."
+          }
+        },
+        {
+          "external": null,
+          "body": "08436096",
+          "name": "Gemeinde Fronreute - Rathaus Fronhofen",
+          "street": "Rathausstraße 2",
+          "plz": "88273",
+          "city": "Fronreute",
+          "level": "gemeinde",
+          "source": "override",
+          "ref": "service-review:W002-Fronreute:08436096",
+          "published_office": {
+            "body_name": "Gemeinde Fronreute",
+            "label": "Rathaus Fronhofen"
+          },
+          "phone": "07502 954-50",
+          "additional_source": 6,
+          "role": "filing",
+          "contact": {
+            "source": 7,
+            "additional_sources": [
+              6
+            ],
+            "scope": "Rathaus Fronhofen. Wohngeldformulare und Annahme zur Weiterleitung. In den Schulferien ist das Bürgerbüro Fronhofen montags und dienstags geschlossen.",
+            "phone": "07502 954-50",
+            "visiting_address": {
+              "street": "Rathausstraße 2",
+              "plz": "88273",
+              "city": "Fronreute"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rv.de/landkreis/verwaltung/aemter/sozial-%20und%20inklusionsamt",
+          "observed_at": "2026-12-24T00:42:23.992621+01:00",
+          "sha256": "02c9042351301a66242f00b36ff68da2c7fcca9828b52d1eaa760cefbf5bef19"
+        },
+        {
+          "url": "https://www.gruenkraut.de/%2CLde/-/dienstleistungen/wohngeld-beantragen/vbid96",
+          "observed_at": "2026-12-24T00:44:53.720774+01:00",
+          "sha256": "94c88ca6539f09966c07469c6c9a54ce860baad7768aa407e0a9beb744fa9373"
+        },
+        {
+          "url": "https://onlinedienste.rv.de/detail/-/vr-bis-detail/dienstleistung/508091/show",
+          "observed_at": "2026-12-24T00:42:23.992328+01:00",
+          "sha256": "538120ed22ad8ca60becfb6333b8e86aeccd282693e4370e70aece92851f946b"
+        },
+        {
+          "url": "https://www.rv.de/site/LRA_RV_Responsive/get/documents_E880354050/chancenpool/LRA_Ravensburg_Objekte/02-Landkreis/Bekanntmachungen/Sozial-%20und%20Inklusionsamt/%C3%96ffentlich-rechtliche%20Vereinbarung%20Wohngeld.pdf#page=1",
+          "observed_at": "2026-12-24T00:42:23.992933+01:00",
+          "sha256": "3ce9c62f4f54ee514a2de7b7a33583d0daa744c7da36b4e668341b4518d3cf24"
+        },
+        {
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+          "observed_at": "2026-12-24T00:54:34Z",
+          "sha256": "24de4744f0b9187bfa40244c31f26e3f08089ca4b033686838d2b01857c8b664"
+        },
+        {
+          "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
+          "observed_at": "2026-12-24T02:34:14.286586+01:00",
+          "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        },
+        {
+          "url": "https://www.fronreute.de/rathaus-service/buergerservice/aus-dem-rathaus",
+          "observed_at": "2026-12-24T04:51:31.422451+01:00",
+          "sha256": "ead1219ce6c1569ab4e4d6476a08ca38821d2528daafb1fe63d3ce4e7ef7d015"
+        },
+        {
+          "url": "https://www.fronreute.de/rathaus-service/verwaltung/kontakt-oeffnungszeiten",
+          "observed_at": "2026-12-24T04:52:39.662542+01:00",
+          "sha256": "4c3bfc750ae2ab47e5fc1d5b0292c6e27ce50e83c8e6020e26a3759ad0347f4a"
+        }
+      ]
+    },
+    "W002-Aitrach": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "08436004": "084365004004"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Für Rückfragen zum Wohngeld nennt die Gemeinde Aitrach 07565 980018. Ob die Antragsannahme dort erfolgt, bitte vorab klären. Das Sozial- und Inklusionsamt bearbeitet Wohngeld nach Sozialräumen. Für Allgäu ist der Standort Wangen vorgesehen, für Landkreis Nord-West und Landkreis Süd-West der Standort Ravensburg. Bitte die Zuordnung des Wohnorts bei si@rv.de klären.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6003986"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Außenstelle Wangen",
+          "street": "Liebigstr. 1",
+          "plz": "88239",
+          "city": "Wangen im Allgäu",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6003986",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6017164"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Ravensburg",
+          "street": "Gartenstraße 107",
+          "plz": "88212",
+          "city": "Ravensburg",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6017164",
+          "role": "branch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rv.de/landkreis/verwaltung/aemter/sozial-%20und%20inklusionsamt",
+          "observed_at": "2026-12-24T00:42:23.992621+01:00",
+          "sha256": "02c9042351301a66242f00b36ff68da2c7fcca9828b52d1eaa760cefbf5bef19"
+        },
+        {
+          "url": "https://www.gruenkraut.de/%2CLde/-/dienstleistungen/wohngeld-beantragen/vbid96",
+          "observed_at": "2026-12-24T00:44:53.720774+01:00",
+          "sha256": "94c88ca6539f09966c07469c6c9a54ce860baad7768aa407e0a9beb744fa9373"
+        },
+        {
+          "url": "https://onlinedienste.rv.de/detail/-/vr-bis-detail/dienstleistung/508091/show",
+          "observed_at": "2026-12-24T00:42:23.992328+01:00",
+          "sha256": "538120ed22ad8ca60becfb6333b8e86aeccd282693e4370e70aece92851f946b"
+        },
+        {
+          "url": "https://www.rv.de/site/LRA_RV_Responsive/get/documents_E880354050/chancenpool/LRA_Ravensburg_Objekte/02-Landkreis/Bekanntmachungen/Sozial-%20und%20Inklusionsamt/%C3%96ffentlich-rechtliche%20Vereinbarung%20Wohngeld.pdf#page=1",
+          "observed_at": "2026-12-24T00:42:23.992933+01:00",
+          "sha256": "3ce9c62f4f54ee514a2de7b7a33583d0daa744c7da36b4e668341b4518d3cf24"
+        },
+        {
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+          "observed_at": "2026-12-24T00:54:34Z",
+          "sha256": "24de4744f0b9187bfa40244c31f26e3f08089ca4b033686838d2b01857c8b664"
+        },
+        {
+          "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
+          "observed_at": "2026-12-24T02:34:14.286586+01:00",
+          "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        },
+        {
+          "url": "https://www.aitrach.de/rathaus-service/buergerservice/aufgaben-von-a-z",
+          "observed_at": "2026-12-24T04:51:31.039196+01:00",
+          "sha256": "b2be888da303ee79e0db463814fc9902bc82e6c789dbd3b606d6189b53baaa1a"
+        }
+      ]
+    },
+    "W002-Wolpertswende": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "08436087": "084365009087"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Für Fragen zum Wohngeld nennt die Gemeinde Wolpertswende Zimmer 1, Kirchplatz 4, Telefon 07502 9403-13. Bitte vorab klären, wo der Antrag abgegeben werden kann. Das Sozial- und Inklusionsamt bearbeitet Wohngeld nach Sozialräumen. Für Allgäu ist der Standort Wangen vorgesehen, für Landkreis Nord-West und Landkreis Süd-West der Standort Ravensburg. Bitte die Zuordnung des Wohnorts bei si@rv.de klären.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6003986"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Außenstelle Wangen",
+          "street": "Liebigstr. 1",
+          "plz": "88239",
+          "city": "Wangen im Allgäu",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6003986",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6017164"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Ravensburg",
+          "street": "Gartenstraße 107",
+          "plz": "88212",
+          "city": "Ravensburg",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6017164",
+          "role": "branch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rv.de/landkreis/verwaltung/aemter/sozial-%20und%20inklusionsamt",
+          "observed_at": "2026-12-24T00:42:23.992621+01:00",
+          "sha256": "02c9042351301a66242f00b36ff68da2c7fcca9828b52d1eaa760cefbf5bef19"
+        },
+        {
+          "url": "https://www.gruenkraut.de/%2CLde/-/dienstleistungen/wohngeld-beantragen/vbid96",
+          "observed_at": "2026-12-24T00:44:53.720774+01:00",
+          "sha256": "94c88ca6539f09966c07469c6c9a54ce860baad7768aa407e0a9beb744fa9373"
+        },
+        {
+          "url": "https://onlinedienste.rv.de/detail/-/vr-bis-detail/dienstleistung/508091/show",
+          "observed_at": "2026-12-24T00:42:23.992328+01:00",
+          "sha256": "538120ed22ad8ca60becfb6333b8e86aeccd282693e4370e70aece92851f946b"
+        },
+        {
+          "url": "https://www.rv.de/site/LRA_RV_Responsive/get/documents_E880354050/chancenpool/LRA_Ravensburg_Objekte/02-Landkreis/Bekanntmachungen/Sozial-%20und%20Inklusionsamt/%C3%96ffentlich-rechtliche%20Vereinbarung%20Wohngeld.pdf#page=1",
+          "observed_at": "2026-12-24T00:42:23.992933+01:00",
+          "sha256": "3ce9c62f4f54ee514a2de7b7a33583d0daa744c7da36b4e668341b4518d3cf24"
+        },
+        {
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+          "observed_at": "2026-12-24T00:54:34Z",
+          "sha256": "24de4744f0b9187bfa40244c31f26e3f08089ca4b033686838d2b01857c8b664"
+        },
+        {
+          "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
+          "observed_at": "2026-12-24T02:34:14.286586+01:00",
+          "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        },
+        {
+          "url": "https://www.wolpertswende.de/rathausundservice/was-erledige-ich-wo",
+          "observed_at": "2026-12-24T04:51:31.665609+01:00",
+          "sha256": "08095843ef90f09a5ed2837dad43a5e1349c087d2b53685968efa83fecc4b9f2"
+        }
+      ]
+    },
+    "W002-Argenbuehl": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "08436094": "084360094094"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "In Argenbühl ist der Wohngeldantrag beim Ordnungsamt im Rathaus Eisenharz, Kirchstraße 9, aufgeführt. Rückfragen zur Abgabe über die Zentrale unter 07566 9402-0. Das Sozial- und Inklusionsamt bearbeitet Wohngeld nach Sozialräumen. Für Allgäu ist der Standort Wangen vorgesehen, für Landkreis Nord-West und Landkreis Süd-West der Standort Ravensburg. Bitte die Zuordnung des Wohnorts bei si@rv.de klären.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6003986"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Außenstelle Wangen",
+          "street": "Liebigstr. 1",
+          "plz": "88239",
+          "city": "Wangen im Allgäu",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6003986",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100022.OE.6017164"
+          ],
+          "body": "08436",
+          "name": "Sozial- und Inklusionsamt, Ravensburg",
+          "street": "Gartenstraße 107",
+          "plz": "88212",
+          "city": "Ravensburg",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100022.LB.96-99107023037000:L100022.OE.6017164",
+          "role": "branch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rv.de/landkreis/verwaltung/aemter/sozial-%20und%20inklusionsamt",
+          "observed_at": "2026-12-24T00:42:23.992621+01:00",
+          "sha256": "02c9042351301a66242f00b36ff68da2c7fcca9828b52d1eaa760cefbf5bef19"
+        },
+        {
+          "url": "https://www.gruenkraut.de/%2CLde/-/dienstleistungen/wohngeld-beantragen/vbid96",
+          "observed_at": "2026-12-24T00:44:53.720774+01:00",
+          "sha256": "94c88ca6539f09966c07469c6c9a54ce860baad7768aa407e0a9beb744fa9373"
+        },
+        {
+          "url": "https://onlinedienste.rv.de/detail/-/vr-bis-detail/dienstleistung/508091/show",
+          "observed_at": "2026-12-24T00:42:23.992328+01:00",
+          "sha256": "538120ed22ad8ca60becfb6333b8e86aeccd282693e4370e70aece92851f946b"
+        },
+        {
+          "url": "https://www.rv.de/site/LRA_RV_Responsive/get/documents_E880354050/chancenpool/LRA_Ravensburg_Objekte/02-Landkreis/Bekanntmachungen/Sozial-%20und%20Inklusionsamt/%C3%96ffentlich-rechtliche%20Vereinbarung%20Wohngeld.pdf#page=1",
+          "observed_at": "2026-12-24T00:42:23.992933+01:00",
+          "sha256": "3ce9c62f4f54ee514a2de7b7a33583d0daa744c7da36b4e668341b4518d3cf24"
+        },
+        {
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+          "observed_at": "2026-12-24T00:54:34Z",
+          "sha256": "24de4744f0b9187bfa40244c31f26e3f08089ca4b033686838d2b01857c8b664"
+        },
+        {
+          "url": "https://www.rv.de/ihr+anliegen/arbeit+und+soziales/sonstige+soziale+leistungen/wohngeld",
+          "observed_at": "2026-12-24T02:34:14.286586+01:00",
+          "sha256": "495128c25e9749581dedd058e4a2dc89e29ac1102accad53bf1794209c9141e4"
+        },
+        {
+          "url": "https://www.argenbuehl.de/de/Rathaus/Gemeindeverwaltung/Organigramm/Sachgebiet?id=1008&item=level1&view=publish",
+          "observed_at": "2026-12-24T04:51:31.394788+01:00",
+          "sha256": "546738f4d1cb3ee57d6f5aa1e8531bb064217f903694f666c0e5509319ab8679"
+        },
+        {
+          "url": "https://www.argenbuehl.de/de/Rathaus/Buergerservice/Dienstleistungen-A-Z/Dienstleistung?id=1935&item=service&view=publish",
+          "observed_at": "2026-12-24T04:51:31.038823+01:00",
+          "sha256": "ea43dc475b1c08050dd5808f634345c276c90d07deb990a62bd2bc78865bc615"
         }
       ]
     },

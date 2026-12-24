@@ -77,13 +77,18 @@ fn desk(db: &Connection, rule: &Value, ags: &str, ars: &str, kind: &str) -> Resu
         return Ok(None);
     };
     let mut row = one.clone();
-    // A union's counter may accept forms from several municipalities.
+    // A town's office must serve that town. A union's counter may
+    // accept forms from several municipalities.
     // The local review is required for the service; the Bürgeramt link
     // verifies the existing office and its territorial scope independently.
-    if let Some(union) = rule.get("filing_union") {
+    if rule.get("filing_union").is_some() || municipal_intake(rule) {
+        let territory = if let Some(union) = rule.get("filing_union") {
+            ars.starts_with(union.as_str().context("missing union key")?) && row["body"] == *union
+        } else {
+            row["body"] == ags
+        };
         let covered = kind == WOHN
-            && ars.starts_with(union.as_str().context("missing union key")?)
-            && row["body"] == *union
+            && territory
             && db
                 .prepare_cached(
                     "SELECT 1 FROM competence c JOIN authority a ON c.authority_id=a.id
@@ -489,6 +494,56 @@ fn validate_relisting(review: &Value, rule: &Value) -> Result<()> {
     Ok(())
 }
 
+// A municipal application desk is a new relationship, independent of
+// the district service roster. Pin both the town's forwarding instruction
+// and its current directory entry. A phone listing alone is insufficient.
+fn municipal_intake(o: &Value) -> bool {
+    o["role"] == "filing" && o.get("additional_source").is_some() && o.get("filing_union").is_none()
+}
+
+fn validate_intake(review: &Value, office: &Value) -> Result<()> {
+    let places = review["areas"].as_object().context("missing areas")?;
+    let key = s(office, "body");
+    let contact = &office["contact"];
+    let receipt = &office["additional_source"];
+    let directory = &contact["source"];
+    ensure!(
+        review["service"] == WOHN
+            && review["classification"] == "branches"
+            && places.len() == 1
+            && key.len() == 8
+            && places.contains_key(key)
+            && !s(contact, "phone").trim().is_empty()
+            && !s(contact, "scope").trim().is_empty()
+            && ["street", "plz", "city"].iter().all(|field| {
+                !s(office, field).is_empty()
+                    && office[*field] == contact["visiting_address"][*field]
+            })
+    );
+    let sources = review["sources"].as_array().context("missing sources")?;
+    let location = |index: &Value| -> Result<url::Url> {
+        let n = index.as_u64().context("missing intake evidence")? as usize;
+        let src = sources.get(n).context("unknown intake source")?;
+        Ok(url::Url::parse(s(src, "url"))?)
+    };
+    let instruction = location(receipt)?;
+    let listing = location(directory)?;
+    let supporting = contact["additional_sources"]
+        .as_array()
+        .context("no intake instruction")?;
+    ensure!(
+        instruction.origin() == listing.origin()
+            && instruction[..url::Position::AfterQuery] != listing[..url::Position::AfterQuery]
+            && supporting.contains(receipt)
+    );
+    if office["published_office"].is_object() {
+        ensure!(office["phone"] == contact["phone"]);
+    } else {
+        ensure!(office["external"][0] == "pvog_oe");
+    }
+    Ok(())
+}
+
 fn validate(review: &Value) -> Result<()> {
     let evidence = review["sources"].as_array().context("missing sources")?;
     ensure!(!evidence.is_empty() && evidence[0]["sha256"].is_string());
@@ -596,6 +651,9 @@ fn validate(review: &Value) -> Result<()> {
         if matches!(role, "delegate" | "exceptions") {
             ensure!(!housing && matches!(class, "partial" | "delegated"));
         }
+        if municipal_intake(o) {
+            validate_intake(review, o)?;
+        }
         if let Some(local) = o.get("published_office") {
             ensure!(
                 o["additional_source"].is_number()
@@ -607,8 +665,9 @@ fn validate(review: &Value) -> Result<()> {
                     && !s(o, "city").is_empty()
                     && s(o, "plz").len() == 5
                     && s(o, "plz").bytes().all(|c| c.is_ascii_digit())
-                    && s(o, "email").contains('@')
-                    && matches!(role, "casework" | "decision")
+                    && (municipal_intake(o)
+                        || (matches!(role, "casework" | "decision")
+                            && s(o, "email").contains('@')))
             );
         }
         if o["external"][0] == "bayernportal_oe" {
@@ -722,8 +781,37 @@ pub(super) fn apply(
     {
         return Ok(());
     }
+    // Append municipal intake locations after existing service and
+    // reception desks. A new counter must not renumber earlier authorities.
+    let mut existing = Vec::new();
+    let mut intake = Vec::new();
     for (group, review) in data["reviews"].as_object().context("missing reviews")? {
         validate(review).with_context(|| format!("service review {group}"))?;
+        let offices = review["offices"].as_array().context("missing offices")?;
+        if offices.iter().any(municipal_intake) {
+            intake.push((group, review));
+        } else {
+            existing.push((group, review));
+        }
+    }
+    intake.sort_by_key(|(_, r)| {
+        r["areas"]
+            .as_object()
+            .and_then(|a| a.keys().next().cloned())
+    });
+    apply_reviews(db, &data, existing, withdrawn, stamp)?;
+    add_reception_desks(db, &data)?;
+    apply_reviews(db, &data, intake, withdrawn, stamp)
+}
+
+fn apply_reviews(
+    db: &Connection,
+    data: &Value,
+    reviews: Vec<(&String, &Value)>,
+    withdrawn: &BTreeSet<String>,
+    stamp: &str,
+) -> Result<()> {
+    for (group, review) in reviews {
         let kinds = if review["service"] == WOHN {
             &[WOHN][..]
         } else {
@@ -767,7 +855,7 @@ pub(super) fn apply(
                 for &kind in kinds {
                     let mut rows = current(db, kind, ags)?;
                     rows.push(row.clone());
-                    let Some((_, p)) = plan(&data, review, ags, ars, kind, &rows) else {
+                    let Some((_, p)) = plan(data, review, ags, ars, kind, &rows) else {
                         continue 'place;
                     };
                     if !parents_match(db, &p)? {
@@ -795,7 +883,7 @@ pub(super) fn apply(
                     extra.push((row["authority_id"].as_i64().context("desk id")?, *rule, src));
                     rows.push(row);
                 }
-                if let Some((n, p)) = plan(&data, review, ags, ars, kind, &rows) {
+                if let Some((n, p)) = plan(data, review, ags, ars, kind, &rows) {
                     if !parents_match(db, &p)? {
                         continue;
                     }
@@ -828,7 +916,17 @@ pub(super) fn apply(
                             )?;
                         }
                         if !inserted && rule["published_office"].is_object() {
-                            add_published(db, id, rule, s(review, "service"), src)?;
+                            // The directory authenticates the address. The
+                            // separate acceptance instruction stays on the assignment.
+                            let location = if municipal_intake(rule) {
+                                let index = rule["contact"]["source"]
+                                    .as_u64()
+                                    .context("missing intake directory")?;
+                                &review["sources"][index as usize]
+                            } else {
+                                src
+                            };
+                            add_published(db, id, rule, s(review, "service"), location)?;
                             inserted = true;
                         }
                         let reference = s(rule, "ref");
@@ -836,7 +934,7 @@ pub(super) fn apply(
                         db.execute("INSERT INTO competence(authority_id,kind,level,area,rank,source,
                                 observed_on,source_ref,source_url,derivation,review_due)
                                 VALUES(?,?,'gemeinde',?,0,'override',?,?,?,'service_desk_review',?)",
-                            params![id,kind,ags,s(&data,"reviewed_on"),reference,url,s(&data,"review_due")])?;
+                            params![id,kind,ags,s(data,"reviewed_on"),reference,url,s(data,"review_due")])?;
                     }
                     db.execute(
                         "INSERT INTO service_review(ags,kind,primary_count,plan) VALUES(?,?,?,?)",
@@ -846,7 +944,7 @@ pub(super) fn apply(
             }
         }
     }
-    add_reception_desks(db, &data)
+    Ok(())
 }
 
 // Separate service from a municipal AsylbLG assignment, even if both
@@ -1129,6 +1227,39 @@ mod tests {
         let mut r = data["reviews"]["W001"].clone();
         r["sources"][1].as_object_mut().unwrap().remove("sha256");
         assert!(validate(&r).is_err());
+    }
+
+    #[test]
+    fn municipal_intake_needs_a_location_and_its_own_service_evidence() {
+        let data: Value = serde_json::from_str(DATA).unwrap();
+        for group in ["W002-Isny", "W002-Fronreute"] {
+            let rule = &data["reviews"][group];
+            validate(rule).unwrap();
+            let last = rule["offices"].as_array().unwrap().len() - 1;
+            let source = rule["offices"][last]["contact"]["source"].clone();
+            for (field, value) in [
+                ("additional_sources", json!([])),
+                ("additional_sources", json!([source])),
+                ("phone", json!("07502 00000")),
+                (
+                    "visiting_address",
+                    rule["offices"][0]["contact"]["visiting_address"].clone(),
+                ),
+            ] {
+                let mut changed = rule.clone();
+                changed["offices"][last]["contact"][field] = value;
+                assert!(validate(&changed).is_err(), "{group} {field}");
+            }
+            let mut other = rule.clone();
+            other["offices"][last]["body"] = json!("08436001");
+            assert!(validate(&other).is_err());
+            let mut flipped = rule.clone();
+            flipped["offices"][last]["role"] = json!("decision");
+            assert!(validate(&flipped).is_err());
+            let mut missing = rule.clone();
+            missing["offices"][last]["contact"]["additional_sources"] = json!([0]);
+            assert!(validate(&missing).is_err());
+        }
     }
 
     #[test]

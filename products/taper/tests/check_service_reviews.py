@@ -92,7 +92,54 @@ def main():
     assert len({o["street"] for o in b["candidates"] + b["filing_offices"]}) == 5
     review("03357001", w, [3247, 3249])
     review("03357057", a, [3247, 3249, 3250])
-    review("08436001", w, [8616, 20987])
+    # The city of Isny accepts applications in the social affairs office.
+    # The two district branches keep casework. The local BürgerBüro and
+    # Standesamt share an address, but neither is the municipal intake desk.
+    b = review("08436049", w, [8616, 20987], intake=[25792])
+    town = b["filing_offices"][0]
+    assert town["street"] == "Wassertorstraße 1-3" and town["plz"] == "88316"
+    assert town["body"]["key"] == "08436049" and town["service_role"] == "filing"
+    desk = town["service_contact"]
+    assert desk["phone"] == "07562 984-173"
+    assert "Zimmer 214" in desk["scope"] and "Termin" in desk["scope"]
+    assert "Sozialamt" in b["service_review"]["scope_de"]
+    assert any("haeufigsten-fragen" in x["url"] for x in desk["additional_sources"])
+    assert resolve("08436049", "buergeramt")["resolved"]["id"] == 25088
+    # One municipality, two town halls. Forwarding at either address must
+    # neither create a third deciding office nor absorb the second location.
+    b = review("08436096", w, [8616, 20987], intake=[11292, 25793])
+    offices = {o["street"]: o for o in b["filing_offices"]}
+    assert set(offices) == {"Schwommengasse 2", "Rathausstraße 2"}
+    for street, ident, phone, title in (
+        ("Schwommengasse 2", 11292, "07502 954-0", "Blitzenreute"),
+        ("Rathausstraße 2", 25793, "07502 954-50", "Fronhofen"),
+    ):
+        card = offices[street]
+        assert card["id"] == ident and card["service_role"] == "filing"
+        assert card["body"]["key"] == "08436096" and card["plz"] == "88273"
+        contact = card["service_contact"]
+        assert contact["phone"] == phone and title in contact["scope"]
+        assert contact["visiting_address"]["street"] == street
+        assert contact["source"]["url"].endswith("/verwaltung/kontakt-oeffnungszeiten")
+        assert any(p["url"].endswith("/aus-dem-rathaus") for p in contact["additional_sources"])
+    assert "Weiterleitung" in b["service_review"]["scope_de"]
+    assert resolve("08436096", "buergeramt")["resolved"]["id"] == 11292
+    for ags in ("08436049", "08436096"):
+        case = resolve(ags, a)
+        assert case["resolved"]["id"] == 8614 and not case.get("filing_offices")
+    for ags in ("08436001", "08436004", "08436087", "08436083"):
+        other = review(ags, w, [8616, 20987])
+        assert not other.get("filing_offices")
+        assert not any("fronreute.de" in p["url"] or "isny.de" in p["url"]
+                       for p in other["service_review"]["sources"])
+    # A phone listing gives a local choice for an enquiry. It cannot
+    # establish application intake at a particular counter.
+    for ags, hint in (("08436004", "07565 980018"), ("08436087", "9403-13"),
+                      ("08436094", "Ordnungsamt")):
+        case = review(ags, w, [8616, 20987])
+        assert hint in case["service_review"]["scope_de"]
+        assert not case.get("filing_offices")
+        assert hint not in review("08436001", w, [8616, 20987])["service_review"]["scope_de"]
     review("01058026", w, [2487, 20109], other=[2486, 20107, 20108])
     review("01058003", a, [2458, 2468], other=[2467])
     b = review("01058007", g, [2458, 2475])
