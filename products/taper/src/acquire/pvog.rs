@@ -31,6 +31,7 @@ struct Probe {
 struct Kind {
     name: String,
     multi: bool,
+    exact_service: Option<String>,
     probes: Vec<Probe>,
 }
 fn rules(names: &[String]) -> Result<Vec<Kind>> {
@@ -66,6 +67,7 @@ fn rules(names: &[String]) -> Result<Vec<Kind>> {
             Ok(Kind {
                 name: code(&r["kind"])?,
                 multi: r["multi"] == true,
+                exact_service: r["exact_service"].as_str().map(str::to_owned),
                 probes,
             })
         })
@@ -75,15 +77,17 @@ fn decode_response(status: u16, data: &[u8]) -> Result<Option<Value>> {
     if status == 404 {
         let error: Value =
             serde_json::from_slice(data).context("PVOG returned an unrecognized 404 response")?;
+        // The code is the same for a withdrawn endpoint and for a unit that is gone. Only the message differs.
+        let message = text(&error["message"]);
         ensure!(
-            error["codeNumber"] != 1906 && !text(&error["message"]).contains("nicht länger aktiv"),
-            "PVOG has withdrawn this endpoint"
+            !message.contains("nicht länger aktiv") && (error["codeNumber"] != 1906 || message.contains("Resource konnte nicht gefunden werden")),
+            "PVOG has withdrawn this endpoint: {message}"
         );
         return Ok(None);
     }
     Ok(Some(serde_json::from_slice(data)?))
 }
-fn get(http: &mut Http, path: &str, params: &[(&str, &str)]) -> Result<Option<Value>> {
+pub(super) fn get(http: &mut Http, path: &str, params: &[(&str, &str)]) -> Result<Option<Value>> {
     let reply = http.get(&format!("{BASE}{path}"), params)?;
     decode_response(reply.status, &reply.data)
 }
@@ -110,6 +114,21 @@ fn resolve_ars<'a>(locations: &'a Value, ags: &str) -> Result<Option<&'a str>> {
     );
     Ok(candidates.into_iter().next())
 }
+
+// A postcode can return only the first few localities in a neighbouring
+// municipality. A second query by name is a hint, never a substitute for the AGS.
+fn lookup_ars(http: &mut Http, ags: &str, zip: &str, name: Option<&String>) -> Result<Option<String>> {
+    for query in [zip, name.map_or("", String::as_str)] {
+        if query.is_empty() {
+            continue;
+        }
+        let locations = get(http, "/v3/locations", &[("q", query)])?.unwrap_or_else(|| json!([]));
+        if let Some(ars) = resolve_ars(&locations, ags)? {
+            return Ok(Some(ars.to_owned()));
+        }
+    }
+    Ok(None)
+}
 fn find_units(
     http: &mut Http,
     ars: &str,
@@ -130,6 +149,16 @@ fn find_units(
     let mut result = Vec::new();
     let mut known = HashSet::new();
     for current in list {
+        // The text of tax certificates and visas can mention residence
+        // permits too. Search returns the service title under 'name' in v7.
+        if kind.name == "auslaenderbehoerde"
+            && !["name", "title"].iter().any(|key| {
+                let title = text(&current[*key]).to_lowercase();
+                title.contains("aufenthaltserlaubnis") || title.contains("niederlassungserlaubnis")
+            })
+        {
+            continue;
+        }
         // Several federal services mention ID cards, including those issued at
         // embassies. The domestic issuance service has its own LeiKa key.
         if let Some(key) = &probe.required_leika
@@ -140,11 +169,12 @@ fn find_units(
             continue;
         }
         let info = format!(
-            "{} {}",
+            "{} {} {}",
+            text(&current["name"]),
             text(&current["title"]),
             text(&current["description"])
         );
-        if !info.trim().is_empty() && !probe.must.is_match(&info) {
+        if !probe.must.is_match(&info) && probe.required_leika.is_none() {
             continue;
         }
         let service_id = code(&current["id"])?;
@@ -158,9 +188,11 @@ fn find_units(
         };
         for u in units.as_array().context("PVOG unit list missing")? {
             let title = text(&u["title"]);
-            if !matches!(text(&u["role"]["code"]), "01" | "02" | "03")
+            // Code 03 identifies a contact point only.
+            if u["isPublicDisplayAllowed"] == false
+                || !matches!(text(&u["role"]["code"]), "01" | "02")
                 || GLOBAL.is_match(title)
-                || (kind.name == "jobcenter" && sntiq_taper::ingest::excludes_jobcenter(title))
+                || sntiq_taper::ingest::excludes_local_unit(&kind.name, title, &service_id)
                 || probe.deny.as_ref().is_some_and(|r| r.is_match(title))
                 || probe.required.as_ref().is_some_and(|r| !r.is_match(title))
             {
@@ -188,6 +220,7 @@ pub fn collect(
     kinds: &[String],
 ) -> Result<Value> {
     let mut places = BTreeMap::new();
+    let mut names = BTreeMap::new();
     if let Some(dir) = geography {
         let mut reps = BTreeMap::new();
         for loc in read_rows(dir, "localities")? {
@@ -196,6 +229,10 @@ pub fn collect(
         }
         for m in read_rows(dir, "municipalities")? {
             let ags = code(&m["key"])?;
+            let name = text(&m["name"]).split(',').next().unwrap_or("").trim();
+            if !name.is_empty() && !text(&m["type"]).contains("(unbewohnt)") {
+                names.insert(ags.clone(), name.to_owned());
+            }
             let zip = reps
                 .remove(&ags)
                 .or_else(|| m["postalCode"].as_str().map(str::to_owned))
@@ -223,16 +260,41 @@ pub fn collect(
     let mut misses = Rows::new(out, "misses")?;
     let mut done = Rows::new(out, "done")?;
     for (ags, zip) in &places {
-        let locs = if zip.is_empty() {
-            json!([])
-        } else {
-            get(http, "/v3/locations", &[("q", zip)])?.unwrap_or_else(|| json!([]))
-        };
-        let ars = resolve_ars(&locs, ags)?;
-        if let Some(ars) = ars {
+        let ars = lookup_ars(http, ags, zip, names.get(ags))?;
+        if let Some(ars) = ars.as_deref() {
             for kind in &kinds {
                 let mut found = Vec::new();
                 let mut ids = HashSet::new();
+                if let Some(key) = &kind.exact_service {
+                    // "Arbeit" in the name of an office (e.g. Sachbearbeitung)
+                    // is not a service identity. Accept only the exact key, a
+                    // municipal relation and an unconditional competent role.
+                    let mut services=super::citizen::service_rows(http,ars,key)?;
+                    if kind.name=="jobcenter" && ars.starts_with("14") {
+                        services.extend(super::citizen::service_rows(http,ars,"99107066017000")?);
+                    }
+                    for service in services {
+                        let lb = code(&service["id"])?;
+                        if kind.name=="jobcenter" &&
+                           !sntiq_taper::ingest::jobcenter_service(ags,&lb,text(&service["leika"])) {
+                            continue
+                        }
+                        let units = get(http,"/v2/organisationunits/titles",
+                            &[("ars",ars),("lbId",&lb)])?.context("PVOG service without office endpoint")?;
+                        for u in units.as_array().context("missing exact PVOG office list")? {
+                            let name = text(&u["title"]).trim();
+                            if !name.is_empty() && super::citizen::responsible(u)
+                                && !GLOBAL.is_match(name)
+                                && !sntiq_taper::ingest::excludes_local_unit(&kind.name, name, &lb)
+                                && ids.insert(code(&u["id"])?)
+                            {
+                                let mut office=u.clone();
+                                office["service_key"]=service["leika"].clone();
+                                found.push((office,json!(lb)));
+                            }
+                        }
+                    }
+                }
                 for p in &kind.probes {
                     for (u, lb) in find_units(http, ars, kind, p)? {
                         if ids.insert(code(&u["id"])?) {
@@ -248,7 +310,12 @@ pub fn collect(
                 }
                 for (u, lb) in &found {
                     let oe = code(&u["id"])?;
-                    comps.push(&json!({"ags":ags,"ars":ars,"kind":kind.name,"oe_id":u["id"],"oe_title":u["title"],"lb_id":lb,"ambiguous":kind.multi && found.len()>1}))?;
+                    let mut record=json!({"ags":ags,"ars":ars,"kind":kind.name,"oe_id":u["id"],"oe_title":u["title"],"lb_id":lb,"ambiguous":found.len()>1});
+                    if kind.exact_service.is_some() {
+                        record["leika"]=u["service_key"].clone();
+                        record["role"]=u["role"]["code"].clone();
+                    }
+                    comps.push(&record)?;
                     if seen.insert(oe.clone())
                         && let Some(detail) =
                             get(http, "/v5/organisationunits/detail", &[("q", &oe)])?
@@ -273,6 +340,9 @@ mod tests {
     #[test]
     fn distinguishes_withdrawn_endpoint_from_a_local_miss() {
         let withdrawn = br#"{"code":"NOT_FOUND","codeNumber":1906}"#;
+        let gone = r#"{"code":"NOT_FOUND","codeNumber":1906,"message":"Die angegebene Resource konnte nicht gefunden werden."}"#;
+        assert!(decode_response(404, gone.as_bytes()).unwrap().is_none());
+        assert!(decode_response(404, br#"{"code":"NOT_FOUND","codeNumber":1906,"message":"x"}"#).is_err());
         assert!(decode_response(404, withdrawn).is_err());
         assert!(
             decode_response(404, br#"{"code":"NOT_FOUND","message":"no matching unit"}"#)

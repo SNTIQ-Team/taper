@@ -131,7 +131,12 @@ pub(super) fn apply(db: &Connection, stamp: &str) -> Result<()> {
         }
     }
     flag_specialised(db)?;
-    db.execute_batch("DELETE FROM authority_edge WHERE from_authority=to_authority;UPDATE authority AS a SET kind='landratsamt' WHERE a.valid_to IS NULL AND a.kind='sonstige' AND a.name GLOB 'Landratsamt *' AND instr(a.name,' - ')=0 AND NOT EXISTS(SELECT 1 FROM authority_edge e WHERE e.from_authority=a.id AND e.relation='parent')")?;
+    db.execute_batch("DELETE FROM authority_edge WHERE from_authority=to_authority")?;
+    classify_landratsamt(db)
+}
+/// A card that names a Landratsamt and no unit of it is the Landratsamt.
+pub(super) fn classify_landratsamt(db: &Connection) -> Result<()> {
+    db.execute_batch("UPDATE authority AS a SET kind='landratsamt' WHERE a.valid_to IS NULL AND a.kind='sonstige' AND a.name GLOB 'Landratsamt *' AND instr(a.name,' - ')=0 AND NOT EXISTS(SELECT 1 FROM authority_edge e WHERE e.from_authority=a.id AND e.relation='parent')")?;
     Ok(())
 }
 /// A register office whose name gives it only part of a kind's work (skilled workers, students,

@@ -1,0 +1,76 @@
+{
+  "reviewed_on": "2026-12-21",
+  "youth_source": "https://integration.kreis-kleve.de/fileadmin/daten/integrationsportal/PDF/Jugendaemter_und_Zustaendigkeiten_im_Kreis_Kleve.pdf#page=1",
+  "youth": [
+    {
+      "ags": [
+        "05154004",
+        "05154020",
+        "05154024",
+        "05154028",
+        "05154040",
+        "05154044",
+        "05154048",
+        "05154052",
+        "05154056",
+        "05154060",
+        "05154064"
+      ],
+      "name": "Jugendamt Kreis Kleve",
+      "street": "Nassauerallee 15-23",
+      "plz": "47533",
+      "city": "Kleve"
+    },
+    {
+      "ags": [
+        "05154008"
+      ],
+      "name": "Jugendamt Stadt Emmerich am Rhein",
+      "street": "Geistmarkt 1",
+      "plz": "46446",
+      "city": "Emmerich am Rhein"
+    },
+    {
+      "ags": [
+        "05154012"
+      ],
+      "name": "Jugendamt Stadt Geldern",
+      "street": "Issumer Tor 36",
+      "plz": "47608",
+      "city": "Geldern"
+    },
+    {
+      "ags": [
+        "05154016"
+      ],
+      "name": "Jugendamt Stadt Goch",
+      "street": "Markt 2",
+      "plz": "47574",
+      "city": "Goch"
+    },
+    {
+      "ags": [
+        "05154032"
+      ],
+      "name": "Jugendamt Wallfahrtsstadt Kevelaer",
+      "street": "Hoogeweg 71",
+      "plz": "47623",
+      "city": "Kevelaer"
+    },
+    {
+      "ags": [
+        "05154036"
+      ],
+      "name": "Jugendamt Stadt Kleve",
+      "street": "Lindenallee 33",
+      "plz": "47533",
+      "city": "Kleve"
+    }
+  ],
+  "immigration_source": "https://integration.kreis-kleve.de/leben-in-deutschland/auslaenderbehoerde/",
+  "immigration": {
+    "name": "Kreis Kleve - Ausländerbehörde",
+    "city": "Kleve",
+    "web": "https://integration.kreis-kleve.de/leben-in-deutschland/auslaenderbehoerde/"
+  }
+}

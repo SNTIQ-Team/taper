@@ -1,3 +1,4 @@
+mod service_reviews;
 mod wohngeld;
 use crate::{benefit, evidence::*, registry::LABELS, store::*};
 use regex::Regex;
@@ -278,6 +279,53 @@ fn office_assignment(
         &row["source_url"]
     };
     let mut item = json!({"evidence_id":format!("evidence:{source_key}:{}:{key}",display(observed)),"kind":evidence_type,"register":{"id":source,"name":LABELS["registers"][source_name]["name"]},"observed_on":observed,"source_ref":row["source_ref"],"source_url":source_url,"record_locator":locator,"relation_provenance":if recorded{"recorded"}else{"inferred_from_authority_record"},"supports":["office_kind","territory"],"does_not_establish":["statutory_basis","validity_interval","case_specific_applicability"],"content_hash":null,"content_hash_status":"not_retained","derived_by":if derivations.is_empty(){"parser"}else{"heuristic"},"legal_effect_verified":false});
+    if derivations.iter().any(|d| d["method"] == "pvog_jobcenter_district_review")
+        && let Some(review) = crate::ingest::jobcenter_routes::proof(row)
+    {
+        item["content_hash"] = json!(format!("sha256:{}", text(&review["sha256"])));
+        item["content_hash_status"] = json!("recorded");
+        item["derived_by"] = json!("territory_review");
+        item["territory_review"] = json!({
+            "observed_at":review["observed_at"], "service":review["service"], "leika":review["leika"],
+            "ba_traeger":review["provider"], "pvog_oe":review["office"],
+            "other_pvog_oe":review["old"], "independent_source":review["checked_by"]
+        });
+    }
+    if derivations.iter().any(|d| d["method"] == crate::ingest::bayern_asyl::METHOD)
+        && let Some(review) = crate::ingest::bayern_asyl::proof(row)
+    {
+        let primary = review.get("local_source").unwrap_or(&review["service_directory"]);
+        if primary["url"] == row["source_url"] {
+            item["content_hash"] = json!(format!("sha256:{}", text(&primary["sha256"])));
+            item["content_hash_status"] = json!("recorded");
+        }
+        item["derived_by"] = json!("territory_review");
+        item["territory_review"] = review;
+    }
+    if derivations.iter().any(|d| d["method"] == crate::ingest::local_reviews::METHOD)
+        && let Some(review) = crate::ingest::local_reviews::proof(row)
+    {
+        if review["resolution_level"] == "administration" {
+            item["does_not_establish"] = json!(["department_or_filing_address", "validity_interval", "case_specific_applicability"]);
+        }
+        if let Some(hash) = review["source"]["sha256"].as_str() {
+            item["content_hash"] = json!(format!("sha256:{hash}"));
+            item["content_hash_status"] = json!("recorded");
+        }
+        item["derived_by"] = json!("territory_review");
+        item["territory_review"] = review;
+    }
+    let trade = derivations.iter().any(|d| d["method"] == crate::ingest::TRADE_METHOD);
+    if trade {
+        item["does_not_establish"] = json!(["special_permit", "department_or_filing_address", "validity_interval", "case_specific_applicability"]);
+        if let Some(review) = crate::ingest::trade_review(row) {
+            item["derived_by"] = json!("territory_review");
+            item["territory_review"] = json!({
+                "scope":"Gewerbeanzeige (§ 14 GewO)", "norm":review["norm"],
+                "supporting_sources":review["supporting_sources"], "authority_directory":row["a_url"]
+            });
+        }
+    }
     let overdue = !due.is_empty() && day > due;
     if curated {
         item["review_due"] = row["review_due"].clone();
@@ -294,10 +342,24 @@ fn office_assignment(
     let mut facts = vec![
         json!({"code":"case_specific_applicability","text":"Competence can depend on facts of the case (residence status, reception phase, special assignments) that are not checked here."}),
     ];
+    if evidence[0]["territory_review"]["delegated_scope"] == true {
+        facts.push(json!({"code":"delegated_benefit_scope",
+            "text":"Check the requested benefit and the exceptions in the local delegation ordinance. The district retains the tasks outside the delegation.",
+            "text_de":evidence[0]["territory_review"]["scope"]}));
+    }
     if overdue {
         facts.push(json!({"code":"curated_review_overdue","text":format!("The curated correction was due for re-check on {due}.")}))
     }
+    if provider_only(row) {
+        facts.push(json!({"code":"local_branch","text":"The provider is known. The responsible branch and filing address are not recorded."}));
+    }
+    if trade {
+        facts.push(json!({"code":"administration_contact","text":"General administration contact for the municipality of the business premises. Check the responsible department, filing channel and any permit requirements separately."}));
+    }
     json!({"assignment_id":format!("assignment:competence:{key}"),"relation":"competent_for","function":if row["rank"]==0{"primary_office"}else{"higher_level_or_supervisory"},"authority_id":row["authority_id"],"matter":{"code":row["kind"],"type":"authority_kind"},"territory":{"level":row["level"],"key":row["area"]},"rank":row["rank"],"conditions":[],"temporal":{"mode":"current_only","valid_from":null,"valid_until_exclusive":null,"interval_status":"not_recorded","observed_on":observed},"assignment_basis":if curated{"curated"}else if derivations.is_empty(){"observed"}else{"inferred"},"derivations":derivations,"exceptions":[],"unresolved_facts":facts,"evidence":evidence,"statutory_basis":basis(&evidence),"legal_effect_verified":false})
+}
+fn provider_only(row: &Value) -> bool {
+    row["a_source"] == "ba" && matches!(row["kind"].as_str(), Some("jobcenter" | "sgb2_traeger"))
 }
 const ROWS_SQL: &str = "SELECT c.*, a.name AS office_name, a.email AS office_email, a.source AS a_source, a.source_url AS a_url FROM competence c JOIN authority a ON a.id=c.authority_id WHERE c.kind=? AND a.valid_to IS NULL AND ((c.level='gemeinde' AND c.area=?) OR (c.level='kreis' AND c.area=?) OR (c.level='land' AND c.area=?) OR (c.level='plz' AND c.area IN (SELECT plz FROM gemeinde_plz WHERE ags=?))) ORDER BY c.rank,c.authority_id,c.level,c.area";
 struct Place<'a> {
@@ -306,10 +368,85 @@ struct Place<'a> {
     kreis: Value,
     land: String,
 }
+
+// Return the independent BA district observation only if the selected
+// office has no BA identifier. Never use it to pick or renumber an office.
+fn unlinked_district(
+    db: &Store, place: &Place, kind: &str, office: &Value,
+) -> Result<Option<Value>> {
+    if !matches!(kind, "jobcenter" | "sgb2_traeger")
+        || !office["external_ids"]["ba_traeger"].is_null()
+        || !office["external_id_candidates"]["ba_traeger"].is_null()
+        // See ingest::ba::correct_hanau. A register built without the list of changes has the old membership.
+        || (place.ags == "06435014" && place.kreis == "06435")
+        || !has_table(db, "ba_single_district")?
+    {
+        return Ok(None);
+    }
+    let rows = db.rows(
+        "SELECT d.kreis_ags, p.number, p.name, p.legal_form, p.observed_on, p.source_url,
+                'ba' AS source, 'kreis:' || d.kreis_ags || '/traeger:' || p.number AS source_ref
+         FROM ba_single_district d JOIN ba_provider p ON d.number=p.number WHERE d.kreis_ags=?",
+        std::slice::from_ref(&place.kreis),
+    )?;
+    let [row] = rows.as_slice() else { return Ok(None) };
+    let mut observation = row.clone();
+    observation["office_link_verified"] = json!(false);
+    observation["filing_address_verified"] = json!(false);
+    observation["legal_effect_verified"] = json!(false);
+    Ok(Some(observation))
+}
+
+#[test]
+fn district_context_never_disambiguates_offices_or_replaces_known_providers() {
+    let db = Store { db: rusqlite::Connection::open_in_memory().unwrap() };
+    let loc = Value::Null;
+    let p = Place { ags: "09123001", municipality: &loc, kreis: json!("09123"), land: "09".into() };
+    let read = |place: &Place, kind, office: Value| unlinked_district(&db, place, kind, &office).unwrap();
+    assert!(read(&p, "jobcenter", json!({})).is_none());
+    db.db.execute_batch(
+        "CREATE TABLE ba_single_district(kreis_ags TEXT, number TEXT);
+         CREATE TABLE ba_provider(number TEXT, name TEXT, legal_form TEXT, observed_on TEXT, source_url TEXT);
+         INSERT INTO ba_provider VALUES ('01234','Regional provider','gE','2026-12-21','https://example.org/');
+         INSERT INTO ba_single_district VALUES ('09123','01234'),('06435','01234');"
+    ).unwrap();
+    let context = read(&p, "jobcenter", json!({})).unwrap();
+    assert_eq!(context["office_link_verified"], false);
+    assert_eq!(context["number"], "01234");
+    assert!(context.get("authority_id").is_none());
+    assert!(read(&p, "sgb2_traeger", json!({})).is_some());
+    assert!(read(&p, "buergeramt", json!({})).is_none());
+    assert!(read(&p, "jobcenter", json!({"external_ids":{"ba_traeger":"12345"}})).is_none());
+    assert!(read(&p, "jobcenter", json!({"external_id_candidates":{"ba_traeger":["01234","12345"]}})).is_none());
+    let old = Place { ags: "06435014", municipality: &loc, kreis: json!("06435"), land: "06".into() };
+    assert!(read(&old, "jobcenter", json!({})).is_none());
+    db.db.execute("INSERT INTO ba_single_district VALUES ('09123','01234')", []).unwrap();
+    assert!(read(&p, "jobcenter", json!({})).is_none());
+}
+
 impl Place<'_> {
     fn rows(&self, db: &Store, kind: &str) -> Result<Vec<Value>> {
         let mut rows = db.rows(ROWS_SQL, &[json!(kind), json!(self.ags), self.kreis.clone(), json!(self.land), json!(self.ags)])?;
-        if kind == "wohngeldstelle" && matches!(self.land.as_str(), "06" | "07" | "12") && rows.len() >= 2 {
+        if service_reviews::apply(db, self.ags, kind, &mut rows)? {
+            return Ok(rows);
+        }
+        // The reviewed territories, individual offices and Land rules are the
+        // allowlist. A separate list of Länder silently hides local reviews.
+        if kind == "wohngeldstelle" && rows.len() >= 2 {
+            if has_table(db, "authority_body")? {
+                for row in &mut rows {
+                    let body = db.rows("SELECT body_key FROM authority_body WHERE authority_id=?", std::slice::from_ref(&row["authority_id"]))?;
+                    row["body_key"] = body.first().map_or(Value::Null, |b| b["body_key"].clone());
+                    if row["source"] == "override" && row["derivation"] == crate::ingest::local_reviews::METHOD
+                        && let [unit] = db.rows(
+                            "SELECT value FROM authority_external_id WHERE authority_id=? AND scheme='pvog_oe'",
+                            std::slice::from_ref(&row["authority_id"])
+                        )?.as_slice()
+                    {
+                        row["current_pvog_oe"] = unit["value"].clone();
+                    }
+                }
+            }
             let county = db.rows("SELECT name FROM kreis WHERE ags=?", std::slice::from_ref(&self.kreis))?;
             if let Some(name) = county.first().and_then(|r| r["name"].as_str()) {
                 wohngeld::qualify(&mut rows, self.municipality, name);
@@ -412,6 +549,12 @@ fn district(db: &Store, ags: &str, given: &Map<String, Value>) -> Result<Value> 
     }
     Ok(json!({"plz":plz,"plz_bezirke":list,"matched_by":matched,"bezirk":bezirk}))
 }
+const ADDRESS: [&str; 3] = ["plz", "street", "house_number"];
+/// Berlin and Hamburg have an office of this kind in each district.
+fn by_district(db: &Store, ags: &str, kind: &str) -> Result<bool> {
+    Ok(has_table(db, "plz_district")?
+        && db.count("SELECT count(*) FROM competence WHERE kind=? AND level='gemeinde' AND area=? AND conditions LIKE '%\"bezirk\"%'", &[json!(kind), json!(ags)])? > 0)
+}
 fn benefit_kind(db: &Store, kind: &str) -> Result<Option<Value>> {
     if !has_table(db, "benefit_kind")? {
         return Ok(None);
@@ -424,7 +567,9 @@ pub fn authority(db: &Store, s: &Value, op: &str) -> Result<Value> {
     let day = today(db)?;
     let asked: Vec<&str> = benefit::FACTS.iter().copied().filter(|f| s.get(*f).is_some()).collect();
     let bk = if asked.is_empty() { None } else { benefit_kind(db, kind)? };
-    if !asked.is_empty() && bk.is_none() {
+    // a kind outside the benefits takes an address where each district has an office of its own
+    let district_only = !asked.is_empty() && bk.is_none() && asked.iter().all(|f| ADDRESS.contains(f)) && by_district(db, municipality(s)?.0, kind)?;
+    if !asked.is_empty() && bk.is_none() && !district_only {
         let times: Vec<&str> = asked.iter().copied().filter(|f| *f == "as_of").collect();
         if !times.is_empty() {
             return Err(Error::new(
@@ -466,15 +611,17 @@ pub fn authority(db: &Store, s: &Value, op: &str) -> Result<Value> {
     for (k, v) in &given {
         constraints[k.as_str()] = v.clone();
     }
-    // a benefit kind asked without facts answers from its own rows; a legacy alias without facts
-    // answers exactly as before
-    let bk = match bk {
-        Some(b) => Some(b),
-        None if asked.is_empty() => benefit_kind(db, kind)?.filter(|b| b["alias"] == 0),
-        None => None,
-    };
     let ctx = Ctx { snap, day, s, op, kind, constraints };
     let municipalities = db.rows("SELECT * FROM gemeinde WHERE ags=?", &[json!(ags)])?;
+    if municipalities.is_empty() && let Some(former) = crate::places::successor(db, ags)? {
+        let mut today = s.clone();
+        let (field, id) = if s["place_id"].is_string() { ("place_id", format!("place:ags:{}", text(&former["successor"]))) } else { ("ags", text(&former["successor"]).to_owned()) };
+        today[field] = json!(id);
+        let mut body = authority(db, &today, op)?;
+        body["request_scope"] = s.clone();
+        crate::places::note_former(&mut body, &former);
+        return Ok(body);
+    }
     let Some(location) = municipalities.first() else {
         return Ok(ctx.response(
             ags,
@@ -483,10 +630,50 @@ pub fn authority(db: &Store, s: &Value, op: &str) -> Result<Value> {
         ));
     };
     let place = Place { ags, municipality: location, kreis: location["kreis_ags"].clone(), land: ags.chars().take(2).collect() };
+    // a benefit kind asked without facts answers from its own rows; a legacy alias without facts
+    // answers exactly as before, unless its office depends on the district
+    let by_district = by_district(db, ags, kind)?;
+    let bk = match bk {
+        Some(b) => Some(b),
+        None if asked.is_empty() => benefit_kind(db, kind)?.filter(|b| b["alias"] == 0 || by_district),
+        None => None,
+    };
     match bk {
+        None if by_district => district_answer(db, &ctx, &place, location, &given),
         None => legacy(db, &ctx, &place, location),
         Some(b) => benefit_answer(db, &ctx, &place, location, &b, &given),
     }
+}
+// A service relationship is scoped to the municipal assignment. The same
+// authority can supply other services elsewhere under a different mandate.
+fn identity_evidence(db: &Store, a: &mut Value, row: &Value, ags: &str) -> Result<()> {
+    let rows = db.rows(
+        "SELECT proof FROM identity_observation WHERE authority_id=? AND ags=?",
+        &[row["authority_id"].clone(), json!(ags)],
+    )?;
+    let proof = rows.first().map_or(Value::Null, |v| benefit::parse_json(&v["proof"]));
+    if proof["leika"] != "99008001012000"
+        || proof["relation_url"] != row["source_url"]
+        || proof["relation_sha256"].as_str().is_none_or(|s| s.len() != 64)
+        || row["kind"] != "buergeramt" || row["level"] != "gemeinde" || row["area"] != ags
+    {
+        return Err(Error::new("integrity_check_failed", "identity-card service observation is missing or inconsistent", json!({})));
+    }
+    let item = &mut a["evidence"][0];
+    item["supports"] = json!(["service", "territory", "office_role"]);
+    item["does_not_establish"] = json!(["general_municipal_services", "filing_address", "statutory_basis", "validity_interval", "case_specific_applicability"]);
+    item["content_hash"] = json!(format!("sha256:{}", text(&proof["relation_sha256"])));
+    item["content_hash_status"] = json!("recorded");
+    item["derived_by"] = json!("parser");
+    item["record_locator"]["oe"] = proof["oe"].clone();
+    item["record_locator"]["service_id"] = proof["service_id"].clone();
+    a["assignment_basis"] = json!("observed");
+    a["resolution_level"] = json!("service");
+    a["service"] = proof;
+    a["unresolved_facts"].as_array_mut().unwrap().push(json!({
+        "code":"other_services","text":"The observation covers only identity-card applications. Other municipal services and filing addresses require separate verification."
+    }));
+    Ok(())
 }
 fn legacy(db: &Store, ctx: &Ctx, place: &Place, location: &Value) -> Result<Value> {
     let kind = ctx.kind;
@@ -500,6 +687,23 @@ fn legacy(db: &Store, ctx: &Ctx, place: &Place, location: &Value) -> Result<Valu
     let primary: Vec<i64> = ranks.iter().filter(|(_, r)| **r == 0).map(|(i, _)| *i).collect();
     let supervisory: Vec<i64> = ranks.iter().filter(|(_, r)| **r > 0).map(|(i, _)| *i).collect();
     finish(db, ctx, place, location, &rows, &primary, &supervisory, None, json!({}), None)
+}
+/// The offices of the districts the address can lie in, one if it is certain.
+fn district_answer(db: &Store, ctx: &Ctx, place: &Place, location: &Value, given: &Map<String, Value>) -> Result<Value> {
+    let address = district(db, place.ags, given)?;
+    let known = match &address["bezirk"] {
+        Value::Null => address["plz_bezirke"].as_array().cloned().unwrap_or_default(),
+        one => vec![one.clone()],
+    };
+    let mut rows = place.rows(db, ctx.kind)?;
+    rows.retain(|r| {
+        let of = &benefit::parse_json(&r["conditions"])["bezirk"];
+        of.is_null() || known.is_empty() || known.contains(of)
+    });
+    let ids = |primary: bool| rows.iter().filter(|r| (r["rank"] == 0) == primary).filter_map(|r| r["authority_id"].as_i64()).collect::<std::collections::BTreeSet<_>>();
+    let (primary, supervisory): (Vec<i64>, Vec<i64>) = (ids(true).into_iter().collect(), ids(false).into_iter().collect());
+    let forced = (primary.len() > 1).then(|| ("missing_facts", vec!["address".to_owned()]));
+    finish(db, ctx, place, location, &rows, &primary, &supervisory, None, json!({"address_match":address}), forced)
 }
 #[allow(clippy::too_many_arguments)]
 fn finish(
@@ -520,27 +724,63 @@ fn finish(
     for zip in db.rows("SELECT plz FROM gemeinde_plz WHERE ags=?", &[json!(ags)])? {
         scopes.push(("plz", display(&zip["plz"]), "place"))
     }
-    let narrowing = extra_in["resolved_kind"].as_str().unwrap_or(kind).to_owned();
+    let attempted = extra_in["routing"]["attempted_kind"].as_str();
+    let narrowing = extra_in["resolved_kind"].as_str().or(attempted).unwrap_or(kind).to_owned();
     let statutory = statutes(db, "authority_kind", &narrowing)?;
     let mut assignments = vec![];
     let mut filing = vec![];
+    let mut related = vec![];
+    let mut reviews: Vec<&Value> = vec![];
     let mut seen = std::collections::BTreeSet::new();
     for r in rows {
         let mut a = office_assignment(r, &ctx.snap, &statutory, &scopes, &ctx.day);
+        if provider_only(r) {
+            a["resolution_level"] = json!("provider");
+        }
+        if r["derivation"] == "pvog_domestic_id" {
+            identity_evidence(db, &mut a, r, ags)?;
+        }
         qualify_assignment(db, &mut a, r, facts.and_then(|f| f.get(text(&r["kind"]))))?;
         seen.insert(r["authority_id"].as_i64().unwrap());
         let intakes = r["intake_rows"].as_array();
         if intakes.is_some() {
             wohngeld::evidence(&mut a, &r["decision_source"], false);
         }
+        let review = r.get("service_review");
+        if let Some(plan) = review {
+            if !reviews.contains(&plan) { reviews.push(plan); }
+            service_reviews::assignment(&mut a, r, plan, &ctx.day);
+        }
         assignments.push(a);
+        for other in r["related_rows"].as_array().into_iter().flatten() {
+            let plan = &r["service_review"];
+            let mut relation = office_assignment(other, &ctx.snap, &[], &scopes, &ctx.day);
+            service_reviews::assignment(&mut relation, other, plan, &ctx.day);
+            let id = other["authority_id"].as_i64().unwrap();
+            seen.insert(id);
+            if primary.contains(&id) || related.iter().any(|c: &Value| c["id"] == id) {
+                // In a different benefit alternative this office is already
+                // a candidate. Keep both assignments, present its card once.
+                assignments.push(relation);
+                continue;
+            }
+            let mut contact = card_for(db, &other["authority_id"], Some(text(&plan["kind"])))?;
+            contact["assignment_id"] = relation["assignment_id"].clone();
+            service_reviews::decorate(&mut contact, plan);
+            if relation["function"] == "application_intake" {
+                filing.push(contact);
+            } else {
+                related.push(contact);
+            }
+            assignments.push(relation);
+        }
         for intake in intakes.into_iter().flatten() {
             let mut receipt = office_assignment(intake, &ctx.snap, &[], &scopes, &ctx.day);
             wohngeld::evidence(&mut receipt, &r["decision_source"], true);
             if let Some(url) = intake["office_identity_source"].as_str() {
                 let id = receipt["assignment_id"].as_str().unwrap_or("");
                 let identity = json!({"evidence_id":format!("evidence:wohngeld-intake-office:{id}"),"kind":"curated_source_review",
-                    "source_url":url,"reviewed_on":"2026-12-03","supports":["office_identity"]});
+                    "source_url":url,"reviewed_on":wohngeld::reviewed_on(ags, &r["decision_source"]),"supports":["office_identity"]});
                 receipt["evidence"].as_array_mut().unwrap().push(identity);
             }
             seen.insert(intake["authority_id"].as_i64().unwrap());
@@ -562,11 +802,42 @@ fn finish(
     let mut warnings = caveats.warnings();
     let mut cards = vec![];
     for id in primary {
-        let mut c = card(db, &json!(id))?;
+        let mut c = card_for(db, &json!(id), Some(&narrowing))?;
         if let Some(kinds) = extra_in["for_kinds"].get(id.to_string()) {
             c["for_kinds"] = kinds.clone();
         }
+        // A service mailbox belongs to the reviewed assignment, never to the
+        // authority as a whole or to a different service of the same office.
+        if let Some(contact) = assignments.iter()
+            .filter(|a| a["authority_id"] == *id && a["matter"]["code"] == narrowing)
+            .filter_map(|a| a["evidence"].as_array()).flatten()
+            .filter_map(|e| e["territory_review"].get("service_contact"))
+            .find(|c| c["kind"] == narrowing && c["email"].is_string())
+        {
+            c["service_contact"] = contact.clone();
+        }
+        if let Some(service) = assignments.iter().find(|a|
+            a["authority_id"] == *id && a["resolution_level"] == "service"
+        ) {
+            c["resolution_level"] = json!("service");
+            c["leika"] = service["service"]["leika"].clone();
+            c["service_name"] = service["service"]["name"].clone();
+        }
+        if let Some(r) = rows.iter().find(|r| r["rank"] == 0 && r["kind"] == narrowing
+            && r["authority_id"] == *id && r["service_review"].is_object()) {
+            service_reviews::decorate(&mut c, &r["service_review"]);
+        }
         cards.push(c);
+    }
+    if cards.iter().any(|c| c["resolution_level"] == "service") {
+        warnings.push("PVOG confirms only identity-card applications (Personalausweis). Other services and filing addresses are unverified.".into());
+    }
+    if let Some(provider) = cards.iter().find(|c| c["resolution_level"] == "provider") {
+        warnings.push(if provider["street"].is_null() {
+            "The BA district register identifies Jobcenter providers. It does not specify a local branch or filing address."
+        } else {
+            "The office is the Jobcenter as a whole, with the address the BA directory gives for it. Local branches are not listed."
+        }.into());
     }
     let mut sup = vec![];
     for id in supervisory {
@@ -579,6 +850,8 @@ fn finish(
     }
     let mut extra = json!({});
     if !filing.is_empty() { extra["filing_offices"] = json!(filing); }
+    if !related.is_empty() { extra["related_offices"] = json!(related); }
+    service_reviews::describe(&mut extra, &mut warnings, &reviews, &ctx.day);
     let status = match (forced, cards.len()) {
         (Some((_, needs)), _) => {
             warnings.insert(0, format!("the competent office depends on facts not given: {}; candidates are listed, none is selected", needs.join(", ")));
@@ -588,7 +861,13 @@ fn finish(
         }
         (None, 1) => "ok",
         (None, 0) if sup.is_empty() => {
-            warnings.insert(0, format!("no {kind} is recorded for this municipality"));
+            let missing = match attempted {
+                Some("asylblg_aufnahme") => "Für die Landesaufnahme (asylblg_aufnahme) ist hier keine passende Leistungsbehörde verzeichnet. Bitte den Standort der Aufnahmeeinrichtung prüfen.".to_owned(),
+                Some(k) => format!("no {k} matches these facts in this municipality"),
+                None if extra_in["routing"]["mode"] == "routed" => "no office matches the supplied facts in this municipality".to_owned(),
+                None => format!("no {kind} is recorded for this municipality"),
+            };
+            warnings.insert(0, missing);
             "not_found_in_searched_scope"
         }
         (None, 0) => {
@@ -599,6 +878,12 @@ fn finish(
         (None, n) => {
             warnings.insert(0, format!("{n} offices are listed as competent; none is selected implicitly"));
             extra["ambiguity"] = json!("competent_authority");
+            // Two units of one Landratsamt are no question of competence: a letter to it reaches the right house.
+            if let Some(body) = cards[0].get("body").filter(|b| b["key"].is_string() && cards.iter().all(|c| c["body"]["key"] == b["key"])) {
+                extra["ambiguity"] = json!("unit_of_one_body");
+                extra["competent_body"] = json!({"name":body["name"],"key":body["key"],"administration":body["administration"]});
+                warnings.push(format!("all candidates are units of one body: {}. Address a letter to it and name the matter", text(&body["name"])));
+            }
             "ambiguous_identity"
         }
     };
@@ -621,6 +906,13 @@ fn finish(
         }
     }
     let single = status == "ok";
+    if single && let [office] = cards.as_slice()
+        && let Some(area) = unlinked_district(db, place, kind, office)?
+    {
+        extra["ba_district"] = area;
+        searched.push(ask("ba_single_district", 1));
+        warnings.push("BA lists a provider for the district. Its link to the local office and the filing address are unverified.".into());
+    }
     Ok(ctx.response(
         ags,
         status,
@@ -635,6 +927,9 @@ struct Router<'a> {
     place: &'a Place<'a>,
     implied: std::collections::HashMap<String, Value>,
     evaluated: usize,
+    // Preserve a rule that definitely chose one kind even if there is
+    // no corresponding office. Never use a conditional path as a match.
+    unmatched: Option<(String, Vec<Value>)>,
 }
 impl Router<'_> {
     fn kind_facts(&self, kind: &str, facts: &Map<String, Value>) -> Map<String, Value> {
@@ -680,7 +975,14 @@ impl Router<'_> {
             let mut sub = if let Some(f) = r["to_family"].as_str() {
                 self.route(f, &next, depth + 1, &path)?
             } else {
-                self.targets(&benefit::text_list(&r["to_kinds"]), &next, &path)?
+                let kinds = benefit::text_list(&r["to_kinds"]);
+                let targets = self.targets(&kinds, &next, &path)?;
+                if depth == 0 && state == "satisfied" && targets.is_empty() && out.is_empty()
+                    && let [k] = kinds.as_slice()
+                {
+                    self.unmatched = Some((k.clone(), path));
+                }
+                targets
             };
             if state == "needs" {
                 for a in &mut sub {
@@ -707,9 +1009,14 @@ fn benefit_answer(db: &Store, ctx: &Ctx, place: &Place, location: &Value, bk: &V
     let address = district(db, place.ags, given)?;
     if let Some(b) = address.get("bezirk").filter(|b| !b.is_null()) {
         facts.insert("bezirk".into(), b.clone());
+    } else if let Some(b) = address.get("plz_bezirke").filter(|b| b.as_array().is_some_and(|b| !b.is_empty())) {
+        facts.insert("bezirke".into(), b.clone());
     }
-    let routed = given.keys().any(|k| k != "as_of");
-    let mut router = Router { db, place, implied, evaluated: 0 };
+    // An address chooses the district and says nothing about the person: the Sozialamt there, which is the
+    // same for all chapters, needs no question about the benefit.
+    let address_only = given.keys().all(|k| k == "as_of" || ADDRESS.contains(&k.as_str()));
+    let routed = given.keys().any(|k| k != "as_of") && !(kind == "sozialamt" && address_only && by_district(db, place.ags, kind)?);
+    let mut router = Router { db, place, implied, evaluated: 0, unmatched: None };
     let alts = if routed {
         router.route(text(&bk["family"]), &facts, 0, &[])?
     } else {
@@ -746,8 +1053,9 @@ fn benefit_answer(db: &Store, ctx: &Ctx, place: &Place, location: &Value, bk: &V
             None => shown.push((a.kind.clone(), a.ids.clone())),
         }
     }
+    let attempted = router.unmatched.as_ref().map(|(k, _)| k.clone());
     if shown.is_empty() {
-        shown.push((kind.to_owned(), Default::default()));
+        shown.push((attempted.clone().unwrap_or_else(|| kind.to_owned()), Default::default()));
     }
     let mut rows = vec![];
     let mut kfacts = std::collections::HashMap::new();
@@ -811,7 +1119,7 @@ fn benefit_answer(db: &Store, ctx: &Ctx, place: &Place, location: &Value, bk: &V
         derived.insert("bezirk".into(), b.clone());
     }
     let alternatives: Vec<Value> = alts.iter().map(|a| json!({"kind":a.kind,"authority_ids":a.ids.iter().collect::<Vec<_>>(),"needs":a.needs.iter().map(|n|benefit::source_fact(n)).collect::<Vec<_>>(),"rules":a.rules.iter().map(|r|r["rule_id"].clone()).collect::<Vec<_>>()})).collect();
-    let target = resolved_kind.clone().unwrap_or_else(|| kind.to_owned());
+    let target = resolved_kind.clone().or_else(|| attempted.clone()).unwrap_or_else(|| kind.to_owned());
     let mut extra = json!({
         "resolved_kind": resolved_kind,
         "facts": {"given": given, "implied": own, "derived": derived},
@@ -823,19 +1131,18 @@ fn benefit_answer(db: &Store, ctx: &Ctx, place: &Place, location: &Value, bk: &V
         "address_match": address,
         "warnings": warnings,
     });
-    if resolved_kind.is_none() {
-        extra["resolved_kind"] = Value::Null;
+    if let Some((unmatched, path)) = router.unmatched {
+        // routing.rules only describes a returned alternative. Keep a
+        // rule that found no office separate, just like resolved_kind.
+        extra["routing"]["attempted_kind"] = json!(unmatched);
+        extra["routing"]["attempted_rules"] = json!(path);
     }
     // one kind, several offices, each tied to a fact not given (e.g. the Bezirk of an address):
     // the missing fact is named, the offices are candidates
     // (routed: a rule chose this kind only under a condition the request leaves open)
     let open_choice = decided && chosen.as_ref().is_some_and(|a| !a.definite && (a.ids.len() > 1 || routed) && !a.needs.is_empty());
     let forced = ((!decided && !pruned.is_empty() && !needs.is_empty()) || open_choice).then(|| ("missing_facts", needs.clone()));
-    let mut out = finish(db, ctx, place, location, &rows, &primary, &supervisory, Some(&kfacts), extra, forced)?;
-    if out["status"] == "not_found_in_searched_scope" && alts.is_empty() && routed {
-        out["warnings"].as_array_mut().unwrap().insert(1, json!("no routing rule and no office of the routed kinds matches these facts here"));
-    }
-    Ok(out)
+    finish(db, ctx, place, location, &rows, &primary, &supervisory, Some(&kfacts), extra, forced)
 }
 pub fn resolve(db: &Store, s: &Value) -> Result<Value> {
     let place = parse_id(text(&s["place_id"]))?;
@@ -893,4 +1200,72 @@ pub fn resolve(db: &Store, s: &Value) -> Result<Value> {
         body["subject"] = json!("authority_kind");
         Ok(body)
     }
+}
+
+/// Berlin has a Sozialamt in each district. An address in one names its office without a question about the
+/// benefit, a postcode in two leaves these two, and without an address the answer asks for one.
+#[test]
+fn an_address_alone_chooses_the_office_of_the_district() {
+    let db = Store { db: rusqlite::Connection::open_in_memory().unwrap() };
+    db.db.execute_batch(include_str!("ingest/schema.sql")).unwrap();
+    db.db.execute_batch(r#"PRAGMA foreign_keys=OFF;
+        INSERT INTO build_info VALUES ('built_at','2026-12-23T03:00:00+01:00'),('schema_version','2'),('snapshots','{"pvog": "2026-06-10"}');
+        INSERT INTO kreis(ags,land_code,name,kind) VALUES ('11000','11','Berlin','Kreisfreie Stadt');
+        INSERT INTO gemeinde(ags,ars,kreis_ags,name,name_simple,name_norm) VALUES ('11000000','110000000000','11000','Berlin, Stadt','Berlin','berlin');
+        INSERT INTO authority_kind VALUES ('sgb12_kap3_ortlich','Kapitel 3'),('sgb12_kap4','Kapitel 4');
+        INSERT INTO benefit_kind(kind,family,alias,implied) VALUES ('sozialamt','existenz',1,'{"ewf":false}'),
+            ('sgb12_kap3_ortlich','existenz',0,'{"chapter_group":"3","ewf":false}'),('sgb12_kap4','existenz',0,'{"chapter_group":"4","ewf":false}');
+        INSERT INTO benefit_route(family,seq,rule_id,conditions,to_kinds,text_de,legal_basis) VALUES
+            ('existenz',70,'existenz-chapter-4','{"chapter_group":"4","ewf":false}','["sgb12_kap4"]','x','[]'),
+            ('existenz',80,'existenz-chapter-3','{"chapter_group":"3","ewf":false}','["sgb12_kap3_ortlich"]','x','[]');
+        INSERT INTO plz_district VALUES ('11000000','13347','["Mitte"]'),('11000000','12059','["Neukölln","Treptow-Köpenick"]');
+        INSERT INTO authority(id,kind,name,name_norm,source,fetched_at) VALUES (1,'sozialamt','Mitte','mitte','override','x'),
+            (2,'sozialamt','Neukölln','neukoelln','override','x'),(3,'sozialamt','Treptow-Köpenick','treptow-koepenick','override','x');
+        INSERT INTO competence(authority_id,kind,level,area,rank,source,conditions)
+            SELECT a.id,k.kind,'gemeinde','11000000',0,'override','{"bezirk":"'||a.name||'"}' FROM authority a, benefit_kind k;"#).unwrap();
+    let ask = |kind: &str, facts: Value| {
+        let body = resolve(&db, &merged(json!({"place_id":"place:ags:11000000","kind":kind}), facts)).unwrap();
+        let names = body["candidates"].as_array().unwrap().iter().map(|c| text(&c["name"]).to_owned()).collect::<Vec<_>>();
+        (text(&body["status"]).to_owned(), text(&body["resolved"]["name"]).to_owned(), names, body["needs"].clone())
+    };
+    let all: Vec<String> = ["Mitte", "Neukölln", "Treptow-Köpenick"].map(String::from).to_vec();
+    for kind in ["sozialamt", "sgb12_kap3_ortlich"] {
+        assert_eq!(ask(kind, json!({"plz":"13347"})), ("ok".into(), "Mitte".into(), vec![], Value::Null), "{kind}");
+        assert_eq!(ask(kind, json!({"plz":"12059"})), ("ambiguous_identity".into(), String::new(), all[1..].to_vec(), json!(["address"])), "{kind}");
+        assert_eq!(ask(kind, json!({})), ("ambiguous_identity".into(), String::new(), all.clone(), json!(["address"])), "{kind}");
+    }
+    // Another kind with an office in each district takes the address too, and nothing else.
+    db.db.execute_batch("INSERT INTO competence(authority_id,kind,level,area,rank,source,conditions)
+        SELECT authority_id,'gewerbeamt',level,area,rank,source,conditions FROM competence WHERE kind='sozialamt'").unwrap();
+    assert_eq!(ask("gewerbeamt", json!({"plz":"13347"})), ("ok".into(), "Mitte".into(), vec![], Value::Null));
+    assert_eq!(ask("gewerbeamt", json!({"plz":"12059"})), ("ambiguous_identity".into(), String::new(), all[1..].to_vec(), json!(["address"])));
+    assert_eq!(ask("gewerbeamt", json!({})), ("ambiguous_identity".into(), String::new(), all.clone(), json!(["address"])));
+    for refused in [json!({"place_id":"place:ags:11000000","kind":"gewerbeamt","benefit_chapter":"4"}), json!({"place_id":"place:ags:11000000","kind":"standesamt","plz":"13347"})] {
+        assert!(resolve(&db, &refused).is_err());
+    }
+    // A fact about the benefit still leads to the kind that decides about it.
+    let body = resolve(&db, &json!({"place_id":"place:ags:11000000","kind":"sozialamt","plz":"13347","benefit_chapter":"4"})).unwrap();
+    assert_eq!((&body["status"], &body["resolved_kind"]), (&json!("ok"), &json!("sgb12_kap4")));
+}
+
+/// Kusel has two units for one task. The answer selects neither, but the body that is competent is certain.
+#[test]
+fn units_of_one_body_name_the_body() {
+    let db = Store { db: rusqlite::Connection::open_in_memory().unwrap() };
+    db.db.execute_batch(include_str!("ingest/schema.sql")).unwrap();
+    db.db.execute_batch(r#"PRAGMA foreign_keys=OFF;
+        INSERT INTO build_info VALUES ('built_at','2026-12-23T03:00:00+01:00'),('schema_version','2'),('snapshots','{}');
+        INSERT INTO kreis(ags,land_code,name,kind) VALUES ('01053','01','Herzogtum Lauenburg','Kreis');
+        INSERT INTO gemeinde(ags,ars,kreis_ags,name,name_simple,name_norm) VALUES ('01053001','010535308001','01053','Albsfelde','Albsfelde','albsfelde');
+        INSERT INTO authority(id,kind,name,name_norm,source,fetched_at) VALUES (1,'sozialamt','Kreis X - Soziales','x','pvog','x'),(2,'sozialamt','Kreis X - Hilfen','x','pvog','x'),(3,'sozialamt','Amt Y','x','pvog','x');
+        INSERT INTO administration VALUES ('01053','Kreis X','Barlachstr. 2','23909','Ratzeburg','info@example.org','2026-12-23');
+        INSERT INTO authority_body VALUES (1,'Kreis X','01053','Soziales','["mail"]','2026-12-23'),(2,'Kreis X','01053','Hilfen','["mail"]','2026-12-23'),(3,'Amt Y','010535308','Amt Y','["name"]','2026-12-23');
+        INSERT INTO competence(authority_id,kind,level,area,rank,source) VALUES (1,'standesamt','gemeinde','01053001',0,'pvog'),(2,'standesamt','gemeinde','01053001',0,'pvog');"#).unwrap();
+    let ask = || authority(&db, &json!({"ags":"01053001","kind":"standesamt"}), "authority_resolve").unwrap();
+    let one = ask();
+    assert_eq!((&one["status"], &one["ambiguity"], &one["resolved"]), (&json!("ambiguous_identity"), &json!("unit_of_one_body"), &Value::Null));
+    assert_eq!((&one["competent_body"]["name"], &one["competent_body"]["administration"]["email"]), (&json!("Kreis X"), &json!("info@example.org")));
+    db.db.execute("INSERT INTO competence(authority_id,kind,level,area,rank,source) VALUES (3,'standesamt','gemeinde','01053001',0,'pvog')", []).unwrap();
+    let two = ask();
+    assert!(two["ambiguity"] == "competent_authority" && two["competent_body"].is_null());
 }

@@ -59,14 +59,11 @@
   "id": "01-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=01001000&kind=asylblg_grund",
   "expect": {
-   "status": "ambiguous_identity",
+   "status": "ok",
    "resolved_kind": "asylblg_grund",
-   "resolved": null,
+   "resolved": "Stadt Flensburg - Fachbereich Einwohnerservice, Schutz und Ordnung - Einwanderungsbüro - Immigration Office",
    "legal_form": null,
-   "candidates": [
-    "Stadt Flensburg - Fachbereich Einwohnerservice, Schutz und Ordnung - Bürgerbüro",
-    "Stadt Flensburg - Fachbereich Einwohnerservice, Schutz und Ordnung - Einwanderungsbüro - Immigration Office"
-   ],
+   "candidates": [],
    "needs": null,
    "supervisory": [
     [
@@ -155,15 +152,11 @@
   "id": "01-kreis-asylblg_grund",
   "url": "/resolve/authority?ags=01051001&kind=asylblg_grund",
   "expect": {
-   "status": "ambiguous_identity",
+   "status": "ok",
    "resolved_kind": "asylblg_grund",
-   "resolved": null,
+   "resolved": "Kreis Dithmarschen",
    "legal_form": null,
-   "candidates": [
-    "Kreis Dithmarschen",
-    "Kreis Dithmarschen - Fachdienst 110 - Soziale Teilhabe - Standorte: Heide & Brunsbüttel",
-    "Kreis Dithmarschen - Fachdienst 121 - Wirtschaftliche Jugendhilfe"
-   ],
+   "candidates": [],
    "needs": null,
    "supervisory": [
     [
@@ -198,7 +191,11 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb2_traeger",
-   "resolved": "Jobcenter team.arbeit.hamburg - Standort Altona",
+   "resolved": "Jobcenter Hamburg, Freie und Hansestadt",
+   "resolution_level": "provider",
+   "provider_number": "12302",
+   "branch_unknown": true,
+   "has_filing_address": true,
    "legal_form": "gE",
    "candidates": [],
    "needs": null,
@@ -220,6 +217,7 @@
     "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Harburg - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
    ],
    "needs": [
@@ -243,6 +241,7 @@
     "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Harburg - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
    ],
    "needs": [
@@ -300,9 +299,9 @@
   "id": "03-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=03101000&kind=sgb12_kap4",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Braunschweig - Soziale Sicherung",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -314,9 +313,9 @@
   "id": "03-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=03101000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Braunschweig - Soziale Sicherung",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -335,9 +334,9 @@
   "id": "03-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=03101000&kind=asylblg_grund",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Stadt Braunschweig",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -386,9 +385,9 @@
   "id": "03-kreis-sgb12_kap4",
   "url": "/resolve/authority?ags=03151001&kind=sgb12_kap4",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Landkreis Gifhorn - 5.2 - Leistungen zum Lebensunterhalt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -400,9 +399,9 @@
   "id": "03-kreis-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=03151001&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Landkreis Gifhorn - 5.2 - Leistungen zum Lebensunterhalt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -472,11 +471,16 @@
   "id": "04-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=04011000&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap4",
    "resolved": null,
    "legal_form": null,
-   "candidates": [],
+   "candidates": [
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 1 - Nord - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 2 - Gröpelingen / Walle - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 4 - Süd - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 5 - Vahr/ Schwachhausen/ Horn-Lehe - Bereich Soziales"
+   ],
    "needs": null,
    "supervisory": [
     [
@@ -493,11 +497,16 @@
   "id": "04-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=04011000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
+   "status": "ambiguous_identity",
+   "resolved_kind": "sgb12_kap3_ortlich",
    "resolved": null,
    "legal_form": null,
-   "candidates": [],
+   "candidates": [
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 1 - Nord - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 2 - Gröpelingen / Walle - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 4 - Süd - Bereich Soziales",
+    "Stadt Bremen - Amt für Soziale Dienste Sozialzentrum 5 - Vahr/ Schwachhausen/ Horn-Lehe - Bereich Soziales"
+   ],
    "needs": null,
    "supervisory": [],
    "rules": []
@@ -507,9 +516,9 @@
   "id": "04-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=04011000&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Amt für Soziale Dienste Bremen - Fachdienst Flüchtlinge, Integration & Familien - Wirtschaftliche Hilfen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -553,7 +562,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap4",
-   "resolved": "Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
+   "resolved": "Stadt Bremerhaven - Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -574,7 +583,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap3_ortlich",
-   "resolved": "Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
+   "resolved": "Stadt Bremerhaven - Sozialamt/Grundsicherung und Hilfe zum Lebensunterhalt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -588,7 +597,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "asylblg_grund",
-   "resolved": "Sozialamt/Hilfe für Asylbewerber und Bürgerkriegsflüchtlinge",
+   "resolved": "Stadt Bremerhaven - Sozialamt/Hilfe für Asylbewerber und Bürgerkriegsflüchtlinge",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -630,9 +639,9 @@
   "id": "05-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=05111000&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Düsseldorf - Fachbereich Unterstützung im Alter , bei Pflegebedürftigkeit und zur Existenzsicherung - 51/84",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -657,9 +666,9 @@
   "id": "05-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=05111000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Düsseldorf - Fachbereich Unterstützung im Alter , bei Pflegebedürftigkeit und zur Existenzsicherung - 51/84",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -715,27 +724,27 @@
   "id": "05-kreis-sgb2_traeger",
   "url": "/resolve/authority?ags=05154004&kind=sgb2_traeger",
   "expect": {
-   "status": "ambiguous_identity",
+   "status": "ok",
    "resolved_kind": "sgb2_traeger",
-   "resolved": null,
-   "legal_form": null,
-   "candidates": [
-    "Jobcenter - Leistungsgewährung",
-    "Stadt Kevelaer - Abteilung 4.2 - Jobcenter",
-    "Stadt Rees - Fachbereich 5 - Arbeit und Soziales"
-   ],
+   "resolved": "Jobcenter Kleve",
+   "legal_form": "zkT",
+   "candidates": [],
    "needs": null,
    "supervisory": [],
-   "rules": []
+   "rules": [],
+   "resolution_level": "provider",
+   "provider_number": "38704",
+   "branch_unknown": true,
+   "has_filing_address": true
   }
  },
  {
   "id": "05-kreis-sgb12_kap4",
   "url": "/resolve/authority?ags=05154004&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Gemeinde Bedburg-Hau - Sozialhilfe",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -760,9 +769,9 @@
   "id": "05-kreis-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=05154004&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Gemeinde Bedburg-Hau - Sozialhilfe",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -781,9 +790,9 @@
   "id": "05-kreis-asylblg_grund",
   "url": "/resolve/authority?ags=05154004&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Gemeinde Bedburg-Hau",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -825,9 +834,9 @@
   "id": "06-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=06411000&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Darmstadt - Amt für Soziales und Prävention, Abteilung Existenzsicherung SGB XII",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -846,9 +855,9 @@
   "id": "06-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=06411000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Darmstadt - Amt für Soziales und Prävention, Abteilung Existenzsicherung SGB XII",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -872,8 +881,8 @@
    "resolved": null,
    "legal_form": null,
    "candidates": [
-    "Amt für Soziales und Prävention, Abteilung Existenzsicherung SGB XII",
-    "Amt für Soziales und Prävention, Abteilung Unterbringungsmanagement und soziale Hilfen für Geflüchtete und Wohnungslose"
+    "Stadt Darmstadt - Amt für Soziales und Prävention, Abteilung Existenzsicherung SGB XII",
+    "Stadt Darmstadt - Amt für Soziales und Prävention, Abteilung Unterbringungsmanagement und soziale Hilfen für Geflüchtete und Wohnungslose"
    ],
    "needs": null,
    "supervisory": [
@@ -1154,7 +1163,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "asylblg_grund",
-   "resolved": "Kreisverwaltung Ahrweiler - Abteilung 3.1 - Ordnungsangelegenheiten",
+   "resolved": "Verbandsgemeindeverwaltung Adenau - 3 - Ordnung, Soziales und Schulen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1205,7 +1214,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap4",
-   "resolved": "Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
+   "resolved": "Stadt Stuttgart - Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1232,7 +1241,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap3_ortlich",
-   "resolved": "Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
+   "resolved": "Stadt Stuttgart - Amt für Soziales und Teilhabe, Sozialleistungen SGB XII",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1262,8 +1271,8 @@
    "resolved": null,
    "legal_form": null,
    "candidates": [
-    "Amt für Soziales und Teilhabe, Abteilung Sozialleistungen, Leistungen nach dem Asylbewerberleistungsgesetz (AsylbLG)",
-    "Stadt Stuttgart"
+    "Stadt Stuttgart",
+    "Stadt Stuttgart - Amt für Soziales und Teilhabe, Abteilung Sozialleistungen, Leistungen nach dem Asylbewerberleistungsgesetz (AsylbLG)"
    ],
    "needs": null,
    "supervisory": [
@@ -1320,7 +1329,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap4",
-   "resolved": "Soziale Hilfen",
+   "resolved": "Landratsamt Böblingen - Soziale Hilfen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1347,7 +1356,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap3_ortlich",
-   "resolved": "Soziale Hilfen",
+   "resolved": "Landratsamt Böblingen - Soziale Hilfen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1378,7 +1387,7 @@
    "legal_form": null,
    "candidates": [
     "Landratsamt Böblingen",
-    "Migration und Flüchtlinge"
+    "Landratsamt Böblingen - Migration und Flüchtlinge"
    ],
    "needs": null,
    "supervisory": [
@@ -1611,9 +1620,9 @@
   "id": "10-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=10041100&kind=sgb12_kap4",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Regionalverband Saarbrücken - Fachdienst 50 - Sozialamt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1625,9 +1634,9 @@
   "id": "10-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=10041100&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Regionalverband Saarbrücken - Fachdienst 50 - Sozialamt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1639,9 +1648,9 @@
   "id": "10-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=10041100&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Regionalverband Saarbrücken",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1711,9 +1720,9 @@
   "id": "10-kreis-asylblg_grund",
   "url": "/resolve/authority?ags=10042111&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landkreis Merzig-Wadern",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1919,7 +1928,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap4",
-   "resolved": "Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
+   "resolved": "Stadt Brandenburg an der Havel - Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1940,7 +1949,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap3_ortlich",
-   "resolved": "Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
+   "resolved": "Stadt Brandenburg an der Havel - Eingliederungshilfe, Hilfe in besonderen Lebenslagen",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -1959,9 +1968,9 @@
   "id": "12-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=12051000&kind=asylblg_grund",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Stadt Brandenburg an der Havel",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2105,7 +2114,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap4",
-   "resolved": "Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
+   "resolved": "Stadt Rostock - Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2119,7 +2128,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb12_kap3_ortlich",
-   "resolved": "Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
+   "resolved": "Stadt Rostock - Amt für Soziales und Teilhabe - Abteilung Sozialhilfe - Sachgebiet Grundsicherung I und II",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2133,7 +2142,7 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "asylblg_grund",
-   "resolved": "Amt für Soziales und Teilhabe | Sachgebiet Leistungen Asyl",
+   "resolved": "Stadt Rostock - Amt für Soziales und Teilhabe | Sachgebiet Leistungen Asyl",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2235,7 +2244,11 @@
   "expect": {
    "status": "ok",
    "resolved_kind": "sgb2_traeger",
-   "resolved": "Jobcenter Chemnitz",
+   "resolved": "Jobcenter Chemnitz, Stadt",
+   "resolution_level": "provider",
+   "provider_number": "07302",
+   "branch_unknown": true,
+   "has_filing_address": true,
    "legal_form": "gE",
    "candidates": [],
    "needs": null,
@@ -2247,9 +2260,9 @@
   "id": "14-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=14511000&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Chemnitz - Sozialamt, Kundenportal",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2268,9 +2281,9 @@
   "id": "14-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=14511000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Chemnitz - Sozialamt, Kundenportal",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2289,9 +2302,9 @@
   "id": "14-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=14511000&kind=asylblg_grund",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Stadt Chemnitz - Leistung",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2340,9 +2353,9 @@
   "id": "14-kreis-sgb12_kap4",
   "url": "/resolve/authority?ags=14521010&kind=sgb12_kap4",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Erzgebirgskreis - 31100 Sachgebiet Sozialhilfe",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2361,9 +2374,9 @@
   "id": "14-kreis-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=14521010&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Erzgebirgskreis - 31100 Sachgebiet Sozialhilfe",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2382,9 +2395,9 @@
   "id": "14-kreis-asylblg_grund",
   "url": "/resolve/authority?ags=14521010&kind=asylblg_grund",
   "expect": {
-   "status": "partial",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Erzgebirgskreis",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2433,9 +2446,9 @@
   "id": "15-stadt-sgb12_kap4",
   "url": "/resolve/authority?ags=15001000&kind=sgb12_kap4",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap4",
+   "resolved": "Stadt Dessau-Roßlau - Dezernat IV - Soziales, Bildung, Jugend und Senioren - Sozial- und Wohnungsamt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2447,9 +2460,9 @@
   "id": "15-stadt-sgb12_kap3_ortlich",
   "url": "/resolve/authority?ags=15001000&kind=sgb12_kap3_ortlich",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Stadt Dessau-Roßlau - Dezernat IV - Soziales, Bildung, Jugend und Senioren - Sozial- und Wohnungsamt",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2461,9 +2474,9 @@
   "id": "15-stadt-asylblg_grund",
   "url": "/resolve/authority?ags=15001000&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Stadt Dessau-Roßlau",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -2489,18 +2502,18 @@
   "id": "15-kreis-sgb2_traeger",
   "url": "/resolve/authority?ags=15081026&kind=sgb2_traeger",
   "expect": {
-   "status": "ambiguous_identity",
+   "status": "ok",
    "resolved_kind": "sgb2_traeger",
-   "resolved": null,
-   "legal_form": null,
-   "candidates": [
-    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Gardelegen",
-    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Klötze",
-    "Jobcenter Altmarkkreis Salzwedel - Geschäftsstelle Salzwedel"
-   ],
+   "resolved": "Jobcenter Altmarkkreis Salzwedel",
+   "legal_form": "zkT",
+   "candidates": [],
    "needs": null,
    "supervisory": [],
-   "rules": []
+   "rules": [],
+   "resolution_level": "provider",
+   "provider_number": "04546",
+   "branch_unknown": true,
+   "has_filing_address": true
   }
  },
  {
@@ -2708,9 +2721,9 @@
   "id": "16-kreis-asylblg_grund",
   "url": "/resolve/authority?ags=16061001&kind=asylblg_grund",
   "expect": {
-   "status": "not_found_in_searched_scope",
-   "resolved_kind": null,
-   "resolved": null,
+   "status": "ok",
+   "resolved_kind": "asylblg_grund",
+   "resolved": "Landkreis Eichsfeld - Amt für Öffentliche Sicherheit und Ordnung - Ausländerbehörde",
    "legal_form": null,
    "candidates": [],
    "needs": null,
@@ -3019,6 +3032,240 @@
   }
  },
  {
+  "id": "edge-hanau-provider-and-neighbouring-register",
+  "url": "/resolve/authority?ags=06435014&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Hanau, Brüder-Grimm-Stadt",
+   "legal_form": "gE",
+   "candidates": [],
+   "resolution_level": "provider",
+   "provider_number": "43106",
+   "branch_unknown": true,
+   "has_filing_address": true
+  }
+ },
+ {
+  "id": "jobcenter-region-jagsthausen-jobcenter",
+  "url": "/resolve/authority?ags=08125048&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Landkreis Heilbronn",
+   "legal_form": "gE",
+   "provider_number": "62704",
+   "city": "Heilbronn"
+  }
+ },
+ {
+  "id": "jobcenter-region-jagsthausen-sgb2_traeger",
+  "url": "/resolve/authority?ags=08125048&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Landkreis Heilbronn",
+   "legal_form": "gE",
+   "provider_number": "62704",
+   "city": "Heilbronn"
+  }
+ },
+ {
+  "id": "jobcenter-region-jagstzell-jobcenter",
+  "url": "/resolve/authority?ags=08136035&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "V/53 Jobcenter",
+   "legal_form": "zkT",
+   "provider_number": "61146",
+   "city": "Ellwangen"
+  }
+ },
+ {
+  "id": "jobcenter-region-jagstzell-sgb2_traeger",
+  "url": "/resolve/authority?ags=08136035&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "V/53 Jobcenter",
+   "legal_form": "zkT",
+   "provider_number": "61146",
+   "city": "Ellwangen"
+  }
+ },
+ {
+  "id": "jobcenter-region-rosenberg-jobcenter",
+  "url": "/resolve/authority?ags=08136060&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "V/53 Jobcenter",
+   "legal_form": "zkT",
+   "provider_number": "61146",
+   "city": "Ellwangen"
+  }
+ },
+ {
+  "id": "jobcenter-region-rosenberg-sgb2_traeger",
+  "url": "/resolve/authority?ags=08136060&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "V/53 Jobcenter",
+   "legal_form": "zkT",
+   "provider_number": "61146",
+   "city": "Ellwangen"
+  }
+ },
+ {
+  "id": "jobcenter-region-brand-jobcenter",
+  "url": "/resolve/authority?ags=09377113&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-brand-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377113&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-ebnath-jobcenter",
+  "url": "/resolve/authority?ags=09377115&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-ebnath-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377115&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-konnersreuth-jobcenter",
+  "url": "/resolve/authority?ags=09377131&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-konnersreuth-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377131&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-neusorg-jobcenter",
+  "url": "/resolve/authority?ags=09377143&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-neusorg-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377143&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-pechbrunn-jobcenter",
+  "url": "/resolve/authority?ags=09377145&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-pechbrunn-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377145&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-pullenreuth-jobcenter",
+  "url": "/resolve/authority?ags=09377148&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-pullenreuth-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377148&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-waldershof-jobcenter",
+  "url": "/resolve/authority?ags=09377157&kind=jobcenter",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
+  "id": "jobcenter-region-waldershof-sgb2_traeger",
+  "url": "/resolve/authority?ags=09377157&kind=sgb2_traeger",
+  "expect": {
+   "status": "ok",
+   "resolved": "Jobcenter Tirschenreuth",
+   "legal_form": "gE",
+   "provider_number": "75104",
+   "city": "Tirschenreuth"
+  }
+ },
+ {
   "id": "edge-eu-excluded",
   "url": "/resolve/authority?ags=09162000&kind=sgb2_traeger&status=eu_excluded",
   "expect": {
@@ -3220,6 +3467,7 @@
     "Bezirksamt Eimsbüttel - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Mitte - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Hamburg-Nord - Fachamt Grundsicherung und Soziales",
+    "Bezirksamt Harburg - Fachamt Grundsicherung und Soziales",
     "Bezirksamt Wandsbek - Fachamt Grundsicherung und Soziales"
    ],
    "needs": [
@@ -3335,18 +3583,8 @@
    "resolved": null,
    "legal_form": null,
    "candidates": [
-    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
     "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
-    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
-    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
-    "Bezirksamt Mitte von Berlin - Amt für Soziales",
-    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
-    "Bezirksamt Pankow von Berlin - Amt für Soziales",
-    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
-    "Bezirksamt Spandau von Berlin - Amt für Soziales",
-    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
-    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
-    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+    "Bezirksamt Mitte von Berlin - Amt für Soziales"
    ],
    "needs": [
     "address"
@@ -3413,17 +3651,7 @@
    "legal_form": null,
    "candidates": [
     "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Wohnungsamt",
-    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Wohnungsamt",
-    "Bezirksamt Lichtenberg von Berlin - Wohnungsamt",
-    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Bürgerdienste / Fachbereich Wohnen",
-    "Bezirksamt Mitte von Berlin - Wohnungsamt - Wohngeldstelle",
-    "Bezirksamt Neukölln von Berlin - Wohnungsamt",
-    "Bezirksamt Pankow von Berlin - Wohnungsamt",
-    "Bezirksamt Reinickendorf von Berlin - Fachbereich Wohnen",
-    "Bezirksamt Spandau von Berlin - Fachbereich Wohnen",
-    "Bezirksamt Steglitz-Zehlendorf von Berlin - Wohnungsamt",
-    "Bezirksamt Tempelhof-Schöneberg von Berlin - Fachbereich Wohnen",
-    "Bezirksamt Treptow-Köpenick von Berlin - Wohnungsamt"
+    "Bezirksamt Mitte von Berlin - Wohnungsamt - Wohngeldstelle"
    ],
    "needs": [
     "address"
@@ -3444,17 +3672,7 @@
    "legal_form": null,
    "candidates": [
     "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
-    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
-    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
-    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
-    "Bezirksamt Mitte von Berlin - Amt für Soziales",
-    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
-    "Bezirksamt Pankow von Berlin - Amt für Soziales",
-    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
-    "Bezirksamt Spandau von Berlin - Amt für Soziales",
-    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
-    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
-    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+    "Bezirksamt Mitte von Berlin - Amt für Soziales"
    ],
    "needs": [
     "address"
@@ -3576,11 +3794,12 @@
   "url": "/resolve/authority?ags=05111000&kind=sozialamt&benefit_chapter=8",
   "expect": {
    "status": "ambiguous_identity",
-   "resolved_kind": "sgb12_ueberortlich",
+   "resolved_kind": null,
    "resolved": null,
    "legal_form": null,
    "candidates": [
-    "Landschaftsverband Rheinland"
+    "Landschaftsverband Rheinland",
+    "Stadt Düsseldorf - Fachbereich Unterstützung im Alter , bei Pflegebedürftigkeit und zur Existenzsicherung - 51/84"
    ],
    "needs": [
     "facility"
@@ -3589,7 +3808,8 @@
     [
      "Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen",
      [
-      "Rechts- und Fachaufsicht"
+      "Rechts- und Fachaufsicht",
+      "Rechtsaufsicht"
      ]
     ]
    ],
@@ -3720,6 +3940,84 @@
    "legal_form": null,
    "candidates": [],
    "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "c-hamburg-harburg",
+  "url": "/resolve/authority?ags=02000000&kind=sgb12_kap3_ortlich&plz=21073",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sgb12_kap3_ortlich",
+   "resolved": "Bezirksamt Harburg - Fachamt Grundsicherung und Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": [
+    "existenz-chapter-3"
+   ]
+  }
+ },
+ {
+  "id": "c-berlin-sozialamt-address",
+  "url": "/resolve/authority?ags=11000000&kind=sozialamt&plz=10585",
+  "expect": {
+   "status": "ok",
+   "resolved_kind": "sozialamt",
+   "resolved": "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+   "legal_form": null,
+   "candidates": [],
+   "needs": null,
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "c-berlin-sozialamt-two-districts",
+  "url": "/resolve/authority?ags=11000000&kind=sozialamt&plz=12059",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sozialamt",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
+   "supervisory": [],
+   "rules": []
+  }
+ },
+ {
+  "id": "c-berlin-sozialamt-no-address",
+  "url": "/resolve/authority?ags=11000000&kind=sozialamt",
+  "expect": {
+   "status": "ambiguous_identity",
+   "resolved_kind": "sozialamt",
+   "resolved": null,
+   "legal_form": null,
+   "candidates": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Amt für Soziales",
+    "Bezirksamt Lichtenberg von Berlin - Amt für Soziales",
+    "Bezirksamt Marzahn-Hellersdorf von Berlin - Amt für Soziales",
+    "Bezirksamt Mitte von Berlin - Amt für Soziales",
+    "Bezirksamt Neukölln von Berlin - Amt für Soziales",
+    "Bezirksamt Pankow von Berlin - Amt für Soziales",
+    "Bezirksamt Reinickendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Spandau von Berlin - Amt für Soziales",
+    "Bezirksamt Steglitz-Zehlendorf von Berlin - Amt für Soziales",
+    "Bezirksamt Tempelhof-Schöneberg von Berlin - Amt für Soziales",
+    "Bezirksamt Treptow-Köpenick von Berlin - Amt für Soziales"
+   ],
+   "needs": [
+    "address"
+   ],
    "supervisory": [],
    "rules": []
   }

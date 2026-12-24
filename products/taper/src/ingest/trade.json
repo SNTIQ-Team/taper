@@ -1,0 +1,243 @@
+{
+  "read_on": "2026-12-23",
+  "about": "The local administration for notifications of a standing trade under section 14 GewO where no specific office can be identified. No inference about permits or the correct channel for a particular filing.",
+  "rules": [
+    {
+      "kind": "gewerbeamt",
+      "land": "03",
+      "level": "amt",
+      "norm": "§ 1 Abs. 1 Satz 1 und Anlage Nr. 1.1 ZustVO-Wirtschaft, § 98 Abs. 2 Satz 1 NKomVG",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/a35fadba-c903-3824-be31-4a65139ed5cd",
+      "supporting_sources": [
+        {
+          "title": "§ 1 ZustVO-Wirtschaft",
+          "url": "https://voris.wolterskluwer-online.de/browse/document/0d430983-9bf4-322f-9d04-c0b67a094d31"
+        },
+        {
+          "title": "§ 98 NKomVG",
+          "url": "https://voris.wolterskluwer-online.de/browse/document/2d981e3d-ddcf-3a20-b0e2-26c5cad7bd21"
+        },
+        {
+          "title": "Gewerbeanmeldung in Niedersachsen",
+          "url": "https://serviceportal.norden.de/dienstleistungen/-/egov-bis-detail/dienstleistung/491/show"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "05",
+      "level": "gemeinde",
+      "norm": "§ 2 Abs. 1 und Anlage III Nr. 1.4 GewRV NRW, § 3 Abs. 1 OBG NRW",
+      "url": "https://recht.nrw.de/lrgv/rechtsverordnung/20112026-gewerberechtsverordnung-gewrv/#ss-2-zustandigkeiten-auf-dem-gebiet-der-gewerbeuberwachung",
+      "supporting_sources": [
+        {
+          "title": "Anlage zur GewRV, Abschnitt III Nr. 1.4",
+          "url": "https://recht.nrw.de/system/files/BA/13225-38221-sgv_7101_20091117_1_anlage.pdf#page=2"
+        },
+        {
+          "title": "Art. 1 Nr. 4 der Zehnten Änderungsverordnung vom 24. November 2026",
+          "url": "https://recht.nrw.de/gvnrw/2026-s862/"
+        },
+        {
+          "title": "§ 3 OBG NRW",
+          "url": "https://recht.nrw.de/lrgv/gesetz/01072026-ordnungsbehoerdengesetz-obg/#ss-3-aufbau"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "06",
+      "level": "gemeinde",
+      "norm": "§ 1 Abs. 1 Nr. 1 GewZustV Hessen",
+      "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE0000519BNN00000000072",
+      "supporting_sources": [],
+      "note": "Im Landkreis Fulda außerhalb der Stadt Fulda kommt für die Anmeldung auch der Kreisausschuss in Betracht (§ 1 Abs. 2 GewZustV).",
+      "note_areas": [
+        "06631"
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "07",
+      "level": "amt",
+      "norm": "§ 1 Abs. 1 Nr. 1 GewRZustV Rheinland-Pfalz",
+      "url": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00006132NN00000000005",
+      "supporting_sources": [],
+      "note": "Für bestimmte Anzeigen sind auch die Industrie- und Handelskammern zuständig. Ausnahmen und Vorrang regelt § 1 Abs. 2 und 3 GewRZustV."
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "08",
+      "level": "gemeinde",
+      "norm": "§ 1 und § 8 Abs. 1 Nr. 1 GewOZuVO Baden-Württemberg",
+      "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007B9FNN00000000037",
+      "supporting_sources": [
+        {
+          "title": "§ 1 GewOZuVO",
+          "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007B9FNN00000000004"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "10",
+      "level": "gemeinde",
+      "norm": "§ 1 Abs. 1 GewOZVO Saarland",
+      "url": "https://recht.saarland.de/perma?d=jlr-NNLSL0000A077NN00000000003",
+      "supporting_sources": [
+        {
+          "title": "Gewerbeanmeldung bei der Gemeinde Perl",
+          "url": "https://verwaltung.perl.saarland/gewerbe.html"
+        }
+      ],
+      "areas": [
+        "10042115"
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "12",
+      "level": "amt",
+      "norm": "§ 1 Abs. 1 GewRZV und § 3 Abs. 1 OBG Brandenburg",
+      "url": "https://bravors.brandenburg.de/verordnungen/gewrzv#1",
+      "supporting_sources": [
+        {
+          "title": "§ 3 OBG Brandenburg",
+          "url": "https://bravors.brandenburg.de/gesetze/obg#3"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "13",
+      "level": "amt",
+      "norm": "§ 1 GewRZustLVO M-V",
+      "url": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV000078E8NN00000000002",
+      "supporting_sources": []
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "14",
+      "level": "amt",
+      "norm": "§ 4 Nr. 1 und § 10 Abs. 1 SächsGewODVO, § 7 Abs. 1 Nr. 1 und § 36 Abs. 3 SächsKomZG",
+      "url": "https://recht.sachsen.de/vorschrift/3670-SaechsGewODVO",
+      "supporting_sources": [
+        {
+          "title": "SächsKomZG",
+          "url": "https://revosax.sachsen.de/vorschrift/2649-SaechsKomZG"
+        },
+        {
+          "title": "Verzeichnis der Gemeinden und Gemeindeteile, Tabelle 4, S. 116 und 117 der PDF",
+          "url": "https://www.statistik.sachsen.de/download/verzeichnisse/verzeichnis_statistik-sachsen_gemeinden-gemeindeteile.pdf#page=116"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "15",
+      "level": "amt",
+      "norm": "§ 1 Abs. 1 und Anlage 1 Nr. 1.1 ZustVO GewAIR, § 90 Abs. 2 KVG LSA",
+      "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST000042FBNN00000000025",
+      "supporting_sources": [
+        {
+          "title": "§ 1 ZustVO GewAIR",
+          "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST000042FBNN00000000007"
+        },
+        {
+          "title": "§ 90 KVG LSA",
+          "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST00004167NN00000000172"
+        }
+      ]
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "16",
+      "level": "kreis",
+      "norm": "§ 1 Abs. 1 und § 2 ThürZustErmGeVO",
+      "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000006",
+      "supporting_sources": [
+        {
+          "title": "§ 2 ThürZustErmGeVO",
+          "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000008"
+        },
+        {
+          "title": "Untere Gewerbebehörde im Landkreis Eichsfeld",
+          "url": "https://thavelp.thueringen.de/thavelp/portal/zs/23183/start?pe=531"
+        }
+      ],
+      "areas": [
+        "16061002",
+        "16061024"
+      ],
+      "note": "Einzelne Städte und Gemeinden haben eine eigene untere Gewerbebehörde. Die Angabe gilt für den ausgewählten Ort."
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "16",
+      "level": "kreis",
+      "norm": "§ 1 Abs. 1 und § 2 ThürZustErmGeVO",
+      "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000006",
+      "supporting_sources": [
+        {
+          "title": "§ 2 ThürZustErmGeVO",
+          "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000008"
+        },
+        {
+          "title": "Untere Gewerbebehörde im Wartburgkreis",
+          "url": "https://www.wartburgkreis.de/leben-im-wartburgkreis/sicherheit-ordnung/gewerbe/gewerbe-anmelden-ummelden-abmelden"
+        }
+      ],
+      "areas": [
+        "16063051"
+      ],
+      "note": "Einzelne Städte und Gemeinden haben eine eigene untere Gewerbebehörde. Die Angabe gilt für den ausgewählten Ort."
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "16",
+      "level": "kreis",
+      "norm": "§ 1 Abs. 1 und § 2 ThürZustErmGeVO",
+      "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000006",
+      "supporting_sources": [
+        {
+          "title": "§ 2 ThürZustErmGeVO",
+          "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000008"
+        },
+        {
+          "title": "Untere Gewerbebehörde im Unstrut-Hainich-Kreis",
+          "url": "https://www.unstrut-hainich-kreis.de/landkreis/landratsamt/fachbereich-ii-oeffentliche-ordnung/fachdienst-sicherheit-ordnung-und-migration/sicherheit-und-ordnung/untere-gewerbebehoerde/gewerbeanmeldung/"
+        }
+      ],
+      "areas": [
+        "16064032",
+        "16064053"
+      ],
+      "note": "Einzelne Städte und Gemeinden haben eine eigene untere Gewerbebehörde. Die Angabe gilt für den ausgewählten Ort."
+    },
+    {
+      "kind": "gewerbeamt",
+      "land": "16",
+      "level": "kreis",
+      "norm": "§ 1 Abs. 1 und § 2 ThürZustErmGeVO",
+      "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000006",
+      "supporting_sources": [
+        {
+          "title": "§ 2 ThürZustErmGeVO",
+          "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH0000396DNN00000000008"
+        },
+        {
+          "title": "Untere Gewerbebehörde im Saale-Holzland-Kreis",
+          "url": "https://saaleholzlandkreis.de/de/untere-gewerbebehoerde.html"
+        }
+      ],
+      "areas": [
+        "16074025",
+        "16074037",
+        "16074055",
+        "16074067",
+        "16074073"
+      ],
+      "note": "Einzelne Städte und Gemeinden haben eine eigene untere Gewerbebehörde. Die Angabe gilt für den ausgewählten Ort."
+    }
+  ]
+}

@@ -155,30 +155,11 @@ def main():
                           "fallbacks": [{"from_kind": "jobcenter", "level": "kreis", "derivation": "sgb2_traeger_from_register_office"},
                                         {"from_kind": "jobcenter", "level": "gemeinde", "derivation": "sgb2_traeger_from_register_office"}],
                           "exclude_names": ["%Schlichtungsstelle%"]})
-    # Gemeinden that no register office covers: the BA register still names their Träger; list every
-    # office that carries its Trägernummer (typed gE/zkT), so the answer names the Träger's offices
+    # Missing branch coverage is resolved by ingest/ba.rs from the actual BA
+    # snapshot. A shared Trägernummer does not identify a local branch.
     by_kreis = defaultdict(set)
     for z in ba_z:
         by_kreis[z["kreis_ags"]].add(z["traeger_nr"])
-    uncovered = [r["ags"] for r in db.execute("""SELECT g.ags FROM gemeinde g WHERE NOT EXISTS (SELECT 1 FROM competence c
-                 JOIN authority a ON a.id=c.authority_id AND a.valid_to IS NULL WHERE c.kind='jobcenter' AND c.rank=0
-                 AND ((c.level='gemeinde' AND c.area=g.ags) OR (c.level='kreis' AND c.area=g.kreis_ags))) ORDER BY g.ags""")]
-    gap_rows = 0
-    for g in uncovered:
-        nrs = by_kreis.get(g[:5], set())
-        if len(nrs) != 1 or g == "06435014":
-            continue
-        (nr,) = nrs
-        offices = db.execute("""SELECT a.id, a.name FROM authority_external_id e JOIN authority a ON a.id=e.authority_id
-                     WHERE e.scheme='ba_traeger' AND e.value=? AND a.valid_to IS NULL ORDER BY a.id""", (nr,)).fetchall()
-        for o in offices:
-            key = f"ba-office-{o['id']}"
-            out["authorities"][key] = {"match": {"id": o["id"], "name": o["name"]}}
-            out["rows"].append({"rule": "sgb2-traeger-offices", "kind": "sgb2_traeger", "authority": key, "level": "gemeinde", "area": g, "rank": 0,
-                                "legal_basis": sgb2_basis + [{"norm": f"BA-Gebietsstruktur der Grundsicherungsträger: Kreis {g[:5]} → Träger {nr} ({ba_t[nr]['legal_form']})", "url": "https://statistik.arbeitsagentur.de/", "version": "snapshot ba/2026-06-11", "read_on": READ_ON, "verified": True}],
-                                "derivation": "sgb2_traeger_offices_of_ba_traeger", "review_due": REVIEW})
-            gap_rows += 1
-    print("uncovered Gemeinden", len(uncovered), "gap rows", gap_rows, file=sys.stderr)
     # offices of the register that answer for SGB II but carry no gE/zkT form: the BA register types
     # the Träger of their Kreis
     out["set_legal_form"] = [{"kreis": k, "legal_form": ba_t[next(iter(n))]["legal_form"]} for k, n in sorted(by_kreis.items()) if len(n) == 1]
@@ -194,7 +175,7 @@ def main():
                                 "level": "gemeinde", "area": g, "rank": 0, "legal_basis": lb, "review_due": REVIEW,
                                 "source_url": "https://statistik.arbeitsagentur.de/ Gebietsstruktur Grundsicherungstraeger"})
         out["caveats"].append({"scope_level": "gemeinde", "scope_key": "06435014", "matter": "sgb2_traeger", "severity": "info", "source": "override:benefits:hanau-kreisfrei",
-                               "text_de": "Hanau ist seit dem 1. Januar 2026 kreisfrei (Kreisschlüssel 06415) und hat ein eigenes Jobcenter (gemeinsame Einrichtung); das Gemeindeverzeichnis dieses Builds führt Hanau noch unter dem Main-Kinzig-Kreis."})
+                               "text_de": "Hanau ist seit dem 1. Januar 2026 kreisfrei (Kreisschlüssel 06415) und hat ein eigenes Jobcenter (gemeinsame Einrichtung)."})
 
     # ------------------------------------------------------------------ SGB XII örtlicher Träger and AsylbLG local office
     def lb_land(code, items):

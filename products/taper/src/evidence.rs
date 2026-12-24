@@ -31,7 +31,108 @@ pub fn ask(source: &str, count: usize) -> Value {
 pub fn today(db: &Store) -> Result<String> {
     Ok(text(&db.rows("SELECT date('now','localtime') AS day", &[])?[0]["day"]).into())
 }
+
+// An office id can occur in more than one territory. A card has no request
+// territory, so retain every candidate instead of exposing the last SQL row.
+fn attach_identifiers(card: &mut Value, rows: Vec<Value>) {
+    let mut groups = std::collections::BTreeMap::<String, std::collections::BTreeSet<String>>::new();
+    for row in rows {
+        groups.entry(text(&row["scheme"]).into()).or_default().insert(text(&row["value"]).into());
+    }
+    let mut unique = json!({});
+    let mut choices = serde_json::Map::new();
+    for (scheme, values) in groups {
+        if values.len() == 1 {
+            unique[scheme] = json!(values.first());
+        } else {
+            choices.insert(scheme, json!(values));
+        }
+    }
+    card["external_ids"] = unique;
+    if !choices.is_empty() {
+        card["external_id_candidates"] = Value::Object(choices);
+    }
+}
+
+#[test]
+fn external_numbers_do_not_depend_on_sql_row_order() {
+    let mut rows = vec![
+        json!({"scheme":"ba_traeger","value":"67402"}),
+        json!({"scheme":"pvog_oe","value":"A"}),
+        json!({"scheme":"ba_traeger","value":"62704"}),
+    ];
+    let mut card = json!({});
+    attach_identifiers(&mut card, rows.clone());
+    assert_eq!(card["external_ids"], json!({"pvog_oe":"A"}));
+    assert_eq!(card["external_id_candidates"]["ba_traeger"], json!(["62704","67402"]));
+    let mut reverse = json!({});
+    rows.reverse();
+    attach_identifiers(&mut reverse, rows);
+    assert_eq!(reverse, card);
+}
+
+#[test]
+fn shared_municipal_email_is_labelled_even_if_the_office_supplied_it() {
+    let db = Store { db: rusqlite::Connection::open_in_memory().unwrap() };
+    db.db.execute_batch(include_str!("ingest/schema.sql")).unwrap();
+    db.db.execute_batch("PRAGMA foreign_keys=OFF;
+        INSERT INTO administration VALUES ('09123001','Ort','Markt 1','91234','Ort','info@example.org','2026-12-23');
+        INSERT INTO authority(id,kind,name,name_norm,email,source,fetched_at)
+            VALUES(1,'sozialamt','Sozialamt','sozialamt','Info@Example.org','pvog','2026-12-23');
+        INSERT INTO authority_body(authority_id,body,body_key,source_name,evidence,observed_on)
+            VALUES(1,'Ort','09123001','Sozialamt','[\"address\"]','2026-12-23');").unwrap();
+    let read = || card(&db, &json!(1)).unwrap();
+    let shared = read();
+    assert_eq!(shared["email"], "Info@Example.org");
+    assert_eq!(shared["email_scope"], "administration");
+    assert_eq!(shared["body"]["administration"]["email"], "info@example.org");
+    db.db.execute("UPDATE authority SET email='help@example.org'", []).unwrap();
+    assert!(read().get("email_scope").is_none());
+    db.db.execute("UPDATE authority SET email=NULL", []).unwrap();
+    assert!(read().get("email_scope").is_none());
+    assert!(read()["email"].is_null());
+    db.db.execute("UPDATE administration SET email=NULL", []).unwrap();
+    assert!(read().get("email_scope").is_none());
+}
+
+#[test]
+fn provider_identity_is_distinct_from_an_office_and_requires_one_known_number() {
+    let db = Store { db: rusqlite::Connection::open_in_memory().unwrap() };
+    db.db.execute_batch(
+        "CREATE TABLE authority(id INTEGER PRIMARY KEY, kind TEXT, name TEXT, source TEXT, street TEXT);
+         INSERT INTO authority VALUES (1,'jobcenter','Local office','pvog','Office street');
+         CREATE TABLE authority_external_id(authority_id INTEGER, scheme TEXT, value TEXT);
+         INSERT INTO authority_external_id VALUES (1,'ba_traeger','01234');"
+    ).unwrap();
+    let read = || card(&db, &json!(1)).unwrap();
+    let original = read();
+    assert!(original.get("ba_provider").is_none()); // old database
+    db.db.execute_batch(
+        "CREATE TABLE ba_provider(number TEXT PRIMARY KEY, name TEXT, legal_form TEXT,
+                                   observed_on TEXT, source_url TEXT);
+         INSERT INTO ba_provider VALUES ('01234','Registered provider','gE','2026-12-21','https://example.org/');
+         INSERT INTO ba_provider VALUES ('05678','Second provider','zkT','2026-12-21','https://example.org/');"
+    ).unwrap();
+    let mut enriched = read();
+    let provider = enriched.as_object_mut().unwrap().remove("ba_provider").unwrap();
+    assert_eq!(enriched, original);
+    assert_eq!(provider["name"], "Registered provider");
+    assert_eq!(provider["number"], "01234");
+    assert_eq!(provider["observed_on"], "2026-12-21");
+    assert_eq!(provider["source_ref"], "traeger:01234");
+    assert!(provider.get("street").is_none());
+    db.db.execute("INSERT INTO authority_external_id VALUES (1,'ba_traeger','05678')", []).unwrap();
+    assert!(read().get("ba_provider").is_none()); // ambiguous
+    db.db.execute_batch("DELETE FROM authority_external_id;
+                         INSERT INTO authority_external_id VALUES (1,'ba_traeger','00000');").unwrap();
+    assert!(read().get("ba_provider").is_none()); // unknown
+}
+
 pub fn card(db: &Store, id: &Value) -> Result<Value> {
+    card_for(db, id, None)
+}
+
+pub fn card_for(db: &Store, id: &Value, matter: Option<&str>) -> Result<Value> {
     let rows = db.rows(
         "SELECT * FROM authority WHERE id=?",
         std::slice::from_ref(id),
@@ -47,14 +148,141 @@ pub fn card(db: &Store, id: &Value) -> Result<Value> {
     card.as_object_mut()
         .unwrap()
         .retain(|k, _| !k.starts_with("source"));
-    let mut ext = json!({});
-    for r in db.rows(
+    let identifiers = db.rows(
         "SELECT scheme,value FROM authority_external_id WHERE authority_id=?",
         std::slice::from_ref(id),
-    )? {
-        ext[text(&r["scheme"])] = r["value"].clone()
+    )?;
+    attach_identifiers(&mut card, identifiers);
+    if has_table(db, "office_contact_source")?
+        && let [source] = db.rows(
+            "SELECT * FROM office_contact_source WHERE authority_id=?",
+            std::slice::from_ref(id),
+        )?.as_slice()
+    {
+        let contact_list = |raw: &str| serde_json::from_str::<Vec<Value>>(raw)
+            .map(Value::Array).map_err(|_| Error::new("unavailable",
+                "invalid office contact evidence", json!({"failed_components":["office_contact_source"]})));
+        // A service-only source must stay out of generic and unrelated cards.
+        let fields = contact_list(text(&source["fields"]))?;
+        if fields.as_array().is_some_and(|f| !f.is_empty()) || source["original_name"].is_string() {
+            card["contact_source"] = json!({
+                "url":source["url"], "observed_at":source["observed_at"], "sha256":source["sha256"],
+                "fields":fields
+            });
+        }
+        if let Some(sites) = source["service_locations"].as_str() {
+            card["service_locations"] = contact_list(sites)?;
+        }
+        if let Some(name) = source["original_name"].as_str() {
+            card["contact_source"]["original_name"] = json!(name);
+            card["contact_source"]["fields"].as_array_mut().unwrap().push(json!("name"));
+        }
+        if let (Some(kind), Some(contacts)) = (matter, source["service_contacts"].as_str()) {
+            let by_kind = serde_json::from_str::<Value>(contacts).map_err(|_| Error::new("unavailable",
+                "invalid service contact evidence", json!({"failed_components":["office_contact_source"]})))?;
+            if let Some(contact) = by_kind.get(kind) && contact["kind"] == kind {
+                card["service_contact"] = contact.clone();
+            }
+        }
     }
-    card["external_ids"] = ext;
+    // Keep the office label intact. Only a unique BA number can name its
+    // provider. Do not select among competing IDs or guess by district.
+    if let Some(number) = card["external_ids"].get("ba_traeger")
+        && has_table(db, "ba_provider")?
+        && let [provider] = db.rows(
+            "SELECT number, name, legal_form, observed_on, source_url,
+                    'ba' AS source, 'traeger:' || number AS source_ref
+             FROM ba_provider WHERE number=?",
+            std::slice::from_ref(number),
+        )?.as_slice()
+    {
+        let mut provider = provider.clone();
+        if has_table(db, "ba_contact")?
+            && let [contact] = db.rows("SELECT street,plz,city,postal_address,phone,fax,email,issued_on,source_url FROM ba_contact WHERE number=?", std::slice::from_ref(number))?.as_slice()
+        {
+            provider["contact"] = contact.clone();
+        }
+        card["ba_provider"] = provider;
+    }
+    // Whose office it is was inferred, and the answer shows from what. The body can be written to where the office
+    // has no mail of its own.
+    if has_table(db, "administration")?
+        && let [body] = db.rows(
+            "SELECT b.body,b.body_key,b.source_name,b.evidence,b.observed_on,d.street,d.plz,d.city,d.email FROM authority_body b LEFT JOIN administration d ON d.key=b.body_key WHERE b.authority_id=?",
+            std::slice::from_ref(id),
+        )?.as_slice()
+    {
+        if body["source_name"] != card["name"] {
+            card["name_in_register"] = body["source_name"].clone();
+        }
+        card["body"] = json!({"name":body["body"],"key":body["body_key"],"assignment_basis":"inferred",
+            "evidence":serde_json::from_str::<Value>(text(&body["evidence"])).unwrap_or_default(),"observed_on":body["observed_on"],
+            "administration":{"street":body["street"],"plz":body["plz"],"city":body["city"],"email":body["email"],
+                "note":"General address and mail of the administration. Departmental contacts can differ."}});
+        let line = text(&body["street"]).trim();
+        if let Some(first) = crate::ingest::post_box(line, false) {
+            let admin = &mut card["body"]["administration"];
+            admin["postal_address"] = json!(format!("{first}, {} {}", text(&body["plz"]), text(&body["city"])));
+            admin["street"] = Value::Null;
+        } else if line.eq_ignore_ascii_case("Postfach") {
+            let admin = &mut card["body"]["administration"];
+            admin["street"] = Value::Null;
+            admin["postal_address_incomplete"] = json!(true);
+        }
+        // An office listing can repeat the administration's common inbox.
+        // Keep the published spelling and indicate the scope even on a
+        // departmental card. Matching only the domain is insufficient.
+        let inbox = text(&card["email"]).trim();
+        if !inbox.is_empty() && inbox.eq_ignore_ascii_case(text(&body["email"]).trim()) {
+            card["email_scope"] = json!("administration");
+        }
+        if card["body"]["evidence"] == json!(["local_service_review"]) {
+            card["body"]["assignment_basis"] = json!("local_service_review");
+        }
+        if card["body"]["evidence"] == json!(["published_department"])
+            && has_table(db, "authority_body_source")?
+            && let [review] = db.rows(
+                "SELECT url,observed_at,sha256,note FROM authority_body_source WHERE authority_id=?",
+                std::slice::from_ref(id),
+            )?.as_slice()
+        {
+            card["body"]["assignment_basis"] = json!("published_department");
+            card["body"]["source"] = review.clone();
+        }
+        if row["source"] == "override" && card["body"]["evidence"] == json!(["published_administration"]) {
+            card["resolution_level"] = json!("administration");
+            card["body"]["assignment_basis"] = json!("published_administration");
+            if card["email"].is_string() {
+                card["email_scope"] = json!("administration");
+            }
+        }
+        if row["source"] == "destatis" && card["body"]["evidence"] == json!(["competent_body_by_law"]) {
+            card["resolution_level"] = json!("administration");
+            card["body"]["assignment_basis"] = json!("competent_body_by_law");
+            if card["email"].is_string() {
+                card["email_scope"] = json!("administration");
+            }
+        }
+        if has_table(db, "administration_contact_source")?
+            && let [review] = db.rows(
+                "SELECT email_source,street_source,note FROM administration_contact_source WHERE body_key=?",
+                std::slice::from_ref(&body["body_key"]),
+            )?.as_slice()
+        {
+            let admin = &mut card["body"]["administration"];
+            for key in ["email_source", "street_source"] {
+                if let Ok(source) = serde_json::from_str::<Value>(text(&review[key])) {
+                    admin[key] = source;
+                }
+            }
+            if review["note"].is_string() {
+                admin["note_de"] = review["note"].clone();
+            }
+        }
+    }
+    if row["source"] == "ba" && row["kind"] == "jobcenter" {
+        card["resolution_level"] = json!("provider");
+    }
     card["provenance"] =
         json!({"source":row["source"],"url":row["source_url"],"fetched_at":row["fetched_at"]});
     Ok(card)

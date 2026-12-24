@@ -1,0 +1,336 @@
+{
+ "comment": "Offices for registration, civil status, youth welfare, AsylbLG and Wohngeld on the register of 23 December 2026. postcode: as read on the page of the office or in its record in the PVOG. by_law: no register names an office there, the law of the Land names the body. A name that begins with its body where the portal has only the office: see authority_body.",
+ "cases": [
+  {
+   "ags": "05154004",
+   "place": "Bedburg-Hau",
+   "kind": "asylblg_behoerde",
+   "offices": [
+    "Gemeinde Bedburg-Hau"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "04011000",
+   "place": "Bremen",
+   "kind": "asylblg_behoerde",
+   "offices": [
+    "Amt für Soziale Dienste Bremen - Fachdienst Flüchtlinge, Integration & Familien - Wirtschaftliche Hilfen"
+   ],
+   "postcode": "28217"
+  },
+  {
+   "ags": "01051001",
+   "place": "Albersdorf",
+   "kind": "asylblg_behoerde",
+   "offices": [
+    "Kreis Dithmarschen"
+   ],
+   "postcode": "25746"
+  },
+  {
+   "ags": "14625010",
+   "place": "Arnsdorf",
+   "kind": "asylblg_behoerde",
+   "offices": [
+    "Landkreis Bautzen - Ausländeramt"
+   ]
+  },
+  {
+   "ags": "03251015",
+   "place": "Ehrenburg",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Samtgemeinde Schwaförden - Wohngeldbehörde"
+   ],
+   "postcode": "27252",
+   "by_law": true
+  },
+  {
+   "ags": "03459030",
+   "place": "Quakenbrück",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Samtgemeinde Artland - Wohngeldbehörde"
+   ],
+   "postcode": "49610",
+   "by_law": true
+  },
+  {
+   "ags": "03358020",
+   "place": "Schwarmstedt",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Samtgemeinde Schwarmstedt - Wohngeldbehörde"
+   ],
+   "postcode": "29690",
+   "by_law": true
+  },
+  {
+   "ags": "03453009",
+   "place": "Lastrup",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Gemeinde Lastrup - Wohngeldbehörde"
+   ],
+   "postcode": "49688",
+   "by_law": true
+  },
+  {
+   "ags": "03461001",
+   "place": "Berne",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Gemeinde Berne - Wohngeldbehörde"
+   ],
+   "postcode": "27804",
+   "by_law": true
+  },
+  {
+   "ags": "03157005",
+   "place": "Lengede",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Landkreis Peine - Wohngeldbehörde"
+   ],
+   "postcode": "31224",
+   "by_law": true
+  },
+  {
+   "ags": "03254014",
+   "place": "Elze",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Landkreis Hildesheim - Wohngeldbehörde"
+   ],
+   "postcode": "31134",
+   "by_law": true
+  },
+  {
+   "ags": "03359004",
+   "place": "Balje",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Landkreis Stade - Wohngeldbehörde"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "12072477",
+   "place": "Zossen",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Landkreis Teltow-Fläming - Wohngeldbehörde"
+   ],
+   "postcode": "14943",
+   "by_law": true
+  },
+  {
+   "ags": "09176111",
+   "place": "Adelschlag",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Landratsamt Eichstätt - FB 311 - Soziale Leistungen (Standort 1)",
+    "Landratsamt Eichstätt - FB 311 - Soziale Leistungen (Standort 2)"
+   ]
+  },
+  {
+   "ags": "06435014",
+   "place": "Hanau (old key)",
+   "kind": "wohngeldstelle",
+   "offices": [
+    "Stadt Hanau - Wohngeldbehörde"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "05954004",
+   "place": "Breckerfeld",
+   "kind": "jugendamt",
+   "offices": [
+    "Stadt Ennepetal - Jugendamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "06415000",
+   "place": "Hanau",
+   "kind": "jugendamt",
+   "offices": [
+    "Stadt Hanau - Jugendamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "06633005",
+   "place": "Calden",
+   "kind": "jugendamt",
+   "offices": [
+    "Landkreis Kassel - Jugendamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "06631009",
+   "place": "Fulda",
+   "kind": "jugendamt",
+   "offices": [
+    "Stadt Fulda - Amt für Jugend und Familie"
+   ]
+  },
+  {
+   "ags": "14625010",
+   "place": "Arnsdorf",
+   "kind": "jugendamt",
+   "offices": [
+    "Landkreis Bautzen - Jugendamt"
+   ]
+  },
+  {
+   "ags": "05754028",
+   "place": "Rheda-Wiedenbrück",
+   "kind": "jugendamt",
+   "offices": [
+    "Stadt Rheda-Wiedenbrück - Jugendamt"
+   ],
+   "postcode": "33378",
+   "by_law": true
+  },
+  {
+   "ags": "03352061",
+   "place": "Wurster Nordseeküste",
+   "kind": "jugendamt",
+   "offices": [
+    "Landkreis Cuxhaven - Jugendamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "04011000",
+   "place": "Bremen",
+   "kind": "standesamt",
+   "offices": [
+    "Standesamt Bremen-Mitte",
+    "Standesamt Bremen-Nord"
+   ],
+   "postcode": "28209"
+  },
+  {
+   "ags": "16071055",
+   "place": "Mechelroda (old key, now Mellingen)",
+   "kind": "standesamt",
+   "offices": [
+    "Verwaltungsgemeinschaft Mellingen - Haupt- und Ordnungsamt - Standesamt"
+   ],
+   "postcode": "99441"
+  },
+  {
+   "ags": "05970028",
+   "place": "Bad Laasphe",
+   "kind": "standesamt",
+   "offices": [
+    "Stadt Bad Laasphe - Standesamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "14522190",
+   "place": "Geringswalde",
+   "kind": "standesamt",
+   "offices": [
+    "Stadt Geringswalde - Standesamt"
+   ],
+   "by_law": true
+  },
+  {
+   "ags": "09779111",
+   "place": "Alerheim",
+   "kind": "buergeramt",
+   "offices": [
+    "Verwaltungsgemeinschaft Ries - Passamt, Wahlamt"
+   ]
+  },
+  {
+   "ags": "05166012",
+   "place": "Kempen",
+   "kind": "buergeramt",
+   "offices": [
+    "Stadt Kempen"
+   ]
+  },
+  {
+   "ags": "11000000",
+   "place": "Berlin",
+   "kind": "jugendamt",
+   "offices": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Jugendamt"
+   ],
+   "plz": "10585",
+   "postcode": "10713"
+  },
+  {
+   "ags": "02000000",
+   "place": "Hamburg",
+   "kind": "jugendamt",
+   "offices": [
+    "Bezirksamt Harburg - Fachamt Jugend- und Familienhilfe"
+   ],
+   "plz": "21073",
+   "postcode": "21073"
+  },
+  {
+   "ags": "11000000",
+   "place": "Berlin",
+   "kind": "standesamt",
+   "offices": [
+    "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Standesamt"
+   ],
+   "plz": "10585",
+   "postcode": "10587"
+  },
+  {
+   "ags": "02000000",
+   "place": "Hamburg",
+   "kind": "standesamt",
+   "offices": [
+    "Bezirksamt Harburg - Standesamt"
+   ],
+   "plz": "21073",
+   "postcode": "21073"
+  },
+  {
+   "ags": "03359041",
+   "place": "Nordkehdingen",
+   "kind": "standesamt",
+   "offices": [
+    "Gemeinde Nordkehdingen"
+   ],
+   "postcode": "21729"
+  },
+  {
+   "ags": "03359004",
+   "place": "Balje (old key, now Nordkehdingen)",
+   "kind": "buergeramt",
+   "offices": [
+    "Gemeinde Nordkehdingen - Fachbereich I (Ordnungswesen) - Einwohnermeldewesen, Ausweis u. Passdokumente"
+   ],
+   "postcode": "21729"
+  },
+  {
+   "ags": "16077003",
+   "place": "Dobitschen (old key, now Schmölln)",
+   "kind": "standesamt",
+   "offices": [
+    "Stadtverwaltung Schmölln - Hauptamt - Standesamt"
+   ]
+  },
+  {
+   "ags": "14511000",
+   "place": "Chemnitz",
+   "kind": "jugendamt",
+   "offices": [
+    "Stadt Chemnitz - Jugendamt"
+   ]
+  }
+ ]
+}

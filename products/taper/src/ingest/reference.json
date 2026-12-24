@@ -234,7 +234,7 @@
   "asyl_noise": "kindertag|frühkindlich|entgelt|frauen|tagestreff|bildung|schul|kultur|sport|senioren(?!.*asyl)|jobcenter|job-center|\\bstandesamt|gewerbeamt|zulassungsstelle|\\bkfz\\b|führerschein|fahrerlaubnis|meldebeh|einwohnermeldeamt|personalausweis|reisepass|\\bwahlamt|friedhof|sozialgericht|verwaltungsgericht|amtsgericht|landgericht",
   "asyl_ober": "^Regierung von|^Bezirksregierung|Landesverwaltungsamt|^Landesamt|Ministerium|^Senatsverwaltung|^Behörde für |^Senator(in)? für ",
   "caveat_texts": {
-    "AsylbLG in Bayern": "AsylbLG in Bayern: Während des Aufenthalts in einer staatlichen Aufnahmeeinrichtung (z. B. ANKER-Einrichtung) gewährt die Regierung des Bezirks die Leistungen; erst nach der Zuweisung an einen Landkreis / eine kreisfreie Stadt ist die dortige Behörde zuständig (DVAsyl). Im Einzelfall, je nach Unterbringungsphase, telefonisch bestätigen.",
+    "AsylbLG in Bayern": "In Bayern gewährt der örtliche Träger die Geldleistungen nach § 3 AsylbLG. Für Sachleistungen in Aufnahme- und Gemeinschaftsunterkünften ist in der Regel die Bezirksregierung zuständig. Unbare Abrechnungen sind auch über die Regierung möglich. Für dezentrale Unterbringung und die Transitunterkunft am Flughafen München gelten besondere Regeln (§ 14 DVAsyl).",
     "EU-Kanten bilden": "EU-Kanten bilden nur die ausdrücklich bezeichnete, quellenbelegte Rechtsbeziehung ab. Sie begründen weder eine allgemeine Weisungs- oder Aufsichtskette noch eine direkte Zuständigkeit für deutsche Behörden.",
     "Zugang, Zuständigkeit": "Zugang, Zuständigkeit und Rechtsmittel zu den Unionsgerichten richten sich nach Verträgen, Satzung und Verfahrensordnungen; die Graphkante ist kein direkter Einreichungsweg.",
     "Dieses Jobcenter": "Dieses Jobcenter liegt im Gebiet mehrerer SGB-II-Träger mit unterschiedlicher Rechtsform. Trägerschaft bitte direkt beim Jobcenter erfragen."
@@ -278,6 +278,10 @@
     ]
   ],
   "department_exclusions": [
+    [
+      "jobcenter",
+      "schlichtungsstelle"
+    ],
     [
       "sozialamt",
       "wohnungswesen|wohnungsamt|wohnberechtigung|soziale stadt|soziale dienste|jugendamt"
@@ -358,6 +362,7 @@
       {
         "territory": "ags",
         "prefix": "12070316",
+        "reviewed_on": "2026-12-23",
         "deciding_oe": "L100041.OE.124857710",
         "intake_oe": "L100041.OE.108388109",
         "source": "https://www.pritzwalk.de/seite/436774/wohngeldstelle.html"
@@ -440,6 +445,31 @@
       }
     ],
     "reviewed_districts": {
+      "03158": {
+        "deciding_oe": "L100040.OE.351451544",
+        "deciding_body": "03158",
+        "filing_body": "031585402",
+        "source": "https://www.lkwf.de/Themen-Leistungen/Themen/Soziales-Integration/Wohngeld/",
+        "reviewed_on": "2026-12-23",
+        "filing_by_territory": {
+          "031585402": {
+            "L100040.OE.717002949": "https://www.baddeckenstedt.de/Soziales-Bildung/Soziales/"
+          }
+        }
+      },
+      "03355": {
+        "deciding_oe": "L100040.OE.618857858",
+        "deciding_body": "03355",
+        "filing_body": "03355001",
+        "source": "https://www.landkreis-lueneburg.de/fuer-unsere-buergerinnen-und-buerger/leben-im-landkreis/sozialberatung-und-unterstuetzung/wohngeld.html",
+        "reviewed_on": "2026-12-23",
+        "filing_by_territory": {
+          "03355001": {
+            "L100040.OE.8739931": null,
+            "L100040.OE.11094014": null
+          }
+        }
+      },
       "06431": {
         "deciding_oe": "L100001.OE.355716717",
         "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_355716717",
@@ -488,13 +518,23 @@
       },
       "06435": {
         "deciding_oe": "L100001.OE.10166436",
+        "deciding_body": "06435",
+        "reviewed_on": "2026-12-23",
         "source": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_10166436",
+        "filing_bodies": {
+          "L100001.OE.9220707": "06435008",
+          "L100001.OE.9126855": "06435023",
+          "L100001.OE.9193472": "06435025"
+        },
         "filing_by_territory": {
           "06435008": {
             "L100001.OE.9220707": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9220707"
           },
           "06435023": {
             "L100001.OE.9126855": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9126855"
+          },
+          "06435025": {
+            "L100001.OE.9193472": "https://verwaltungsportal.hessen.de/behoerde?org_id=L100001_9193472"
           }
         }
       },
@@ -640,8 +680,21 @@
       },
       "12061": {
         "deciding_oe": "L100041.OE.110370902",
-        "source": "https://www.wildau.de/dienstleistung/wohngeldantrag/",
+        "deciding_body": "12061",
+        "reviewed_on": "2026-12-23",
+        "source": "https://www.dahme-spreewald.de/de/verwaltung/verwaltungsstruktur/dezernat4/sozialamt/wohngeld/",
+        "filing_bodies": {
+          "L100041.OE.108384682": "12061020",
+          "L100041.OE.108388131": "12061444",
+          "L100041.OE.108388162": "12061540"
+        },
         "filing_by_territory": {
+          "12061020": {
+            "L100041.OE.108384682": null
+          },
+          "12061444": {
+            "L100041.OE.108388131": null
+          },
           "12061540": {
             "L100041.OE.108388162": null
           }
@@ -716,6 +769,36 @@
           },
           "12068477": {
             "L100041.OE.108388167": null
+          }
+        }
+      },
+      "12069": {
+        "deciding_oe": "L100041.OE.116557340",
+        "deciding_body": "12069",
+        "reviewed_on": "2026-12-23",
+        "source": "https://www.potsdam-mittelmark.de/de/ihr-buergerservice/leistungen-a-z/arbeit-soziales/wohngeld-erstmalig-oder-neu-beantragen",
+        "filing_bodies": {
+          "L100041.OE.108388135": "12069596",
+          "L100041.OE.108388152": "12069632"
+        },
+        "filing_by_territory": {
+          "12069596": {
+            "L100041.OE.108388135": null
+          },
+          "12069632": {
+            "L100041.OE.108388152": null
+          }
+        }
+      },
+      "12070": {
+        "deciding_oe": "L100041.OE.124857710",
+        "deciding_body": "12070",
+        "reviewed_on": "2026-12-23",
+        "source": "https://landkreis-prignitz.de/de/wBuergerservice/dienstleistungen/Wohngeld.php",
+        "filing_body": "12070296",
+        "filing_by_territory": {
+          "12070296": {
+            "L100041.OE.108388100": null
           }
         }
       },

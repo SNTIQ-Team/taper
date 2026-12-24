@@ -1,0 +1,295 @@
+{
+  "url": "https://lsjv.rlp.de/fileadmin/lsjv/Themen/Kinder/Downloads/Landesjugendamt/Jugendaemter_rlp.pdf",
+  "sha256": "0ca79862c208e52cf042320fcad1b2aace693583867c666403b5ac1b82fd3dd7",
+  "edition": "2026-06",
+  "reviewed_on": "2026-12-21",
+  "entries": {
+    "07111000": {
+      "name": "Stadtverwaltung Koblenz - Jugendamt",
+      "street": "Rathauspassage 2",
+      "plz": "56068",
+      "city": "Koblenz",
+      "page": 2
+    },
+    "07131": {
+      "name": "Kreisverwaltung Ahrweiler - Jugendamt",
+      "street": "Wilhelmstraße 24-30",
+      "plz": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "page": 1
+    },
+    "07132": {
+      "name": "Kreisverwaltung Altenkirchen - Jugendamt",
+      "street": "Parkstraße 1",
+      "plz": "57610",
+      "city": "Altenkirchen",
+      "page": 1
+    },
+    "07133": {
+      "name": "Kreisverwaltung Bad Kreuznach - Jugendamt",
+      "street": "Salinenstraße 47",
+      "plz": "55543",
+      "city": "Bad Kreuznach",
+      "page": 1
+    },
+    "07133006": {
+      "name": "Stadtverwaltung Bad Kreuznach - Jugendamt",
+      "street": "Kornmarkt 5",
+      "plz": "55545",
+      "city": "Bad Kreuznach",
+      "page": 1
+    },
+    "07134": {
+      "name": "Kreisverwaltung Birkenfeld - Jugendamt",
+      "street": "Schneewiesenstraße 25",
+      "plz": "55765",
+      "city": "Birkenfeld",
+      "page": 1
+    },
+    "07134045": {
+      "name": "Stadtverwaltung Idar-Oberstein - Jugendamt",
+      "street": "Georg-Maus-Straße 1",
+      "plz": "55743",
+      "city": "Idar-Oberstein",
+      "page": 2
+    },
+    "07135": {
+      "name": "Kreisverwaltung Cochem-Zell - Jugendamt",
+      "street": "Endertplatz 2",
+      "plz": "56812",
+      "city": "Cochem",
+      "page": 1
+    },
+    "07137": {
+      "name": "Kreisverwaltung Mayen-Koblenz - Jugendamt",
+      "street": "Bahnhofstraße 9",
+      "plz": "56068",
+      "city": "Koblenz",
+      "page": 3
+    },
+    "07137003": {
+      "name": "Stadtverwaltung Andernach - Jugendamt",
+      "street": "Läufstraße 11",
+      "plz": "56626",
+      "city": "Andernach",
+      "page": 1
+    },
+    "07137068": {
+      "name": "Stadtverwaltung Mayen - Jugendamt",
+      "street": "Rosengasse 2",
+      "plz": "56727",
+      "city": "Mayen",
+      "page": 3
+    },
+    "07138": {
+      "name": "Kreisverwaltung Neuwied - Jugendamt",
+      "street": "Wilhelm-Leuschner-Straße 9",
+      "plz": "56564",
+      "city": "Neuwied",
+      "page": 3
+    },
+    "07138045": {
+      "name": "Stadtverwaltung Neuwied - Jugendamt",
+      "street": "Heddesdorfer Straße 35",
+      "plz": "56564",
+      "city": "Neuwied",
+      "page": 3
+    },
+    "07140": {
+      "name": "Kreisverwaltung Rhein-Hunsrück-Kreis - Jugendamt",
+      "street": "Ludwigstraße 3-5",
+      "plz": "55469",
+      "city": "Simmern",
+      "page": 3
+    },
+    "07141": {
+      "name": "Kreisverwaltung Rhein-Lahn-Kreis - Jugendamt",
+      "street": "Insel Silberau",
+      "plz": "56130",
+      "city": "Bad Ems",
+      "page": 3
+    },
+    "07143": {
+      "name": "Kreisverwaltung Westerwaldkreis - Jugendamt",
+      "street": "Peter-Altmeier-Platz 1",
+      "plz": "56410",
+      "city": "Montabaur",
+      "page": 4
+    },
+    "07211000": {
+      "name": "Stadtverwaltung Trier - Jugendamt",
+      "street": "Am Augustinerhof, Verwaltungsgebäude II",
+      "plz": "54290",
+      "city": "Trier",
+      "page": 4
+    },
+    "07231": {
+      "name": "Kreisverwaltung Bernkastel-Wittlich - Jugendamt",
+      "street": "Kurfürstenstraße 16",
+      "plz": "54516",
+      "city": "Wittlich",
+      "page": 1
+    },
+    "07232": {
+      "name": "Kreisverwaltung des Eifelkreises Bitburg-Prüm - Jugendamt",
+      "street": "Trierer Straße 1",
+      "plz": "54634",
+      "city": "Bitburg",
+      "page": 2
+    },
+    "07233": {
+      "name": "Kreisverwaltung Vulkaneifel - Jugendamt",
+      "street": "Mainzer Straße 25",
+      "plz": "54550",
+      "city": "Daun",
+      "page": 4
+    },
+    "07235": {
+      "name": "Kreisverwaltung Trier-Saarburg - Jugendamt",
+      "street": "Metternichstr. 33 a",
+      "plz": "54292",
+      "city": "Trier",
+      "page": 4
+    },
+    "07311000": {
+      "name": "Stadtverwaltung Frankenthal - Jugendamt",
+      "street": "Rathausplatz 2-7",
+      "plz": "67227",
+      "city": "Frankenthal",
+      "page": 2
+    },
+    "07312000": {
+      "name": "Stadtverwaltung Kaiserslautern - Jugendamt",
+      "street": "Willy-Brandt-Platz 1",
+      "plz": "67657",
+      "city": "Kaiserslautern",
+      "page": 2
+    },
+    "07313000": {
+      "name": "Stadtverwaltung Landau - Jugendamt",
+      "street": "Friedrich-Ebert-Straße 3",
+      "plz": "76829",
+      "city": "Landau",
+      "page": 2
+    },
+    "07314000": {
+      "name": "Stadtverwaltung Ludwigshafen - Jugendamt",
+      "street": "Westendstraße 17",
+      "plz": "67059",
+      "city": "Ludwigshafen",
+      "page": 2
+    },
+    "07315000": {
+      "name": "Stadtverwaltung Mainz - Jugendamt",
+      "street": "Erthalstr. 1",
+      "plz": "55118",
+      "city": "Mainz",
+      "page": 2
+    },
+    "07316000": {
+      "name": "Stadtverwaltung Neustadt - Jugendamt",
+      "street": "Konrad-Adenauer-Straße 43",
+      "plz": "67433",
+      "city": "Neustadt/W.",
+      "page": 3
+    },
+    "07317000": {
+      "name": "Stadtverwaltung Pirmasens - Jugendamt",
+      "street": "Maler-Bürkel-Straße 33",
+      "plz": "66954",
+      "city": "Pirmasens",
+      "page": 3
+    },
+    "07318000": {
+      "name": "Stadtverwaltung Speyer - Jugendamt",
+      "street": "Johannesstraße 22 a",
+      "plz": "67346",
+      "city": "Speyer",
+      "page": 3
+    },
+    "07319000": {
+      "name": "Stadtverwaltung Worms - Jugendamt",
+      "street": "Schönauer Str. 2",
+      "plz": "67547",
+      "city": "Worms",
+      "page": 4
+    },
+    "07320000": {
+      "name": "Stadtverwaltung Zweibrücken - Jugendamt",
+      "street": "Schillerstr. 4",
+      "plz": "66482",
+      "city": "Zweibrücken",
+      "page": 4
+    },
+    "07331": {
+      "name": "Kreisverwaltung Alzey-Worms - Jugendamt",
+      "street": "Ernst-Ludwigstr. 36",
+      "plz": "55232",
+      "city": "Alzey",
+      "page": 1
+    },
+    "07332": {
+      "name": "Kreisverwaltung Bad Dürkheim - Jugendamt",
+      "street": "Philipp-Fauth-Straße 11",
+      "plz": "67098",
+      "city": "Bad Dürkheim",
+      "page": 1
+    },
+    "07333": {
+      "name": "Kreisverwaltung Donnersbergkreis - Jugendamt",
+      "street": "Uhlandstraße 2",
+      "plz": "67292",
+      "city": "Kirchheimbolanden",
+      "page": 2
+    },
+    "07334": {
+      "name": "Kreisverwaltung Germersheim - Jugendamt",
+      "street": "17-er-Straße 1",
+      "plz": "76726",
+      "city": "Germersheim",
+      "page": 2
+    },
+    "07335": {
+      "name": "Kreisverwaltung Kaiserslautern - Jugendamt",
+      "street": "Lauterstr. 8",
+      "plz": "67657",
+      "city": "Kaiserslautern",
+      "page": 2
+    },
+    "07336": {
+      "name": "Kreisverwaltung Kusel - Jugendamt",
+      "street": "Trierer Straße 49-51",
+      "plz": "66869",
+      "city": "Kusel",
+      "page": 2
+    },
+    "07337": {
+      "name": "Kreisverwaltung Südliche Weinstraße - Jugendamt",
+      "street": "An der Kreuzmühle 2",
+      "plz": "76825",
+      "city": "Landau",
+      "page": 3
+    },
+    "07338": {
+      "name": "Kreisverwaltung Rhein-Pfalz-Kreis - Jugendamt",
+      "street": "Europaplatz 5",
+      "plz": "67063",
+      "city": "Ludwigshafen",
+      "page": 3
+    },
+    "07339": {
+      "name": "Kreisverwaltung Mainz-Bingen - Jugendamt",
+      "street": "Konrad-Adenauer-Str. 34",
+      "plz": "55218",
+      "city": "Ingelheim",
+      "page": 3
+    },
+    "07340": {
+      "name": "Kreisverwaltung Südwestpfalz - Jugendamt",
+      "street": "Unterer Sommerwaldweg 40-42",
+      "plz": "66953",
+      "city": "Pirmasens",
+      "page": 4
+    }
+  }
+}

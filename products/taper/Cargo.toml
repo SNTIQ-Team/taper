@@ -20,7 +20,6 @@ ureq = { version = "3.5", default-features = false, features = ["rustls"] }
 anyhow = "1"
 tempfile = "3"
 indexmap = "2"
-sntiq-chamfer-export = { path = "../chamfer-export" }
 calamine = "0.38"
 scraper = { version = "0.29", default-features = false }
 roxmltree = "0.20"

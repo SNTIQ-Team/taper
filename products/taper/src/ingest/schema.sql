@@ -47,6 +47,21 @@ CREATE TABLE gemeinde_plz (                  -- many-to-many, both directions
 );
 CREATE INDEX idx_plz ON gemeinde_plz(plz);
 
+-- Keys and names out of use (Destatis, Gebietsänderungen) and the municipality they lead to. A territory
+-- shared out among several has a row for each.
+CREATE TABLE gemeinde_former (
+    ags         TEXT NOT NULL,               -- the old key
+    name        TEXT NOT NULL,
+    name_norm   TEXT NOT NULL,
+    successor   TEXT NOT NULL REFERENCES gemeinde(ags),
+    effective   TEXT NOT NULL,
+    change      TEXT NOT NULL CHECK (change IN ('dissolved','key','name')),
+    source_ref  TEXT NOT NULL,
+    source_url  TEXT NOT NULL,
+    PRIMARY KEY (ags, name_norm, successor)
+);
+CREATE INDEX idx_former_norm ON gemeinde_former(name_norm);
+
 -- Official place register of the Orts- und Gerichtsverzeichnis.
 -- THE resolution unit for court competence is (plz, ortk), not PLZ alone.
 CREATE TABLE jz_place (
@@ -88,7 +103,7 @@ CREATE TABLE authority (
     erv_note    TEXT,                        -- electronic legal communication status
     lat REAL, lon REAL,
     -- provenance: any fact served to a client must be traceable
-    source      TEXT NOT NULL,               -- 'justizadressen'|'pvog'|'ba'|'override'
+    source      TEXT NOT NULL,               -- 'justizadressen'|'pvog'|'ba'|'bamf-navi'|'override'
     source_url  TEXT,
     fetched_at  TEXT NOT NULL,
     source_updated_at TEXT,
@@ -97,6 +112,52 @@ CREATE TABLE authority (
 CREATE INDEX idx_auth_kind ON authority(kind);
 CREATE INDEX idx_auth_norm ON authority(name_norm);
 
+-- The body an office belongs to, where the register names only the office. authority.name then begins with
+-- the body, and the name the register has stands here.
+CREATE TABLE authority_body (
+    authority_id INTEGER PRIMARY KEY REFERENCES authority(id),
+    body        TEXT NOT NULL,
+    body_key    TEXT NOT NULL,               -- AGS, or the regional key of an association or Kreis
+    source_name TEXT NOT NULL,
+    evidence    TEXT NOT NULL,               -- JSON list: mail | website | address | only_body_of_the_place | municipal_task
+    observed_on TEXT NOT NULL                -- day of the directory of administrations
+);
+-- General address and mail of the bodies in authority_body (Destatis, Anschriftenverzeichnis).
+CREATE TABLE administration (
+    key         TEXT PRIMARY KEY,            -- as authority_body.body_key
+    name        TEXT NOT NULL,
+    street      TEXT,
+    plz         TEXT NOT NULL,
+    city        TEXT NOT NULL,
+    email       TEXT,
+    observed_on TEXT NOT NULL
+) WITHOUT ROWID;
+-- A newer service contact can coexist with the original PVOG office identifier.
+CREATE TABLE office_contact_source (
+    authority_id INTEGER PRIMARY KEY REFERENCES authority(id),
+    url TEXT NOT NULL,
+    observed_at TEXT NOT NULL,
+    sha256 TEXT,  -- NULL for a client-rendered page with no retained representation
+    fields TEXT NOT NULL,
+    service_locations TEXT, -- JSON list of staffed sites, separate from a postal address
+    original_name TEXT,     -- registered label for a more precise public service name
+    service_contacts TEXT   -- JSON keyed by matter, only read for that matter
+);
+-- The administration's own publication explicitly identifies this office.
+-- Do not infer the decision-making authority for another matter from it.
+CREATE TABLE authority_body_source (
+    authority_id INTEGER PRIMARY KEY REFERENCES authority_body(authority_id),
+    url TEXT NOT NULL,
+    observed_at TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    note TEXT
+);
+CREATE TABLE administration_contact_source (
+    body_key TEXT PRIMARY KEY REFERENCES administration(key),
+    email_source TEXT NOT NULL, -- JSON with URL, read time and SHA-256
+    street_source TEXT,         -- only when the official page corrects the directory
+    note TEXT
+) WITHOUT ROWID;
 CREATE TABLE authority_kind (
     kind        TEXT PRIMARY KEY,
     label_de    TEXT NOT NULL
@@ -137,6 +198,37 @@ CREATE TABLE authority_external_id (
 );
 CREATE INDEX idx_ext_auth ON authority_external_id(authority_id);
 
+-- A BA organisation can have several local offices with different names.
+-- Its register entry is not another address or an assignment of territory.
+CREATE TABLE ba_provider (
+    number      TEXT PRIMARY KEY NOT NULL CHECK (number GLOB '[0-9][0-9][0-9][0-9][0-9]'),
+    name        TEXT NOT NULL CHECK (length(trim(name)) > 0),
+    legal_form  TEXT NOT NULL CHECK (legal_form IN ('gE','zkT')),
+    observed_on TEXT NOT NULL,
+    source_url  TEXT NOT NULL
+) WITHOUT ROWID;
+
+-- Address and contacts of a provider in the monthly directory of the BA (Trägernummernverzeichnis SGB II).
+CREATE TABLE ba_contact (
+    number      TEXT PRIMARY KEY NOT NULL REFERENCES ba_provider(number),
+    street      TEXT NOT NULL,
+    plz         TEXT NOT NULL,
+    city        TEXT NOT NULL,
+    postal_address TEXT,
+    phone       TEXT,
+    fax         TEXT,
+    email       TEXT,
+    issued_on   TEXT NOT NULL,
+    source_url  TEXT NOT NULL
+) WITHOUT ROWID;
+
+-- Only districts with an unsplit, single-provider entry in the BA crosswalk.
+-- No authority_id here: this table cannot identify a municipal service desk.
+CREATE TABLE ba_single_district (
+    kreis_ags TEXT PRIMARY KEY NOT NULL CHECK (kreis_ags GLOB '[0-9][0-9][0-9][0-9][0-9]'),
+    number TEXT NOT NULL REFERENCES ba_provider(number)
+) WITHOUT ROWID;
+
 -- Non-court competence (PVOG/BA sourced): who serves which area *for which
 -- kind*. kind lives HERE, not only on authority: one office wears many hats
 -- (a Landratsamt can be Ausländerbehörde, Sozialamt and AsylbLG office at
@@ -155,7 +247,7 @@ CREATE TABLE competence (
                                              --     accommodation) — shown as
                                              --     supervisory, never as THE answer
     -- Relation-level provenance (the assignment, not only the entity):
-    source      TEXT,                        -- 'pvog'|'ba'|'bayernportal'|'override'
+    source      TEXT,                        -- 'pvog'|'ba'|'bayernportal'|'bamf-navi'|'override'
     observed_on TEXT,                        -- snapshot day / override review day
     source_ref  TEXT,                        -- register record locator
     source_url  TEXT,
@@ -178,6 +270,16 @@ CREATE TABLE competence (
     PRIMARY KEY (authority_id, kind, level, area)
 );
 CREATE INDEX idx_comp_area ON competence(kind, level, area);
+
+-- A review describes a particular set of observations. Keep even the
+-- non-deciding observations in competence so a future build can recheck them.
+CREATE TABLE service_review (
+    ags           TEXT NOT NULL REFERENCES gemeinde(ags),
+    kind          TEXT NOT NULL REFERENCES authority_kind(kind),
+    primary_count INTEGER NOT NULL CHECK (primary_count > 0),
+    plan          TEXT NOT NULL CHECK (json_valid(plan)),
+    PRIMARY KEY (ags,kind)
+) WITHOUT ROWID;
 
 -- Benefit kinds: one office kind per benefit (SGB II, SGB XII chapters, AsylbLG phases).
 -- family groups the kinds that routing rules move between; alias = a legacy office kind
@@ -299,6 +401,7 @@ INSERT INTO source_trust VALUES
     ('bayernportal',   0.90, 'official Land portal organigrams'),
     ('ba',             0.95, 'official BA SGB-II Traeger register'),
     ('pvog',           0.75, 'federal aggregate of Land editorial systems; quality varies by Land'),
+    ('bamf-navi',      0.90, 'official federal directory of the Ausländerbehörden by place of residence'),
     ('destatis',       0.98, 'official municipal register'),
     ('eu_curated',     0.98, 'curated from EU primary law and official EU institution pages'),
     ('override',       0.85, 'manually verified correction with documented source');

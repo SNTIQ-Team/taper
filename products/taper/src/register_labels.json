@@ -118,6 +118,14 @@
       "name": "Bundesagentur für Arbeit: Gebietsstruktur der Grundsicherungsträger",
       "url": "https://statistik.arbeitsagentur.de/"
     },
+    "bamf-navi": {
+      "name": "BAMF-NAvI: zuständige Ausländerbehörde nach Wohnort (Bundesamt für Migration und Flüchtlinge)",
+      "url": "https://bamf-navi.bamf.de/de/Themen/Behoerden/"
+    },
+    "destatis": {
+      "name": "Gemeindeverzeichnis des Statistischen Bundesamts: Anschriften der Gemeinde- und Stadtverwaltungen",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Publikationen/Downloads/anschriftenverzeichnis-5119101.html"
+    },
     "bayernportal": {
       "name": "BayernPortal: Behördenwegweiser und Organigramme",
       "url": "https://www.bayernportal.de/"
@@ -128,15 +136,30 @@
     }
   },
   "derivations": {
+    "bayernportal_asyl_review": "Bavaria's service directory and a municipal service page were compared with the district's published responsibilities. This review concerns local AsylbLG benefits. State reception and benefits in kind have separate rules.",
+    "service_desk_review": "The authority identifies an additional service desk for this municipality. The other offices listed in the register remain available.",
+    "local_service_review": "The municipality or district identifies the office and the scope of its work in its own service directory.",
+    "trade_notification_by_law": "The Land rule for notification of a standing trade identifies this administration. Its general contact is from Destatis. The department, filing channel and competence for permits require separate verification.",
+    "pvog_domestic_id": "PVOG assigns this office to identity-card applications (LeiKa 99008001012000) in the selected municipality. This does not establish a general reception or a filing address for other services.",
+    "pvog_local_service": "PVOG names this office for the exact service that stands for this kind in the selected municipality. Where it names several units, the one whose title fits the kind comes first. A particular reception or filing address is not established.",
+    "competent_body_by_law": "No register names an office for the selected municipality. The law of the Land named in the caveat gives the task to this body (inference). The address is that of its administration, not of the unit that does the work.",
+    "social_office_page": "The Sozialamt read on the page of the district or the town itself. PVOG names none for the selected municipality.",
+    "youth_office_directory": "Local youth welfare office matched by the official territorial directory, including separately listed municipal offices. Individual jurisdiction and places of filing have not been established.",
+    "kleve_immigration_directory": "Kreis Kleve operates the immigration office for residents of this district. Reception, postal service and special procedures have separate requirements.",
     "asylblg_title_filter": "PVOG named several offices for the AsylbLG probe service; this office was kept by unit-title patterns (heuristic).",
     "asylblg_title_filter_higher_level": "Ranked as a higher-level body by unit-title patterns (heuristic); shown as supervisory, never as the primary answer.",
     "ba_traeger_area_inherited_by_office": "The Kreis-level area is inherited from the BA Träger assignment of a Kreis with a single Träger (inference).",
+    "pvog_parallel_jobcenter_service": "PVOG lists several offices for the same income-support application and municipality. No branch was selected.",
     "bayernportal_department_name_classification": "The office type was classified from the department name and the area from the organigram root (heuristic); it replaced the generic PVOG answer for this Kreis.",
     "office_identity_merged_by_name": "A PVOG office and a BayernPortal unit with the same normalized name were merged into one node (identity heuristic).",
     "benefit_kind_from_register_office": "The office of this benefit kind is the register's office of the legacy kind (Sozialamt / AsylbLG authority) at this place, because the Land law named in legal_basis assigns the benefit to that body (inference; the register does not state the benefit).",
     "sgb2_traeger_from_ba_register": "The Jobcenter of the BA register's Träger for this Kreis, typed gE or zkT by the BA register (cross-checked with the KomtrZV list of both research runs).",
     "sgb2_traeger_from_register_office": "No BA Kreis assignment names an office here; the register's Jobcenter office of this place is used (inference).",
-    "sgb2_traeger_offices_of_ba_traeger": "No register office covers this Gemeinde; every office that carries the BA Trägernummer of its Kreis is listed (inference; the Träger itself is certain)."
+    "sgb2_traeger_offices_of_ba_traeger": "The offices share a BA provider number. A local branch assignment has not been established.",
+    "ba_traeger_only": "The BA register assigns one provider to this district. The local branch and the filing address are not established.",
+    "ba_after_pvog_withdrawal": "PVOG no longer lists the former branch. The newer BA district crosswalk and provider directory agree with its unique provider number. Only the provider is identified.",
+    "pvog_jobcenter_district_review": "PVOG returned two offices in separate districts. The BA provider number and an independent territorial source identify the selected office.",
+    "ba_hanau_territory_change": "Hanau left Main-Kinzig-Kreis on 1 January 2026 and has a Jobcenter of its own in the BA register. Older sources still file it under the Kreis."
   },
   "court_kinds": [
     "amtsgericht",

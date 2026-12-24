@@ -1,0 +1,693 @@
+{
+ "reviewed_on": "2026-12-23",
+ "about": "The units the PVOG names for Gewerbe anmelden (LeiKa 99050012104000) in Berlin and Hamburg, one for each Bezirk, with the Bezirksamt before the name. For the Sozialamt of the districts of Berlin the reviewed cards had the address for letters alone; house, telephone, fax and e-mail are those of the PVOG record of the same office. The PVOG has no telephone, fax or e-mail for the offices in Hamburg. Standesamt and Jugendamt are the units of the PVOG for Eheschließung anmelden, Beistandschaft and Sorgeerklärung, named after the Bezirksamt and the office they belong to.",
+ "gewerbeamt": [
+  {
+   "city": "11000000",
+   "bezirk": "Tempelhof-Schöneberg",
+   "name": "Bezirksamt Tempelhof-Schöneberg von Berlin - Ordnungsamt",
+   "street": "Tempelhofer Damm 165",
+   "plz": "12099",
+   "oe": "L100108.OE.L100108_122317",
+   "phone": "(030) 90277-4889",
+   "fax": "(030) 90277-3464",
+   "email": "ordnungsamt@ba-ts.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Pankow",
+   "name": "Bezirksamt Pankow von Berlin - Ordnungsamt - Gewerbeangelegenheiten",
+   "street": "Fröbelstraße 17, Haus 6",
+   "plz": "10405",
+   "oe": "L100108.OE.L100108_326285",
+   "phone": "(030) 90295-6241",
+   "fax": "(030) 90295-5063",
+   "email": "ordnungsamt@ba-pankow.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Charlottenburg-Wilmersdorf",
+   "name": "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Ordnungsamt",
+   "street": "Sigmaringer Straße 1",
+   "plz": "10713",
+   "oe": "L100108.OE.L100108_122058",
+   "phone": "(030) 9029 - 29000",
+   "fax": "(030) 9029 - 29039",
+   "email": "ordnungsamt@charlottenburg-wilmersdorf.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Friedrichshain-Kreuzberg",
+   "name": "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Ordnungsamt - Gewerbe",
+   "street": "Petersburger Straße 86-90",
+   "plz": "10247",
+   "oe": "L100108.OE.L100108_326541",
+   "phone": "(030) 90298 - 2246",
+   "fax": "(030) 90298 - 2445",
+   "email": "ordnungsamt@ba-fk.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Lichtenberg",
+   "name": "Bezirksamt Lichtenberg von Berlin - Ordnungsamt",
+   "street": "Große-Leege-Straße 103",
+   "plz": "13055",
+   "oe": "L100108.OE.L100108_122207",
+   "phone": "(030) 90296 - 4310",
+   "fax": "(030) 9028-7036",
+   "email": "ordnungsamt-zab@lichtenberg.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Mitte",
+   "name": "Bezirksamt Mitte von Berlin - Ordnungsamt - Arbeitsgruppe Gewerbe",
+   "street": "Karl-Marx-Allee 31",
+   "plz": "10178",
+   "oe": "L100108.OE.L100108_327226",
+   "phone": "(030) 9018-22010",
+   "fax": "(030) 9018-23781",
+   "email": "ordnungsamt-zab@ba-mitte.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Neukölln",
+   "name": "Bezirksamt Neukölln von Berlin - Ordnungsamt - Zentrale Anlauf- und Beratungsstelle",
+   "street": "Juliusstraße 67",
+   "plz": "12051",
+   "oe": "L100108.OE.L100108_324759",
+   "phone": "(030) 90239-6699",
+   "fax": "(030) 90239-4988",
+   "email": "ordnungsamt@bezirksamt-neukoelln.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Reinickendorf",
+   "name": "Bezirksamt Reinickendorf von Berlin - Ordnungsamt - Gewerbe",
+   "street": "Lübener Weg 26",
+   "plz": "13407",
+   "oe": "L100108.OE.L100108_122290",
+   "phone": "(030) 90294-2966",
+   "fax": "(030) 90294-2960",
+   "email": "gewerbe@reinickendorf.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Spandau",
+   "name": "Bezirksamt Spandau von Berlin - Ordnungsamt - Gewerbeservice",
+   "street": "Galenstraße 14",
+   "plz": "13597",
+   "oe": "L100108.OE.L100108_326251",
+   "phone": "(030) 90279-2277",
+   "fax": "(030) 90279-3957",
+   "email": "gewerbe@ba-spandau.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Steglitz-Zehlendorf",
+   "name": "Bezirksamt Steglitz-Zehlendorf von Berlin - Ordnungsamt",
+   "street": "Unter den Eichen 1",
+   "plz": "12203",
+   "oe": "L100108.OE.L100108_122307",
+   "phone": "(030) 90299-4660",
+   "fax": "(030) 90299-4662",
+   "email": "ordnungsamt@ba-sz.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Treptow-Köpenick",
+   "name": "Bezirksamt Treptow-Köpenick von Berlin - Ordnungsamt - Gewerbeangelegenheiten",
+   "street": "Salvador-Allende-Straße 80 A",
+   "plz": "12559",
+   "oe": "L100108.OE.L100108_326059",
+   "phone": "(030) 90297-4629",
+   "fax": "(030) 90297-664621",
+   "email": "ordnungsamt@ba-tk.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Marzahn-Hellersdorf",
+   "name": "Bezirksamt Marzahn-Hellersdorf von Berlin - Ordnungsamt/Gewerbeamt",
+   "street": "Premnitzer Straße 11",
+   "plz": "12681",
+   "oe": "L100108.OE.L100108_324673",
+   "phone": "(030) 115",
+   "fax": "(030) 90293-6605",
+   "email": "Gewerbe@ba-mh.berlin.de"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Altona",
+   "name": "Bezirksamt Altona - Fachamt Verbraucherschutz, Gewerbe und Umwelt - Gewerbeangelegenheiten",
+   "street": "Jessenstraße 1-3",
+   "plz": "22767",
+   "oe": "S100002.OE.0000012592-0000304466"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Bergedorf",
+   "name": "Bezirksamt Bergedorf - Zentrum für Wirtschaftsförderung, Bauen und Umwelt - Kundenfoyer",
+   "street": "Wentorfer Straße 38a",
+   "plz": "21029",
+   "oe": "S100002.OE.0000009292-0000191620"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Eimsbüttel",
+   "name": "Bezirksamt Eimsbüttel - Zentrum für Wirtschaftsförderung, Bauen und Umwelt - Gewerbeangelegenheiten",
+   "street": "Grindelberg 62-66",
+   "plz": "20144",
+   "oe": "S100002.OE.0000011316-0000337046"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Mitte",
+   "name": "Bezirksamt Hamburg-Mitte - Fachamt Verbraucherschutz, Gewerbe und Umwelt - Gewerbeangelegenheiten",
+   "street": "Caffamacherreihe 1-3",
+   "plz": "20355",
+   "oe": "S100002.OE.0000013402-0000058298"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Nord",
+   "name": "Bezirksamt Hamburg-Nord - Fachamt Verbraucherschutz, Gewerbe und Umwelt - Gewerbeerlaubnisse und -anzeigen",
+   "street": "Kümmellstraße 6",
+   "plz": "20249",
+   "oe": "S100002.OE.0000008224-0000002138"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Harburg",
+   "name": "Bezirksamt Harburg - Fachamt Verbraucherschutz, Gewerbe und Umwelt - Gewerbe und Marktwesen",
+   "street": "Harburger Rathausforum 2",
+   "plz": "21073",
+   "oe": "S100002.OE.0000018936-0000053366"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Wandsbek",
+   "name": "Bezirksamt Wandsbek - Zentrum für Wirtschaftsförderung, Bauen und Umwelt - Gewerbemeldungen",
+   "street": "Schloßgarten 9",
+   "plz": "22041",
+   "oe": "S100002.OE.0000013419-0000132929"
+  }
+ ],
+ "sozialamt": [
+  {
+   "city": "11000000",
+   "bezirk": "Friedrichshain-Kreuzberg",
+   "oe": "L100108.OE.L100108_122608",
+   "street": "Yorckstraße 4-11",
+   "plz": "10965",
+   "phone": "(030) 115",
+   "fax": "(030) 90298-2685",
+   "email": "sozialamt@ba-fk.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Neukölln",
+   "oe": "L100108.OE.L100108_122623",
+   "street": "Donaustraße 89-90",
+   "plz": "12043",
+   "phone": "(030) 115",
+   "fax": "(030) 90239 - 3274",
+   "email": "soziales@bezirksamt-neukoelln.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Steglitz-Zehlendorf",
+   "oe": "L100108.OE.L100108_324529",
+   "street": "Hanna-Renate-Laurien-Platz 1",
+   "plz": "12247",
+   "phone": "(030) 90299-0",
+   "fax": "(030) 90299-3329",
+   "email": "soz.info@ba-sz.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Pankow",
+   "oe": "L100108.OE.L100108_326107",
+   "street": "Fröbelstr. 17, Haus 2, 3 und 7",
+   "plz": "10405",
+   "phone": "(030) 115",
+   "fax": "(030) 90295-6513",
+   "email": "post.sozialamt@ba-pankow.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Spandau",
+   "oe": "L100108.OE.L100108_326211",
+   "street": "Galenstr. 14",
+   "plz": "13597",
+   "phone": "(030) 115",
+   "fax": "(030) 90279-3377",
+   "email": "sozialamt@ba-spandau.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Reinickendorf",
+   "oe": "L100108.OE.L100108_325605",
+   "street": "Eichborndamm 215",
+   "plz": "13437",
+   "phone": "(030) 115",
+   "fax": "(030) 90294-4111",
+   "email": "post.sozialamt@reinickendorf.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Marzahn-Hellersdorf",
+   "oe": "L100108.OE.L100108_324549",
+   "street": "Riesaer Straße 94",
+   "plz": "12627",
+   "phone": "(030) 90293-0",
+   "fax": "(030) 9028-4990",
+   "email": "Sozialamt@ba-mh.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Charlottenburg-Wilmersdorf",
+   "oe": "L100108.OE.L100108_325807",
+   "street": "Otto-Suhr-Allee 100",
+   "plz": "10585",
+   "phone": "(030) 9029-14321",
+   "fax": "(030) 9029-14339",
+   "email": "soz-materiellehilfe@charlottenburg-wilmersdorf.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Mitte",
+   "oe": "L100108.OE.L100108_122619",
+   "street": "Müllerstraße 146",
+   "plz": "13353",
+   "phone": "(030) 115",
+   "fax": "(030) 9018-43672",
+   "email": "sozialamt@ba-mitte.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Lichtenberg",
+   "oe": "L100108.OE.L100108_122611",
+   "street": "Alt-Friedrichsfelde 60",
+   "plz": "10315",
+   "phone": "(030) 90296-8335",
+   "fax": "(030) 90296-8699",
+   "email": "info.sozialamt@lichtenberg.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Tempelhof-Schöneberg",
+   "oe": "L100108.OE.L100108_325665",
+   "street": "Tempelhofer Damm 165",
+   "plz": "12099",
+   "phone": "(030) 115",
+   "fax": "(030) 90277 7559",
+   "email": "sozialwesen@ba-ts.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Treptow-Köpenick",
+   "oe": "L100108.OE.L100108_324460",
+   "street": "Hans-Schmidt-Str. 18",
+   "plz": "12489",
+   "phone": "(030) 90297-6153",
+   "fax": "(030) 90297-666147",
+   "email": "Sozialamt.poststelle@ba-tk.berlin.de"
+  }
+ ],
+ "standesamt": [
+  {
+   "city": "11000000",
+   "bezirk": "Charlottenburg-Wilmersdorf",
+   "name": "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Standesamt",
+   "street": "Alt-Lietzow 28",
+   "plz": "10587",
+   "oe": "L100108.OE.L100108_324264",
+   "phone": "(030) 9029-12249",
+   "fax": "(030) 9029-12760",
+   "email": "heiratsbuch@charlottenburg-wilmersdorf.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Friedrichshain-Kreuzberg",
+   "name": "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Standesamt",
+   "street": "Schlesische Straße 27A",
+   "plz": "10997",
+   "oe": "L100108.OE.L100108_328710",
+   "phone": "(030) 90298-0",
+   "fax": "(030) 90298-714170",
+   "email": "standesamt@ba-fk.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Lichtenberg",
+   "name": "Bezirksamt Lichtenberg von Berlin - Standesamt",
+   "street": "Egon-Erwin-Kisch-Str. 106",
+   "plz": "13059",
+   "oe": "L100108.OE.L100108_122900",
+   "phone": "(030) 115",
+   "fax": "(030) 90296-3559",
+   "email": "Service-Stelle-Standesamt@labo.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Marzahn-Hellersdorf",
+   "name": "Bezirksamt Marzahn-Hellersdorf von Berlin - Standesamt",
+   "street": "Alice-Salomon-Platz 3",
+   "plz": "12627",
+   "oe": "L100108.OE.L100108_122905",
+   "phone": "(030) 115",
+   "fax": "(030) 90293-2183",
+   "email": "Service-Stelle-Standesamt@labo.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Mitte",
+   "name": "Bezirksamt Mitte von Berlin - Standesamt",
+   "street": "Parochialstr. 3",
+   "plz": "10179",
+   "oe": "L100108.OE.L100108_122908",
+   "phone": "(030) 115",
+   "fax": "(030) 9018-24353",
+   "email": "standesamt@ba-mitte.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Neukölln",
+   "name": "Bezirksamt Neukölln von Berlin - Standesamt",
+   "street": "Blaschkoallee 32",
+   "plz": "12359",
+   "oe": "L100108.OE.L100108_122911",
+   "phone": "(030) 90239-0",
+   "fax": "(030) 90239-2577",
+   "email": "standesamt@bezirksamt-neukoelln.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Pankow",
+   "name": "Bezirksamt Pankow von Berlin - Standesamt",
+   "street": "Breite Str. 24A-26",
+   "plz": "13187",
+   "oe": "L100108.OE.L100108_326147",
+   "phone": "(030) 115",
+   "fax": "(030) 90295-2592",
+   "email": "standesamt@ba-pankow.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Reinickendorf",
+   "name": "Bezirksamt Reinickendorf von Berlin - Standesamt",
+   "street": "Eichborndamm 215 - 239",
+   "plz": "13437",
+   "oe": "L100108.OE.L100108_122929",
+   "phone": "(030) 115",
+   "fax": "(030) 90294-2145",
+   "email": "Service-Stelle-Standesamt@labo.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Spandau",
+   "name": "Bezirksamt Spandau von Berlin - Standesamt",
+   "street": "Carl-Schurz-Str. 2/6",
+   "plz": "13597",
+   "oe": "L100108.OE.L100108_122932",
+   "phone": "(030) 115",
+   "fax": "(030) 90279-2008",
+   "email": "Service-Stelle-Standesamt@labo.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Steglitz-Zehlendorf",
+   "name": "Bezirksamt Steglitz-Zehlendorf von Berlin - Standesamt",
+   "street": "Kirchstr. 1/3",
+   "plz": "14163",
+   "oe": "L100108.OE.L100108_326487",
+   "phone": "(030) 90299-7575",
+   "fax": "(030) 90299-6177",
+   "email": "standesamt@ba-sz.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Tempelhof-Schöneberg",
+   "name": "Bezirksamt Tempelhof-Schöneberg von Berlin - Standesamt",
+   "street": "John-F.-Kennedy-Platz 1",
+   "plz": "10825",
+   "oe": "L100108.OE.L100108_327214",
+   "phone": "(030) 115",
+   "fax": "(030) 90277-2418",
+   "email": "Service-Stelle-Standesamt@labo.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Treptow-Köpenick",
+   "name": "Bezirksamt Treptow-Köpenick von Berlin - Standesamt",
+   "street": "Alt-Köpenick 21",
+   "plz": "12555",
+   "oe": "L100108.OE.L100108_122943",
+   "phone": "(030) 90297-0",
+   "fax": "(030) 90297-2400",
+   "email": "standesamt@ba-tk.berlin.de"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Altona",
+   "name": "Bezirksamt Altona - Standesamt",
+   "street": "Platz der Republik 1",
+   "plz": "22765",
+   "oe": "S100002.OE.0000008455-0000305539"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Bergedorf",
+   "name": "Bezirksamt Bergedorf - Standesamt",
+   "street": "Gräpelweg 8",
+   "plz": "21029",
+   "oe": "S100002.OE.0000007996-0000022667"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Eimsbüttel",
+   "name": "Bezirksamt Eimsbüttel - Standesamt",
+   "street": "Grindelberg 62-66",
+   "plz": "20144",
+   "oe": "S100002.OE.0000016935-0000207872"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Mitte",
+   "name": "Bezirksamt Hamburg-Mitte - Standesamt",
+   "street": "Caffamacherreihe 1-3",
+   "plz": "20355",
+   "oe": "S100002.OE.0000002289-0000027553"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Nord",
+   "name": "Bezirksamt Hamburg-Nord - Standesamt",
+   "street": "Robert-Koch-Straße 17",
+   "plz": "20249",
+   "oe": "S100002.OE.0000002352-0000306778"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Harburg",
+   "name": "Bezirksamt Harburg - Standesamt",
+   "street": "Harburger Rathausforum 3",
+   "plz": "21073",
+   "oe": "S100002.OE.0000002373-0000085037"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Wandsbek",
+   "name": "Bezirksamt Wandsbek - Standesamt",
+   "street": "Schloßstraße 60",
+   "plz": "22041",
+   "oe": "S100002.OE.0000002500-0000021257"
+  }
+ ],
+ "jugendamt": [
+  {
+   "city": "11000000",
+   "bezirk": "Charlottenburg-Wilmersdorf",
+   "name": "Bezirksamt Charlottenburg-Wilmersdorf von Berlin - Jugendamt",
+   "street": "Hohenzollerndamm 174-177",
+   "plz": "10713",
+   "oe": "L100108.OE.L100108_325555",
+   "phone": "(030) 115",
+   "fax": "(030) 9029-15388",
+   "email": "post.jugendamt@charlottenburg-wilmersdorf.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Friedrichshain-Kreuzberg",
+   "name": "Bezirksamt Friedrichshain-Kreuzberg von Berlin - Jugendamt",
+   "street": "Frankfurter Allee 35/37",
+   "plz": "10247",
+   "oe": "L100108.OE.L100108_329565",
+   "phone": "(030) 90298 1414",
+   "fax": "(030) 90298 4545",
+   "email": "fsb@ba-fk.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Lichtenberg",
+   "name": "Bezirksamt Lichtenberg von Berlin - Jugendamt",
+   "street": "Große-Leege-Str. 103",
+   "plz": "13055",
+   "oe": "L100108.OE.L100108_326065",
+   "phone": "(030) 115",
+   "fax": "(030) 90296-5309",
+   "email": "juginfo@lichtenberg.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Marzahn-Hellersdorf",
+   "name": "Bezirksamt Marzahn-Hellersdorf von Berlin - Jugendamt",
+   "street": "Riesaer Straße 94",
+   "plz": "12627",
+   "oe": "L100108.OE.L100108_123597",
+   "phone": "(030) 115",
+   "fax": "(030) 90293-4105",
+   "email": "jugendamt@ba-mh.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Mitte",
+   "name": "Bezirksamt Mitte von Berlin - Jugendamt",
+   "street": "Karl-Marx-Allee 31",
+   "plz": "10178",
+   "oe": "L100108.OE.L100108_327088",
+   "phone": "(030) 9018-24000",
+   "fax": "(030) 9018-23530",
+   "email": "Beistandschaft@ba-mitte.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Neukölln",
+   "name": "Bezirksamt Neukölln von Berlin - Jugendamt",
+   "street": "Hermannstraße 214 - 216",
+   "plz": "12049",
+   "oe": "L100108.OE.L100108_326744",
+   "phone": "(030) 115",
+   "fax": "(030) 90239-3736",
+   "email": "Beistandschaft@bezirksamt-neukoelln.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Pankow",
+   "name": "Bezirksamt Pankow von Berlin - Jugendamt",
+   "street": "Berliner Allee 252 - 260",
+   "plz": "13088",
+   "oe": "L100108.OE.L100108_324905",
+   "phone": "(030) 115"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Reinickendorf",
+   "name": "Bezirksamt Reinickendorf von Berlin - Jugendamt",
+   "street": "Eichborndamm 215",
+   "plz": "13437",
+   "oe": "L100108.OE.L100108_123606",
+   "phone": "(030) 115",
+   "email": "jugendamt115reinickendorf@reinickendorf.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Spandau",
+   "name": "Bezirksamt Spandau von Berlin - Jugendamt",
+   "street": "Klosterstr. 36",
+   "plz": "13581",
+   "oe": "L100108.OE.L100108_329149",
+   "phone": "(030) 115",
+   "fax": "(030) 90279-2955",
+   "email": "kindschaftsrecht@ba-spandau.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Steglitz-Zehlendorf",
+   "name": "Bezirksamt Steglitz-Zehlendorf von Berlin - Jugendamt",
+   "street": "Kirchstr. 1/3",
+   "plz": "14163",
+   "oe": "L100108.OE.L100108_326095",
+   "phone": "(030) 115",
+   "fax": "(030) 90299-6125",
+   "email": "jugendamt-kbv@ba-sz.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Tempelhof-Schöneberg",
+   "name": "Bezirksamt Tempelhof-Schöneberg von Berlin - Jugendamt",
+   "street": "Rathausstraße 27",
+   "plz": "12105",
+   "oe": "L100108.OE.L100108_327441",
+   "phone": "(030) 90277-4000",
+   "fax": "(030) 90277-7469",
+   "email": "info-jugendamt@ba-ts.berlin.de"
+  },
+  {
+   "city": "11000000",
+   "bezirk": "Treptow-Köpenick",
+   "name": "Bezirksamt Treptow-Köpenick von Berlin - Jugendamt",
+   "street": "Groß-Berliner Damm 154",
+   "plz": "12489",
+   "oe": "L100108.OE.L100108_328948",
+   "phone": "(030) 90297-2222",
+   "fax": "(030) 90297 5307",
+   "email": "fsb@ba-tk.berlin.de"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Altona",
+   "name": "Bezirksamt Altona - Fachamt Jugend- und Familienhilfe",
+   "street": "Stresemannstraße 163",
+   "plz": "22769",
+   "oe": "S100002.OE.0000026349-0000045823"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Bergedorf",
+   "name": "Bezirksamt Bergedorf - Fachamt Jugend- und Familienhilfe",
+   "street": "Am Güterbahnhof 8",
+   "plz": "21035",
+   "oe": "S100002.OE.0000007974-0000000917"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Eimsbüttel",
+   "name": "Bezirksamt Eimsbüttel - Fachamt Jugend- und Familienhilfe",
+   "street": "Millerntorplatz 1, 6. OG",
+   "plz": "20359",
+   "oe": "S100002.OE.0000036349-0000307595"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Mitte",
+   "name": "Bezirksamt Hamburg-Mitte - Fachamt Jugend- und Familienhilfe",
+   "street": "Caffamacherreihe 1-3",
+   "plz": "20355",
+   "oe": "S100002.OE.0000021327-0000070709"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Hamburg-Nord",
+   "name": "Bezirksamt Hamburg-Nord - Fachamt Jugend- und Familienhilfe",
+   "street": "Kümmellstraße 7",
+   "plz": "20249",
+   "oe": "S100002.OE.0000011445-0000307594"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Harburg",
+   "name": "Bezirksamt Harburg - Fachamt Jugend- und Familienhilfe",
+   "street": "Harburger Ring 33",
+   "plz": "21073",
+   "oe": "S100002.OE.0000021295-0000254164"
+  },
+  {
+   "city": "02000000",
+   "bezirk": "Wandsbek",
+   "name": "Bezirksamt Wandsbek - Fachamt Jugend- und Familienhilfe",
+   "street": "Wandsbeker Allee 62",
+   "plz": "22041",
+   "oe": "S100002.OE.0000019328-0000109121"
+  }
+ ]
+}

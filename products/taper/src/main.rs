@@ -99,8 +99,6 @@ fn serve(db: PathBuf, port: u16) -> Result<(), Box<dyn std::error::Error + Send 
     let _ = platform::LISTEN.set(format!("127.0.0.1:{port}"));
     let db = Arc::new(db);
     let graph = Arc::new(GraphCache::default());
-    // Letter exports can hold a worker for up to ~45 s (two render slots, 5 s queue), so keep
-    // enough workers for the read routes next to them.
     std::thread::scope(|scope| {
         for _ in 0..8 {
             let server = server.clone();
@@ -119,7 +117,24 @@ fn tool(db: &Path, method: &str, params: &Value) -> Result<Value, Value> {
     let result = match method {
         "tools/list" => json!({"tools":ROUTES.iter().map(|route|{
             let properties:serde_json::Map<_,_>=route.keys.iter().map(|k|((*k).to_string(),json!({"type":if ["limit","offset","authority_id"].contains(k){"integer"}else{"string"}}))).collect();
-            json!({"name":route.name,"description":format!("Read Taper {}",route.path),"inputSchema":{"type":"object","properties":properties,"required":route.required,"additionalProperties":false}})
+            let description = if matches!(route.name, "competence_resolve" | "authority_resolution") {
+                concat!(
+                    "Use the place_id from place_resolve. Read resolved for the primary office and filing_offices for intake. ",
+                    "Check service_role and service_review.scope_de or service_reviews for each benefit. A casework desk can act for a different provider. ",
+                    "Keep related_offices separate from candidates. Never select one of several branches without the missing facts. ",
+                    "Keep caveats and critical_warning. Prefer resolved.service_contact for this task and municipality. ",
+                    "For candidates, keep each service_contact with its own office. Read visiting_address and other_visiting_addresses before a visit. ",
+                    "A shared mailbox does not select a branch. Distinguish postal_address from service_locations. ",
+                    "Label body.administration and email_scope=administration as general contacts. A provider or administration alone cannot confirm a branch. ",
+                    "For the BA provider's registered name copy resolved.ba_provider.name verbatim when present. ",
+                    "ba_district is separate district context and cannot establish the office identity or a filing address."
+                ).to_owned()
+            } else if route.name == "authority_detail" {
+                "Look up a registered office by authority_id and snapshot_id. Use the resolution for service_contact, the role of each office and the municipality covered.".to_owned()
+            } else {
+                format!("Read Taper {}", route.path)
+            };
+            json!({"name":route.name,"description":description,"inputSchema":{"type":"object","properties":properties,"required":route.required,"additionalProperties":false}})
         }).collect::<Vec<_>>()}),
         "tools/call" => {
             let Some(route) = ROUTES.iter().find(|r| params["name"] == r.name) else {

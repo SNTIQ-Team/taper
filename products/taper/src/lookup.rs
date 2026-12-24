@@ -92,6 +92,13 @@ pub fn search(db: &Store, s: &Value) -> Result<Value> {
     } else {
         let select = format!("SELECT {COLUMNS},{DEFAULT_POSTCODE} {JOINS}");
         let mut found=db.rows(&format!("{select} WHERE g.name_norm LIKE ? || '%' ESCAPE '!' ORDER BY (g.name_norm=?) DESC,g.population IS NULL,g.population DESC,g.name_norm,g.ags LIMIT ?"),&[json!(literal),json!(norm),json!(limit)])?;
+        // A name out of use leads to the municipality of today, after those that have the name now.
+        let room = limit - found.len() as i64;
+        if room > 0 && crate::evidence::has_table(db, "gemeinde_former")? {
+            let old = db.rows(&format!("SELECT {COLUMNS},{DEFAULT_POSTCODE},f.name AS former_name {JOINS} JOIN gemeinde_former f ON f.successor=g.ags WHERE f.name_norm LIKE ? || '%' ESCAPE '!' AND g.name_norm<>f.name_norm GROUP BY g.ags,f.name_norm ORDER BY (f.name_norm=?) DESC,f.name_norm,g.ags LIMIT ?"),&[json!(literal),json!(norm),json!(room)])?;
+            let new: Vec<_> = old.into_iter().filter(|o| !found.iter().any(|f| f["ags"] == o["ags"])).collect();
+            found.extend(new);
+        }
         if found.is_empty() && norm.len() >= 3 {
             found=db.rows(&format!("{select} WHERE g.name_norm LIKE '%' || ? || '%' ESCAPE '!' ORDER BY g.population IS NULL,g.population DESC LIMIT ?"),&[json!(literal),json!(limit)])?
         }

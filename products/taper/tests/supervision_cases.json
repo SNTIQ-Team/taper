@@ -1,5 +1,5 @@
 {
- "comment": "Expected supervisory card of the local Ausländerbehörde per sample Gemeinde (kind=auslaenderbehoerde). Saarland's primary card must carry the house number. Hannover, Magdeburg and Bremen resolve to the general office; unconfirmed supervisor cards carry a caveat in assignments[].exceptions; specialised register units carry a caveat.",
+ "comment": "Expected supervisory card of the local Ausländerbehörde per sample Gemeinde (kind=auslaenderbehoerde). Saarland's primary card must carry the house number. Hannover, Magdeburg and Bremen resolve to the general office; unconfirmed supervisor cards carry a caveat in assignments[].exceptions; outside Bavaria the primary office is the one of the BAMF-NAvI, with its body in the name; a specialised register unit would carry a caveat.",
  "supervisory": [
   {
    "ags": "09161000",
@@ -402,18 +402,23 @@
  "primary_cards": [
   {
    "ags": "10041100",
-   "street": "Dillinger Straße 67",
+   "street": "Dillinger Str. 67",
    "plz": "66822"
   },
   {
    "ags": "10044115",
-   "street": "Dillinger Straße 67",
+   "street": "Dillinger Str. 67",
    "plz": "66822"
   },
   {
    "ags": "10046111",
-   "street": "Dillinger Straße 67",
+   "street": "Dillinger Str. 67",
    "plz": "66822"
+  },
+  {
+   "ags": "05154036",
+   "street": "Nassauerallee 15-23",
+   "plz": "47533"
   }
  ],
  "partial_without_primary": [],
@@ -432,7 +437,39 @@
   },
   {
    "ags": "04012000",
-   "name": "Bürger- und Ordnungsamt/Abteilung für Migration und Einbürgerung"
+   "name": "Stadt Bremerhaven - Bürger- und Ordnungsamt/Auslbehörde"
+  },
+  {
+   "ags": "02000000",
+   "name": "Amt für Migration Hamburg - Ausländerbehörde"
+  },
+  {
+   "ags": "05124000",
+   "name": "Stadtverwaltung Wuppertal - Ausländerbehörde"
+  },
+  {
+   "ags": "07338001",
+   "name": "Rhein-Pfalz-Kreis Ludwigshafen - Ausländerbehörde"
+  },
+  {
+   "ags": "05954024",
+   "name": "Ennepe-Ruhr-Kreis - Ausländerbehörde"
+  },
+  {
+   "ags": "05954036",
+   "name": "Stadt Witten - Ausländerbehörde"
+  },
+  {
+   "ags": "03153019",
+   "name": "Landkreis Goslar - Ausländeramt"
+  },
+  {
+   "ags": "13075054",
+   "name": "LK Vorpommern-Greifswald - Ausländerbehörde"
+  },
+  {
+   "ags": "12071044",
+   "name": "Stadt Cottbus - Bürgerservice/Ausländerbehörde"
   }
  ],
  "caveated_supervisors": [
@@ -450,9 +487,5 @@
   "04011000",
   "02000000"
  ],
- "specialised_primary": [
-  "02000000",
-  "05124000",
-  "07338001"
- ]
+ "specialised_primary": []
 }

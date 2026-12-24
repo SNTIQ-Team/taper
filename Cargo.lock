@@ -1381,7 +1381,6 @@ dependencies = [
  "scraper",
  "serde_json",
  "sha2",
- "sntiq-chamfer-export",
  "sntiq-mcp-skills",
  "tempfile",
  "tiny_http",

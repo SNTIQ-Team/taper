@@ -1,8 +1,13 @@
 mod bavaria;
 mod catalogue;
+mod citizen;
 mod http;
+mod immigration;
+mod jobcenter;
 mod justice;
+mod local;
 mod pvog;
+mod refresh;
 mod spreadsheet;
 mod wohngeld;
 mod districts;
@@ -71,8 +76,56 @@ enum Source {
         #[arg(long)]
         workbooks: Option<PathBuf>,
     },
+    /// Address and mail of every administration (Destatis, Anschriftenverzeichnis)
+    DestatisAddresses {
+        #[arg(long)]
+        workbooks: Option<PathBuf>,
+    },
     /// Address -> Bezirk for Berlin and Hamburg (official address datasets)
     Districts,
+    /// Domestic identity-card offices for old embassy hits, or an explicit set of AGS.
+    PvogIdentity {
+        #[arg(long)]
+        register: PathBuf,
+        #[arg(long)]
+        land: Option<String>,
+        #[arg(long, value_delimiter = ',')]
+        place: Vec<String>,
+    },
+    /// The Ausländerbehörde for every municipality of a built register (BAMF-NAvI)
+    BamfNavi {
+        #[arg(long)]
+        register: PathBuf,
+        #[arg(long)]
+        land: Option<String>,
+    },
+    /// Address and contacts of all Jobcenter (BA, Trägernummernverzeichnis SGB II)
+    BaDirectory,
+    /// Every PVOG unit a built register has from before a day, read again
+    PvogContacts {
+        #[arg(long)]
+        register: PathBuf,
+        #[arg(long)]
+        before: String,
+    },
+    /// Whether the PVOG still names the offices of a built register for their task, and who has it where not
+    PvogRelations {
+        #[arg(long)]
+        register: PathBuf,
+        #[arg(long, value_delimiter = ',')]
+        kinds: Vec<String>,
+    },
+    /// Offices of the kinds with a known service where a built register has none
+    PvogLocal {
+        #[arg(long)]
+        register: PathBuf,
+        #[arg(long, value_delimiter = ',')]
+        kinds: Vec<String>,
+        #[arg(long)]
+        land: Option<String>,
+        #[arg(long, value_delimiter = ',')]
+        place: Vec<String>,
+    },
     /// Wohngeld offices (PVOG exact LeiKa 99107023037000) for every Gemeinde of a built register
     PvogWohngeld {
         #[arg(long)]
@@ -176,7 +229,23 @@ pub fn run() -> Result<()> {
             "destatis",
             spreadsheet::destatis(&mut http, out, workbooks.as_deref())?,
         ),
+        Source::DestatisAddresses { workbooks } => (
+            "destatis-addresses",
+            spreadsheet::addresses(&mut http, out, workbooks.as_deref())?,
+        ),
         Source::Districts => ("districts", districts::collect(&mut http, out)?),
+        Source::PvogIdentity { register, land, place } => {
+            ensure!(a.offline || a.delay_ms >= 800, "Use --delay-ms 800 or higher for PVOG identity lookups");
+            ("pvog-identity", citizen::collect(&mut http, out, &register, land.as_deref(), &place)?)
+        }
+        Source::BamfNavi { register, land } => ("bamf-navi", immigration::collect(&mut http, out, &register, land.as_deref())?),
+        Source::BaDirectory => ("ba-directory", jobcenter::collect(&mut http, out)?),
+        Source::PvogContacts { register, before } => ("pvog-contacts", refresh::contacts(&mut http, out, &register, &before)?),
+        Source::PvogRelations { register, kinds } => ("pvog-relations", refresh::relations(&mut http, out, &register, &kinds)?),
+        Source::PvogLocal { register, kinds, land, place } => (
+            "pvog-local",
+            local::collect(&mut http, out, &register, &kinds, land.as_deref(), &place)?,
+        ),
         Source::PvogWohngeld { register, land, place } => (
             "pvog-wohngeld",
             wohngeld::collect(&mut http, out, &register, land.as_deref(), &place)?,

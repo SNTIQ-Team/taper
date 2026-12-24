@@ -1,0 +1,84 @@
+{
+  "review": "2026-12-21",
+  "services": {
+    "L100001.LB.8981688": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:42:40.847217+00:00",
+      "sha256": "e653b24113c252f06cac953f4072e1a79a210d79a83aca36502c861521f1b554",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/064110000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100002.LB.121395884": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:46:41.865770+00:00",
+      "sha256": "c197bc63b1624365caa712287faa5785641baca4ae220b18de1f15528a8437ff",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/051130000000?q=Arbeitslosengeld+II&size=10"
+    },
+    "L100008.LB.408011723": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:46:57.431759+00:00",
+      "sha256": "b8ee21d48025b000dc9278f9863e632191bf586ec83a9940401e0cb4bd161a89",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/150020000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100009.LB.6000317-99107066017000": {
+      "key": "99107066017000",
+      "observed_at": "2026-12-21T18:46:10.734633+00:00",
+      "sha256": "2ea2a319319f4b090cd60c71529789c49286791f73f579562ecc3f8921ce84ae",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/145210010010?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100010.LB.100258988": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:47:06.277715+00:00",
+      "sha256": "5451b288168dc00bebe9e8b74f98d99d387e57e721aee88a5b83388369d4584c",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/100420111111?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100012.LB.8936246": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:45:47.584209+00:00",
+      "sha256": "c0a46377bf4a59323cc3cf5add5ac4fecda0c7819002029db060f5765cf27143",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/010020000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100022.LB.599-99107108017000": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:45:35.682714+00:00",
+      "sha256": "b1dccd5a2abc0d0f2e8fd83d1b55e00e5b1e3d79b570d68a60547443fc02fcfc",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/081110000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100027.LB.110085620": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:45:42.839661+00:00",
+      "sha256": "6629df2ffb0bd11ab37f1989212c92796e9fa51246f15256ed47fab9179d7fd1",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/130040000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100038.LB.223012421": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:43:03.553617+00:00",
+      "sha256": "7c086fffb14757aae4ae1b4c1beaac8e4fdbc1304608fb0ecec790ea23264a4f",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/160530000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100039.LB.8969124": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:42:36.393721+00:00",
+      "sha256": "843c13182c0678043f660ef0a02ef1720e9927f56589444cfbedbc9d95b2ba90",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/071110000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100040.LB.488474012": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:42:25.472225+00:00",
+      "sha256": "b27a07239898ab492baa1bab629f48d20af0520aa5c38a74e0ccbe0a0ea06d01",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/031030000000?q=B%C3%BCrgergeld&size=10"
+    },
+    "L100041.LB.110765537": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:42:59.208285+00:00",
+      "sha256": "1038698352cbc815cbd0a871be39e960d8cc9af0a95f3657af336b0bb1ff27d1",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/120650036036?q=Grundsicherung+f%C3%BCr+Arbeitsuchende&size=10"
+    },
+    "L100042.LB.97514": {
+      "key": "99107108017000",
+      "observed_at": "2026-12-21T18:42:20.730498+00:00",
+      "sha256": "e361bff5990b2fb7673b1463ea542957d1800ff1295893b35a08930fff618c53",
+      "url": "https://pvog.fitko.net/suchdienst/api/v7/servicedescriptions/091620000000?q=Arbeitslosengeld+II&size=10"
+    }
+  },
+  "snapshot": "2026-06-10"
+}

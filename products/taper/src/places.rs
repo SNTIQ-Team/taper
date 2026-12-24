@@ -2,6 +2,25 @@ use crate::store::*;
 static ADDRESS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| regex::Regex::new(r"(?:^|[\s,])(?:D-?\s?)?(\d{5})\s+([^\d,][^,]*)").unwrap());
 use serde_json::{Value, json};
 
+/// The municipality an old key leads to, if it leads to one.
+pub fn successor(db: &Store, ags: &str) -> Result<Option<Value>> {
+    if !crate::evidence::has_table(db, "gemeinde_former")? {
+        return Ok(None);
+    }
+    let rows = db.rows(
+        "SELECT f.ags,f.name,f.effective,f.change,f.source_ref,f.source_url,f.successor,g.name_simple AS successor_name
+         FROM gemeinde_former f JOIN gemeinde g ON g.ags=f.successor WHERE f.ags=? AND f.change<>'name'",
+        &[json!(ags)],
+    )?;
+    Ok(<[Value; 1]>::try_from(rows).ok().map(|[row]| row))
+}
+pub fn note_former(body: &mut Value, former: &Value) {
+    let word = |k: &str| former[k].as_str().unwrap_or_default().to_owned();
+    if let Some(warnings) = body["warnings"].as_array_mut() {
+        warnings.push(json!(format!("AGS {} is out of use since {}; the answer is for its successor {} ({})", word("ags"), word("effective"), word("successor"), word("successor_name"))));
+    }
+    body["former_municipality"] = former.clone();
+}
 pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
     let s = |k: &str| scope[k].as_str();
     let purpose = s("purpose").unwrap_or("");
@@ -72,8 +91,15 @@ pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
     let namecol = if court { "ort_norm" } else { "g.name_norm" };
     let mut args: Vec<Value> = Vec::new();
     let mut prefix = false;
+    // An old key or name is looked up only where today's municipalities do not have it.
+    let old_names = !court && crate::evidence::has_table(store, "gemeinde_former")?;
+    let former = match ags {
+        Some(ags) if old_names && store.count("SELECT count(*) FROM gemeinde WHERE ags=?", &[json!(ags)])? == 0 => successor(store, ags)?,
+        _ => None,
+    };
+    let mut by_old_name = None;
     let (sql, source) = if let Some(ags) = ags {
-        args.push(json!(ags));
+        args.push(former.as_ref().map_or(json!(ags), |f| f["successor"].clone()));
         (format!("{base} WHERE g.ags=?"), "gemeinde by ags".into())
     } else if let Some(postal) = plz {
         args.push(json!(postal));
@@ -84,7 +110,12 @@ pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
         };
         let mut source = format!("{label} by plz");
         if let Some(name) = ort.filter(|value| !value.trim().is_empty()).map(normalize) {
-            clause.push_str(&format!(" AND {namecol}=?"));
+            if old_names && store.count(&format!("SELECT count(*) {clause} AND {namecol}=?"), &[json!(postal), json!(name)])? == 0 {
+                by_old_name = Some(name.clone());
+                clause.push_str(" AND g.ags IN (SELECT successor FROM gemeinde_former WHERE name_norm=?)");
+            } else {
+                clause.push_str(&format!(" AND {namecol}=?"));
+            }
             args.push(json!(name));
             source += if court { " and ort" } else { " and name" };
         }
@@ -102,19 +133,24 @@ pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
             .rows(&format!("SELECT 1 {exact} LIMIT 1"), &args)?
             .is_empty()
         {
+            if old_names && store.count("SELECT count(*) FROM gemeinde_former WHERE name_norm=?", &args)? > 0 {
+                by_old_name = Some(key);
+                (format!("{base} WHERE g.ags IN (SELECT successor FROM gemeinde_former WHERE name_norm=?)"), "gemeinde by former name".into())
+            } else {
             prefix = true;
             args[0] = json!(like_literal(&key));
             (
                 format!("{base} WHERE {namecol} LIKE ? || '%' ESCAPE '!'"),
                 format!("{label} by name prefix"),
             )
+            }
         } else {
             (exact, format!("{label} by exact name"))
         }
     };
     let total = store.count(&format!("SELECT COUNT(*) {sql}"), &args)?;
     args.push(json!(limit));
-    let candidates = if court {
+    let mut candidates = if court {
         store
             .rows(&format!("SELECT * {sql} ORDER BY plz,ortk LIMIT ?"), &args)?
             .iter()
@@ -123,6 +159,18 @@ pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
     } else {
         store.rows(&format!("SELECT g.ags,g.name_simple AS name,g.kind,g.kreis_ags,k.name AS kreis,l.name AS land,(SELECT count(*) FROM gemeinde_plz p WHERE p.ags=g.ags) AS plz_count {sql} ORDER BY g.ags LIMIT ?"),&args)?.into_iter().map(|r|{let id=format!("place:ags:{}",r["ags"].as_str().unwrap_or(""));merged(r,json!({"place_id":id,"type":"municipality"}))}).collect()
     };
+    if let Some(name) = &by_old_name {
+        for c in &mut candidates {
+            let old = store.rows("SELECT name,effective FROM gemeinde_former WHERE name_norm=? AND successor=?", &[json!(name), c["ags"].clone()])?;
+            if let Some(old) = old.first() {
+                c["former_name"] = old["name"].clone();
+                c["former_until"] = old["effective"].clone();
+            }
+        }
+    } else if let (Some(former), Some(c)) = (&former, candidates.first_mut()) {
+        c["former_name"] = former["name"].clone();
+        c["former_until"] = former["effective"].clone();
+    }
     let status = match total {
         0 => "not_found_in_searched_scope",
         1 => "ok",
@@ -139,12 +187,18 @@ pub fn resolve(store: &Store, scope: &Value) -> Result<Value> {
     if prefix && total > 0 {
         warnings.push("no exact name match; candidates are prefix matches".into());
     }
+    if by_old_name.is_some() && total > 0 {
+        warnings.push("no municipality has this name today; candidates are the successors of a former one".into());
+    }
+    if let Some(f) = &former {
+        warnings.push(format!("AGS {} is out of use since {}; the candidate is its successor", f["ags"].as_str().unwrap_or_default(), f["effective"].as_str().unwrap_or_default()));
+    }
     let picked = (total == 1).then(|| &candidates[0]);
     Ok(envelope(
         "place_resolve",
         status,
         scope,
         store.snapshot()["snapshot_id"].clone(),
-        json!({"purpose":purpose,"applied_constraints":{"purpose":purpose,"plz":plz,"ort":ort,"ags":ags,"name_match":q.filter(|_|plz.is_none()).map(|_|if prefix{"prefix"}else{"exact"}),"limit":limit},"searched":[{"source":source,"status":"ok","count":total}],"warnings":warnings,"total":total,"truncated":truncated,"place_id":picked.map(|p|&p["place_id"]),"place":picked,"candidates":if total==1{&[][..]}else{&candidates[..]}}),
+        json!({"purpose":purpose,"applied_constraints":{"purpose":purpose,"plz":plz,"ort":ort,"ags":ags,"name_match":q.filter(|_|plz.is_none()).map(|_|if by_old_name.is_some(){"former"}else if prefix{"prefix"}else{"exact"}),"limit":limit},"searched":[{"source":source,"status":"ok","count":total}],"warnings":warnings,"total":total,"truncated":truncated,"place_id":picked.map(|p|&p["place_id"]),"place":picked,"candidates":if total==1{&[][..]}else{&candidates[..]}}),
     ))
 }

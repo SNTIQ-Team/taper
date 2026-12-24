@@ -1,0 +1,742 @@
+{
+  "read_on": "2026-12-23",
+  "administrations": {
+    "01060004": {
+      "name": "Bad Bramstedt, Stadt",
+      "plz": "24576",
+      "street": "Bleeck 17 - 19",
+      "email": "zentrale@badbramstedt.de",
+      "email_source": {
+        "url": "https://www.bad-bramstedt.de/Stadtportal/Migration-und-Fl%C3%BCchtlinge/",
+        "observed_at": "2026-12-23T17:43:42.114534+00:00",
+        "sha256": "43a048e21ac9b246d8c3bfd41291c613b10362ffe03282346f81cc53aa68456f"
+      },
+      "previous_email": "zentrale@bad-bramstedt.de",
+      "note": "Die Stadt veröffentlicht die zentrale Kontaktadresse ohne Bindestrich im Domainnamen.",
+      "corrected_street": "Bleeck 15-19",
+      "street_source": {
+        "url": "https://www.bad-bramstedt.de/Stadtportal/Migration-und-Fl%C3%BCchtlinge/",
+        "observed_at": "2026-12-23T17:43:42.114534+00:00",
+        "sha256": "43a048e21ac9b246d8c3bfd41291c613b10362ffe03282346f81cc53aa68456f"
+      }
+    },
+    "03254029": {
+      "name": "Schellerten",
+      "plz": "31174",
+      "street": "Rathausstraße 8",
+      "email": "rathaus@schellerten.de",
+      "email_source": {
+        "url": "https://www.schellerten.info/B%C3%BCrger/Wahlen/Kommunalwahlen/Leichte-Sprache/",
+        "observed_at": "2026-12-23T16:25:23.824955+00:00",
+        "sha256": "7c14225cb51988cce8d83b48dd16cb82deedbb2ef76814de3f72f2d1feff8af8"
+      }
+    },
+    "03351501": {
+      "name": "Lohheide, gemfr. Bezirk",
+      "plz": "29303",
+      "street": "Kirchweg 8",
+      "email": "info-lohheide@lkcelle.de",
+      "email_source": {
+        "url": "https://portal.lohheide.de/datenschutzerklaerung",
+        "observed_at": "2026-12-23T16:28:36.330473+00:00",
+        "sha256": "a53d68353d07220c67dd6b2c80117c2ad68860282f0f408c6494d7ccdfb53a30"
+      }
+    },
+    "03457013": {
+      "name": "Leer (Ostfriesland), Stadt",
+      "plz": "26789",
+      "street": "Rathausstraße 1",
+      "email": "info@leer.de",
+      "email_source": {
+        "url": "https://leer.de/Schnellnavigation/Impressum/",
+        "observed_at": "2026-12-23T15:45:48.220679+00:00",
+        "sha256": "5f9013f6a91d11ef7ec6d83b0be2f38f27eb74ab49990a6f551e4e30ce8675cc"
+      }
+    },
+    "06431022": {
+      "name": "Zwingenberg, Stadt",
+      "plz": "64673",
+      "street": "Untergasse 16",
+      "email": "kontakt@zwingenberg.de",
+      "email_source": {
+        "url": "https://zwingenberg.de/de/cityweb/dokumente/allgemeines/Anregungen_Beschwerden.pdf#page=1",
+        "observed_at": "2026-12-23T16:28:04.122324+00:00",
+        "sha256": "18824a16ff199ae8b99587acfbbc3afddc5523b209a03a5ad32d9b49f0a586c4"
+      }
+    },
+    "08116046": {
+      "name": "Neuffen, Stadt",
+      "plz": "72639",
+      "street": "Hauptstraße 19",
+      "email": "stadt@neuffen.de",
+      "email_source": {
+        "url": "https://www.neuffen.de/fileadmin/Dateien/NEWS/Teaserbilder/Amtsblatt/NAZ-2025_KW38.pdf#page=5",
+        "observed_at": "2026-12-23T16:25:15.707090+00:00",
+        "sha256": "3d29605906ac3b52f39c423037195987c8b892ce1ef8eea10f9396b7f503d413"
+      }
+    },
+    "08116071": {
+      "name": "Wendlingen am Neckar, Stadt",
+      "plz": "73240",
+      "street": "Am Marktplatz 2",
+      "email": "stadt@wendlingen.de",
+      "email_source": {
+        "url": "https://www.wendlingen.de/fileadmin/Dateien/Dateien/Blaettle/2025/KW_2_2025.pdf#page=2",
+        "observed_at": "2026-12-23T16:25:29.059432+00:00",
+        "sha256": "6942b9b03f00dd8426090451dcde5350a85c03703c841d017c75197db58c72af"
+      }
+    },
+    "08116079": {
+      "name": "Lenningen",
+      "plz": "73252",
+      "street": "Marktplatz 1",
+      "email": "gemeinde@lenningen.de",
+      "email_source": {
+        "url": "https://www.lenningen.de/rathaus-service/aktuelles/785/pointid-digitale-passbilder",
+        "observed_at": "2026-12-23T16:25:19.377880+00:00",
+        "sha256": "2ca1453d9a08140cbceb948d6cae6b751afb72e458ee56f1c6974bfa222dffd8"
+      },
+      "corrected_street": "Im Gänsacker 8",
+      "street_source": {
+        "url": "https://www.lenningen.de/rathaus-service/aktuelles/890/informationen-zum-umzug",
+        "observed_at": "2026-12-23T16:29:55.073728+00:00",
+        "sha256": "a3799d2c8ea2ac0cbd97c2013cc6289c40546582db077f04d5babacaa32e45ca"
+      },
+      "note": "Interimsrathaus ab 07.12.2026 während der Sanierung."
+    },
+    "08117018": {
+      "name": "Ebersbach an der Fils, Stadt",
+      "plz": "73061",
+      "street": "Marktplatz 1",
+      "email": "rathaus@stadt.ebersbach.de",
+      "email_source": {
+        "url": "https://www.ebersbach.de/impressum",
+        "observed_at": "2026-12-23T16:09:16.124229+00:00",
+        "sha256": "703c35de892bc9fe047c31b8edd227d890c3b668cc63957f9e6dda0cb72a3c59"
+      }
+    },
+    "08117051": {
+      "name": "Uhingen, Stadt",
+      "plz": "73066",
+      "street": "Kirchstraße 2",
+      "email": "info@uhingen.de",
+      "email_source": {
+        "url": "https://www.uhingen.de/impressum",
+        "observed_at": "2026-12-23T16:09:18.220355+00:00",
+        "sha256": "2851b7e14858d362b88f0d7c2b03216e203b3ca8d12272e4a85865768525f791"
+      }
+    },
+    "08118010": {
+      "name": "Bönnigheim, Stadt",
+      "plz": "74357",
+      "street": "Kirchheimer Straße 1",
+      "email": "stadtverwaltung@boennigheim.de",
+      "email_source": {
+        "url": "https://www.boennigheim.de/website/de/impressum",
+        "observed_at": "2026-12-23T16:09:20.227162+00:00",
+        "sha256": "fe978614360a9cf977546ecd7e342d0f6c5ae0ae56cadfe4d24d9cc3db4955c4"
+      }
+    },
+    "08125056": {
+      "name": "Lauffen am Neckar, Stadt",
+      "plz": "74348",
+      "street": "Rathausstraße 10",
+      "email": "info@lauffen-a-n.de",
+      "email_source": {
+        "url": "https://www.lauffen.de/website/de/impressum",
+        "observed_at": "2026-12-23T16:09:22.319212+00:00",
+        "sha256": "3ee14c577782d2bcc30144742ab5dbaaa3207d69e56ab36e5079cc5f3ba3382a"
+      }
+    },
+    "08125069": {
+      "name": "Neuenstadt am Kocher, Stadt",
+      "plz": "74196",
+      "street": "Hauptstraße 50",
+      "email": "post@neuenstadt.de",
+      "email_source": {
+        "url": "https://www.neuenstadt.de/wohnen-leben/bauen-wohnen/aktuelle-bauleitplanverfahren/flaechennutzungsplan/beteiligung-der-oeffentlichkeit",
+        "observed_at": "2026-12-23T16:28:05.669935+00:00",
+        "sha256": "5b064dfa81e53a02b01e704fc2e487c07d8bf6b1ed9c9a0a73a4a3c0a764b990"
+      }
+    },
+    "08126066": {
+      "name": "Öhringen, Stadt",
+      "plz": "74613",
+      "street": "Marktplatz 15",
+      "email": "info@oehringen.de",
+      "email_source": {
+        "url": "https://www.oehringen.de/rathaus-verwaltung/datenschutz-und-impressum/impressum-service/impressum",
+        "observed_at": "2026-12-23T16:09:28.231676+00:00",
+        "sha256": "69e48dfa0b5e1b5243d30b38b40eaa56b50b4cd38e47f3652cca9945263ca1ae"
+      }
+    },
+    "08215066": {
+      "name": "Philippsburg, Stadt",
+      "plz": "76661",
+      "street": "Rote-Tor-Straße 6-10",
+      "email": "info@philippsburg.de",
+      "email_source": {
+        "url": "https://www.philippsburg.de/impressum.html",
+        "observed_at": "2026-12-23T16:10:49.655330+00:00",
+        "sha256": "2e9b4c67a3796134198e3f61474895d3516f45c4b4c42dd8b17bd400d0cd9b03"
+      }
+    },
+    "08225109": {
+      "name": "Walldürn, Stadt",
+      "plz": "74731",
+      "street": "Friedrich-Ebert-Str. 11",
+      "email": "stadt@wallduern.de",
+      "email_source": {
+        "url": "https://www.wallduern.de/impressum",
+        "observed_at": "2026-12-23T16:09:30.504051+00:00",
+        "sha256": "61cafb0ad140ae93e0aa46146d9fb6b39213584484f1d2895c322e5e62e94ad7"
+      },
+      "corrected_street": "Burgstraße 3",
+      "street_source": {
+        "url": "https://www.wallduern.de/impressum",
+        "observed_at": "2026-12-23T16:09:30.504051+00:00",
+        "sha256": "61cafb0ad140ae93e0aa46146d9fb6b39213584484f1d2895c322e5e62e94ad7"
+      }
+    },
+    "08226031": {
+      "name": "Hemsbach, Stadt",
+      "plz": "69502",
+      "street": "Schloßgasse 41",
+      "email": "post@hemsbach.de",
+      "email_source": {
+        "url": "https://www.hemsbach.de/impressum",
+        "observed_at": "2026-12-23T16:09:33.440099+00:00",
+        "sha256": "d4e8723c22df15de9912efdb809eb18ec78852fc2be76192f6aa52c8b33d6f56"
+      }
+    },
+    "08226049": {
+      "name": "Meckesheim",
+      "plz": "74909",
+      "street": "Friedrichstraße 10",
+      "email": "post@meckesheim.de",
+      "email_source": {
+        "url": "https://service.meckesheim.de/kontakt-info/aemter-abteilungen?cHash=c5330e9ba2cd95d75116bc92dbbe3f85&tx_hwbuergerserviceportal_organisationseinheiten%5Baction%5D=list&tx_hwbuergerserviceportal_organisationseinheiten%5Bcontroller%5D=Organisationseinheit",
+        "observed_at": "2026-12-23T16:28:07.381344+00:00",
+        "sha256": "d481a6aad912409d3b53a60fefe99de9116c5e7c6c2935be830249c2ca6727fd"
+      }
+    },
+    "08235033": {
+      "name": "Bad Herrenalb, Stadt",
+      "plz": "76332",
+      "street": "Rathausplatz 11",
+      "email": "stadt@badherrenalb.de",
+      "email_source": {
+        "url": "https://www.badherrenalb.de/impressum",
+        "observed_at": "2026-12-23T16:09:39.936852+00:00",
+        "sha256": "370568ba55556d8b494038b0f79d4d754f6b4f568e89689a365d3fbc98f2abf3"
+      }
+    },
+    "08235079": {
+      "name": "Bad Wildbad, Stadt",
+      "plz": "75323",
+      "street": "Kernerstraße 11",
+      "email": "mail@bad-wildbad.de",
+      "email_source": {
+        "url": "https://www.bad-wildbad.de/de/impressum/impressum-id_44/",
+        "observed_at": "2026-12-23T16:09:42.709809+00:00",
+        "sha256": "0925104edf5535a69a8d11f1b3dd0d2d46c32a8569747748caeff729d7dc6f38"
+      }
+    },
+    "08236040": {
+      "name": "Mühlacker, Stadt",
+      "plz": "75417",
+      "street": "Kelterplatz 7",
+      "email": "stadtpost@stadt-muehlacker.de",
+      "email_source": {
+        "url": "https://www.muehlacker.de/stadt/impressum/",
+        "observed_at": "2026-12-23T16:09:45.508710+00:00",
+        "sha256": "fdcbb6f4715b8a2c84aabc2216bee08e74caec698d2929f51662b328f451de16"
+      }
+    },
+    "08237040": {
+      "name": "Horb am Neckar, Stadt",
+      "plz": "72160",
+      "street": "Marktplatz 8",
+      "email": "post@horb.de",
+      "email_source": {
+        "url": "https://www.horb.de/impressum",
+        "observed_at": "2026-12-23T16:09:48.520779+00:00",
+        "sha256": "ffb63513b69030f6d06ee6090eaabe8d79c58cedfaf471adb3cc56e5df643115"
+      }
+    },
+    "08315050": {
+      "name": "Heitersheim, Stadt",
+      "plz": "79423",
+      "street": "Hauptstraße 9",
+      "email": "stadt-heitersheim@heitersheim.de",
+      "email_source": {
+        "url": "https://www.heitersheim.de/impressum",
+        "observed_at": "2026-12-23T16:09:51.683627+00:00",
+        "sha256": "b4d701bb3f9db3243c2295225912071e47db0b088021555ac0cc25fc138b1297"
+      }
+    },
+    "08315074": {
+      "name": "Müllheim im Markgräflerland, Stadt",
+      "plz": "79379",
+      "street": "Bismarckstraße 3",
+      "email": "stadt@muellheim.de",
+      "email_source": {
+        "url": "https://www.muellheim.de/kontakt/impressum/",
+        "observed_at": "2026-12-23T17:45:48.365651+00:00",
+        "sha256": "9e22cab31e57909af6498a2de065e08332f2aa6249f57f86e7c7aeef03027275"
+      }
+    },
+    "08317065": {
+      "name": "Lahr/Schwarzwald, Stadt",
+      "plz": "77933",
+      "street": "Rathausplatz 4",
+      "email": "info@lahr.de",
+      "email_source": {
+        "url": "https://www.lahr.de/",
+        "observed_at": "2026-12-23T16:09:52.813183+00:00",
+        "sha256": "bcf3cee6ed0ea243f439c22180ea95e7150809021cb6457bb90d7f4d4f3339a0"
+      }
+    },
+    "08317089": {
+      "name": "Oberkirch, Stadt",
+      "plz": "77704",
+      "street": "Eisenbahnstraße 1",
+      "email": "stadt@oberkirch.de",
+      "email_source": {
+        "url": "https://www.oberkirch.de/fileadmin/Dateien/Dateien/Finanzverwaltung/Bewerbungsbogen_fuer_einen_Bauplatz_neu.pdf#page=6",
+        "observed_at": "2026-12-23T16:25:16.776210+00:00",
+        "sha256": "981b248df2ff31073cf5778cf6fb590b3287c3df3e4bba3ce0e78eb76f04688f"
+      }
+    },
+    "08317098": {
+      "name": "Oppenau, Stadt",
+      "plz": "77728",
+      "street": "Rathausplatz 1",
+      "email": "rathaus@oppenau.de",
+      "email_source": {
+        "url": "https://www.oppenau.de/startseite/service/impressum.html",
+        "observed_at": "2026-12-23T16:09:57.575320+00:00",
+        "sha256": "dcc35b085fee07cdaf145e1aa19bb43e9f5119c66739b23726e986b633f0eb5e"
+      }
+    },
+    "08325014": {
+      "name": "Dunningen",
+      "plz": "78655",
+      "street": "Hauptstraße 25",
+      "email": "info@dunningen.de",
+      "email_source": {
+        "url": "https://www.dunningen.de/impressum",
+        "observed_at": "2026-12-23T16:09:59.721154+00:00",
+        "sha256": "8969e85adddb1db4c47ebb9417d009101a976fed72af1293441173239de0da59"
+      }
+    },
+    "08325051": {
+      "name": "Schiltach, Stadt",
+      "plz": "77761",
+      "street": "Marktplatz 6",
+      "email": "info@schiltach.de",
+      "email_source": {
+        "url": "https://www.schiltach.de/impressum",
+        "observed_at": "2026-12-23T16:10:02.367997+00:00",
+        "sha256": "518653f1529701110e929787b7a1f7027ed9b7ead6dd327cbd8958aaf383773f"
+      }
+    },
+    "08327018": {
+      "name": "Geisingen, Stadt",
+      "plz": "78187",
+      "street": "Hauptstraße 36",
+      "email": "info@geisingen.de",
+      "email_source": {
+        "url": "https://www.geisingen.de/impressum",
+        "observed_at": "2026-12-23T16:10:51.928064+00:00",
+        "sha256": "84fd604fbc7f8106d71474e6fc57f2824b8c21a9e6d5b6d7b4c479a504f8f8f4"
+      }
+    },
+    "08327046": {
+      "name": "Spaichingen, Stadt",
+      "plz": "78549",
+      "street": "Marktplatz 19",
+      "email": "zentrale@spaichingen.de",
+      "email_source": {
+        "url": "https://www.spaichingen.de/impressum",
+        "observed_at": "2026-12-23T16:10:04.728116+00:00",
+        "sha256": "849c02195a378f74016c3ac21b918b457dab6378a852ad48dbea6d1af25a33ed"
+      }
+    },
+    "08336045": {
+      "name": "Kandern, Stadt",
+      "plz": "79400",
+      "street": "Waldeckstraße 39",
+      "email": "stadt@kandern.de",
+      "email_source": {
+        "url": "https://www.kandern.de/verwaltung/einheiten/10287/zentrale.html",
+        "observed_at": "2026-12-23T16:25:22.815453+00:00",
+        "sha256": "91a570ab98ffdafa186c032da8ee3ba12baa87c7915111e7f951bb7895016327"
+      }
+    },
+    "08336078": {
+      "name": "Schliengen",
+      "plz": "79418",
+      "street": "Wasserschloß Entenstein",
+      "email": "gemeinde@schliengen.de",
+      "email_source": {
+        "url": "https://www.schliengen.de/impressum",
+        "observed_at": "2026-12-23T16:10:53.208125+00:00",
+        "sha256": "252100dbd74b7e65c84d5e528e624177f0a076419a370c7a6e5c00707b6c2a47"
+      }
+    },
+    "08337060": {
+      "name": "Jestetten",
+      "plz": "79798",
+      "street": "Hornbergstraße 2",
+      "email": "info@jestetten.de",
+      "email_source": {
+        "url": "https://www.jestetten.de/fileadmin/Dateien/Gemeinde_Jestetten/Dateien/ja_Vorstellung_Logo.pdf#page=1",
+        "observed_at": "2026-12-23T16:27:21.290954+00:00",
+        "sha256": "52304f077f68ae80ed4512075f51f3d9dc075af4f0c93a7c67b5abdfe4ce407f"
+      },
+      "corrected_street": "Hombergstraße 2",
+      "street_source": {
+        "url": "https://www.jestetten.de/gemeinde-jestetten/service-impressum/impressum",
+        "observed_at": "2026-12-23T16:10:12.390443+00:00",
+        "sha256": "144023229f8e0c0ee7fc9f6478a2f2c5d623e569791a93143f2776d1140d8402"
+      }
+    },
+    "08337096": {
+      "name": "Bad Säckingen, Stadt",
+      "plz": "79713",
+      "street": "Rathausplatz 1",
+      "email": "zentrale@bad-saeckingen.de",
+      "email_source": {
+        "url": "https://www.bad-saeckingen.de/rathaus-service/buergerservice/mitarbeitende",
+        "observed_at": "2026-12-23T16:27:23.706643+00:00",
+        "sha256": "553284415721abf4d090b7d60e8e173fb7b76ff16514272c5dafa68daebd520b"
+      }
+    },
+    "08337123": {
+      "name": "Wutöschingen",
+      "plz": "79793",
+      "street": "Kirchstraße 5",
+      "email": "gemeinde@wutoeschingen.de",
+      "email_source": {
+        "url": "https://www.wutoeschingen.de/impressum/",
+        "observed_at": "2026-12-23T16:10:54.803047+00:00",
+        "sha256": "69dd152eafe92363b7aa059c89ddbf0eefecbb41a75d2384f3bdebd0a20fcb84"
+      }
+    },
+    "08415053": {
+      "name": "Münsingen, Stadt",
+      "plz": "72525",
+      "street": "Bachwiesenstraße 7",
+      "email": "stadt@muensingen.de",
+      "email_source": {
+        "url": "https://www.muensingen.de/impressum",
+        "observed_at": "2026-12-23T16:10:55.890291+00:00",
+        "sha256": "db87fc89fd9590bde3f03a9e88b845971ae34b40ec1ad835501c878d005c8937"
+      }
+    },
+    "08415089": {
+      "name": "Engstingen",
+      "plz": "72829",
+      "street": "Kirchstraße 6",
+      "email": "info@engstingen.de",
+      "email_source": {
+        "url": "https://www.engstingen.de/23022600",
+        "observed_at": "2026-12-23T16:10:18.658695+00:00",
+        "sha256": "ad09b4eb3dff41045d574ffecb31409e80d190bd49f16fff1629f65569f9681d"
+      }
+    },
+    "08416015": {
+      "name": "Gomaringen",
+      "plz": "72810",
+      "street": "Rathausstraße 4",
+      "email": "info@gomaringen.de",
+      "email_source": {
+        "url": "https://www.gomaringen.de/fileadmin/Dateien/Cross7/Startseite/Stadtentwicklung_%2B_Wirtschaft/Bauen_%2B_Planen/Mietspiegel_Gomaringen/Mietspiegel_Gomaringen_2023.pdf#page=19",
+        "observed_at": "2026-12-23T16:27:29.132376+00:00",
+        "sha256": "ad725099c7fed0f886df4524869cffb18173959159fdd661068766c8cb542d49"
+      },
+      "corrected_street": "Lindenstraße 63",
+      "street_source": {
+        "url": "https://www.gomaringen.de/unser-gomaringen/impressum-service/impressum-kontakt",
+        "observed_at": "2026-12-23T16:10:58.731243+00:00",
+        "sha256": "a9c174a49df9bdaddbaeaec4233837b233f113669251077231940570698b2620"
+      }
+    },
+    "08417002": {
+      "name": "Balingen, Stadt",
+      "plz": "72336",
+      "street": "Färberstraße 2",
+      "email": "stadt@balingen.de",
+      "email_source": {
+        "url": "https://www.balingen.de/impressum",
+        "observed_at": "2026-12-23T16:10:22.018083+00:00",
+        "sha256": "7810b231761b9938d1671ccc953fd6ecff98f718eb4999b2f2c1a485e23e1b0f"
+      }
+    },
+    "08417008": {
+      "name": "Bisingen",
+      "plz": "72406",
+      "street": "Heidelbergstraße 9",
+      "email": "info@bisingen.de",
+      "email_source": {
+        "url": "https://www.gemeinde-bisingen.de/impressum/",
+        "observed_at": "2026-12-23T16:11:04.121229+00:00",
+        "sha256": "ff4abd10516dfbf105dd7f20c2845ab23e21b78dd854a73246a198387467d46b"
+      }
+    },
+    "08417031": {
+      "name": "Hechingen, Stadt",
+      "plz": "72379",
+      "street": "Marktplatz 1",
+      "email": "info@hechingen.de",
+      "email_source": {
+        "url": "https://www.hechingen.de/impressum",
+        "observed_at": "2026-12-23T16:10:24.317545+00:00",
+        "sha256": "fef35c89205795a4bb0c0c6c5f4729891cdc038d7687703fd25e568c81c22baa"
+      }
+    },
+    "08417075": {
+      "name": "Winterlingen",
+      "plz": "72474",
+      "street": "Marktstraße 7",
+      "email": "rathaus@winterlingen.de",
+      "email_source": {
+        "url": "https://www.winterlingen.de/fileadmin/Dateien/Website/Dateien/Veranstaltungskalender_2026.pdf#page=2",
+        "observed_at": "2026-12-23T16:25:21.645968+00:00",
+        "sha256": "eccea3a14c81c3c8997ead482a38d49ac7bd34dcdfb12917abf1b5c48d3e2f46"
+      }
+    },
+    "08425020": {
+      "name": "Blaubeuren, Stadt",
+      "plz": "89143",
+      "street": "Karlstraße 2",
+      "email": "info@blaubeuren.de",
+      "email_source": {
+        "url": "https://www.blaubeuren.de/impressum",
+        "observed_at": "2026-12-23T16:10:30.134942+00:00",
+        "sha256": "6ab045597e2e7802b3e2a72e3eaa85bd6c4246ac0fa8686b8b1dc735452a7239"
+      }
+    },
+    "08426021": {
+      "name": "Biberach an der Riß, Stadt",
+      "plz": "88400",
+      "street": "Matthias-Erzberger-Platz 1",
+      "email": "info@biberach-riss.de",
+      "email_source": {
+        "url": "https://www.biberach-riss.de/Quicknavigation/Impressum/",
+        "observed_at": "2026-12-23T16:10:32.310230+00:00",
+        "sha256": "aa1118dd03ec8b7a0389bba75d19348512b9d68cfa62169205084f84de10105b"
+      }
+    },
+    "08435052": {
+      "name": "Salem",
+      "plz": "88682",
+      "street": "Am Schlosssee 1",
+      "email": "gemeinde@salem-baden.de",
+      "email_source": {
+        "url": "https://www.salem-baden.de/fileadmin/Dateien/Dateien/impressum/Impressumnach____5_TMG.pdf#page=1",
+        "observed_at": "2026-12-23T16:25:26.321695+00:00",
+        "sha256": "859472e3c2179d02b7f73ec0936549b65e79342b9dbee1d3a97776d869866f33"
+      }
+    },
+    "08436078": {
+      "name": "Vogt",
+      "plz": "88267",
+      "street": "Kirchstraße 11",
+      "email": "info@gemeinde-vogt.de",
+      "email_source": {
+        "url": "https://www.gemeinde-vogt.de/de/index.php?id=44",
+        "observed_at": "2026-12-23T16:10:34.481099+00:00",
+        "sha256": "1adc9b99259ba74af39b8e116fcc8251bc1b34bb640775a5a7c440809be9ea48"
+      }
+    },
+    "08436083": {
+      "name": "Wilhelmsdorf",
+      "plz": "88271",
+      "street": "Saalplatz 7",
+      "email": "info@gemeinde-wilhelmsdorf.de",
+      "email_source": {
+        "url": "https://www.gemeinde-wilhelmsdorf.de/impressum",
+        "observed_at": "2026-12-23T16:11:06.932744+00:00",
+        "sha256": "66a253f30e6e5864aef84af79e49d1e62d279c70c088861365e8db187d9b0b67"
+      }
+    },
+    "08436087": {
+      "name": "Wolpertswende",
+      "plz": "88284",
+      "street": "Kirchplatz 4",
+      "email": "gemeinde@wolpertswende.de",
+      "email_source": {
+        "url": "https://www.wolpertswende.de/impressum",
+        "observed_at": "2026-12-23T16:10:37.115449+00:00",
+        "sha256": "8e28656caa715db42445b70f3650ea4176d7a1ed98622056ef1ece8cdee808a7"
+      }
+    },
+    "08437076": {
+      "name": "Mengen, Stadt",
+      "plz": "88512",
+      "street": "Hauptstraße 90",
+      "email": "info@mengen.de",
+      "email_source": {
+        "url": "https://www.mengen.de/de/impressum/",
+        "observed_at": "2026-12-23T16:10:40.682719+00:00",
+        "sha256": "5bf0bee64a838c56d10eaa6ddde31a016350a10d2cef38a6353b3903dc10351c"
+      }
+    },
+    "09273159": {
+      "name": "Painten, M",
+      "plz": "93351",
+      "street": "Marktplatz 24",
+      "email": "markt@painten.de",
+      "email_source": {
+        "url": "https://www.painten.de/impressum/",
+        "observed_at": "2026-12-23T16:10:44.188392+00:00",
+        "sha256": "beb35d4154fbd9d5e113bc421ca00aad58b60e96337854ba0091674743360d10"
+      }
+    },
+    "094735418": {
+      "name": "Verwaltungsgemeinschaft Grub a.Forst",
+      "plz": "96271",
+      "street": "Coburger Str. 23",
+      "email": "info@grub-am-forst.de",
+      "email_source": {
+        "url": "https://www.grub-am-forst.de/kontakt/index.php?dynamisch=1",
+        "observed_at": "2026-12-23T16:27:30.077787+00:00",
+        "sha256": "b189e1fb30c4ce8a879b6ba1f8eb740d0150fcebad822bfd425e0e6e493b9b22"
+      }
+    },
+    "12060": {
+      "name": "Barnim",
+      "plz": "16225",
+      "street": "Paul-Wunderlich-Haus, Am Markt 1",
+      "email": "kreisverwaltung@kvbarnim.de",
+      "email_source": {
+        "url": "https://www.barnim.de/impressum",
+        "observed_at": "2026-12-23T16:10:20.896341+00:00",
+        "sha256": "fa95ecfbb766b3dc85588c4fd5c0c69a05ed67574561c5a48be1c66ceb891200"
+      }
+    },
+    "12062": {
+      "name": "Elbe-Elster",
+      "plz": "04916",
+      "street": "Ludwig-Jahn-Straße 2",
+      "email": "info@lkee.de",
+      "email_source": {
+        "url": "https://www.lkee.de/Quickmenu/Impressum/",
+        "observed_at": "2026-12-23T16:10:48.407377+00:00",
+        "sha256": "dff5ae0219b74cdec2fb0b8c9319436f018d34a98d508ec79699829fc39236b8"
+      }
+    },
+    "12063": {
+      "name": "Havelland",
+      "plz": "14712",
+      "street": "Platz der Freiheit 1",
+      "email": "landkreis@havelland.de",
+      "email_source": {
+        "url": "https://www.havelland.de/impressum",
+        "observed_at": "2026-12-23T16:10:22.107441+00:00",
+        "sha256": "15d534a18733b4859ace156101d2188def8a5624db30b5c0def0b8686463d164"
+      }
+    },
+    "12064": {
+      "name": "Märkisch-Oderland",
+      "plz": "15306",
+      "street": "Puschkinplatz 12",
+      "email": "poststelle@landkreismol.de",
+      "email_source": {
+        "url": "https://www.maerkisch-oderland.de/impressum",
+        "observed_at": "2026-12-23T16:10:23.272135+00:00",
+        "sha256": "a381636cd08f399cd67e2c3aed6876bc9ac0a555db98c9bd4d9b4ab28ed1ac93"
+      }
+    },
+    "12066052": {
+      "name": "Calau/Kalawa, Stadt",
+      "plz": "03205",
+      "street": "Platz des Friedens 10",
+      "email": "info@calau.de",
+      "email_source": {
+        "url": "https://www.calau.de/kontakt/index.php",
+        "observed_at": "2026-12-23T16:27:31.073695+00:00",
+        "sha256": "fa0a942a4dbce3bc4c74a587d84028d633d4957f7286141f3dafc4c78cfe653c"
+      }
+    },
+    "12067": {
+      "name": "Oder-Spree",
+      "plz": "15848",
+      "street": "Breitscheidstraße 7",
+      "email": "kreisverwaltung@landkreis-oder-spree.de",
+      "email_source": {
+        "url": "https://web.landkreis-oder-spree.de/bi/getfile.asp?id=47279&type=do#page=1",
+        "observed_at": "2026-12-23T16:25:25.374467+00:00",
+        "sha256": "bbe8ad577ab95949bf08d69111ce7ee7f1f6f983e2f59a209193d60a3bb97f76"
+      }
+    },
+    "12068": {
+      "name": "Ostprignitz-Ruppin",
+      "plz": "16816",
+      "street": "Virchowstraße 14-16",
+      "email": "kreisverwaltung@opr.de",
+      "email_source": {
+        "url": "https://www.ostprignitz-ruppin.de/Kurzmen%C3%BC/Impressum/",
+        "observed_at": "2026-12-23T16:10:26.784853+00:00",
+        "sha256": "932ade51fedc360a4c1d56a76d3cfb22eeb8c4dbb3d1ff7548fe4798914300b6"
+      }
+    },
+    "12069": {
+      "name": "Potsdam-Mittelmark",
+      "plz": "14806",
+      "street": "Niemöllerstraße 1",
+      "email": "kontakt@potsdam-mittelmark.de",
+      "email_source": {
+        "url": "https://www.potsdam-mittelmark.de/de/impressum",
+        "observed_at": "2026-12-23T16:10:28.075317+00:00",
+        "sha256": "1f9178628c64a955d7d1cfdd27f71bce096b89cede037b3fcc2e697279ce7704"
+      }
+    },
+    "12070": {
+      "name": "Prignitz",
+      "plz": "19348",
+      "street": "Berliner Straße 49",
+      "email": "info@lkprignitz.de",
+      "email_source": {
+        "url": "https://www.landkreis-prignitz.de/de/impressum/index.php",
+        "observed_at": "2026-12-23T16:10:50.870677+00:00",
+        "sha256": "031e3ce624a91bfa543eda6e198ce1279da99be5905057ae24754bf2f80a4ac6"
+      }
+    },
+    "12071": {
+      "name": "Spree-Neiße",
+      "plz": "03149",
+      "street": "Heinrich-Heine-Straße 1",
+      "email": "info@lkspn.de",
+      "email_source": {
+        "url": "https://www.lkspn.de/impressum.html",
+        "observed_at": "2026-12-23T16:10:30.502802+00:00",
+        "sha256": "98968faca4bb925141e7cff840561ec889ae33e3d2d5e53a165243650b5ef7fb"
+      }
+    },
+    "12072": {
+      "name": "Teltow-Fläming",
+      "plz": "14943",
+      "street": "Am Nuthefließ 2",
+      "email": "info@teltow-flaeming.de",
+      "email_source": {
+        "url": "https://www.teltow-flaeming.de/impressum",
+        "observed_at": "2026-12-23T16:10:31.650297+00:00",
+        "sha256": "e1a09d92e1d4f7d2d812d361cf323bbe87b00cc09f0db0445bad7c6d805f438c"
+      }
+    },
+    "160765054": {
+      "name": "EG Zeulenroda-Triebes",
+      "plz": "07937",
+      "street": "Markt 1",
+      "email": "poststelle@zeulenroda-triebes.de",
+      "email_source": {
+        "url": "https://www.zeulenroda-triebes.de/seite/565849/%C3%B6ffnungszeiten.html",
+        "observed_at": "2026-12-23T16:25:30.161832+00:00",
+        "sha256": "3639e7ccb48e0e07c9804a411dde061d9d47e34da2482ffff71fa61121fdacff"
+      }
+    }
+  }
+}

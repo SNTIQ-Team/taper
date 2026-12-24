@@ -8,8 +8,115 @@ use crate::store::normalize;
 use rusqlite::OptionalExtension;
 use std::collections::BTreeMap;
 
-pub(super) fn load(db: &Connection, stamp: &str) -> Result<()> {
-    let data: Value = serde_json::from_str(include_str!("benefits.json"))?;
+static RULES: std::sync::LazyLock<Value> =
+    std::sync::LazyLock::new(|| serde_json::from_str(include_str!("benefits.json")).unwrap());
+
+/// Carry the same Land-specific basis as the regular derivation when a
+/// service page identifies the department for a single chapter directly.
+pub(super) fn reviewed_basis(db: &Connection, kind: &str, ags: &str) -> Result<Option<String>> {
+    if !matches!(kind, "sgb12_kap3_ortlich" | "sgb12_kap4" | "sgb12_kap5_9_ortlich"
+        | "asylblg_grund" | "asylblg_analog") {
+        return Ok(None);
+    }
+    let rule = RULES["derive"].as_array().context("missing benefit rules")?.iter()
+        .find(|r| r["kind"] == kind).context("unknown reviewed benefit")?;
+    let basis = basis_key(db, &rule["lands"][&ags[..2]])?;
+    Ok(Some(basis.as_str().context("missing reviewed Land basis")?.to_owned()))
+}
+
+/// A broad search can have given two offices the same reference on the same
+/// card, e.g. Sozialamt and AsylbLG in Verden. Match only the benefits that
+/// inherit the changed office, even when the other reference is identical.
+/// Used as a SQLite GLOB together with the benefit derivation marker.
+pub(super) fn derived_kinds(office: &str) -> &'static str {
+    match office {
+        "sozialamt" => "sgb12_*",
+        "asylblg_behoerde" => "asylblg_*",
+        _ => "",
+    }
+}
+
+/// Register offices of a legacy kind become the office of a benefit kind in the Länder where the Land's
+/// implementing law names the same body (örtlicher Träger = Kreis/kreisfreie Stadt). `only` limits this to
+/// the rows a later step added by that method.
+pub(super) fn derive(db: &Connection, only: Option<&str>) -> Result<BTreeMap<String, String>> {
+    let data = &*RULES;
+    let mut sgb2_bases = BTreeMap::new();
+    for d in data["derive"].as_array().context("benefit derivations")? {
+        for (land, basis) in d["lands"].as_object().context("derive lands")? {
+            let key = basis_key(db, basis)?;
+            if d["derivation"] == "sgb2_traeger_from_ba_register" {
+                sgb2_bases.insert(land.clone(), key.as_str().context("missing BA benefit basis")?.to_owned());
+            }
+            let mut sql = String::from(
+                "INSERT OR IGNORE INTO competence(authority_id,kind,level,area,rank,source,observed_on,source_ref,source_url,derivation,review_due,conditions,supervision_type,legal_basis) \
+                 SELECT c.authority_id,?,c.level,c.area,c.rank,c.source,c.observed_on,c.source_ref,c.source_url,\
+                 CASE WHEN c.derivation IS NULL OR c.derivation='' THEN ? ELSE c.derivation||';'||? END,c.review_due,?,NULL,? \
+                 FROM competence c JOIN authority a ON a.id=c.authority_id \
+                 WHERE c.kind=? AND c.rank=0 AND a.valid_to IS NULL AND substr(c.area,1,2)=?",
+            );
+            let mut args = vec![
+                d["kind"].clone(),
+                d["derivation"].clone(),
+                d["derivation"].clone(),
+                opt_json(&d["conditions"]),
+                key,
+                d["from_kind"].clone(),
+                json!(land),
+            ];
+            if let Some(levels) = d["levels"].as_array() {
+                sql += &format!(" AND c.level IN ({})", vec!["?"; levels.len()].join(","));
+                args.extend(levels.iter().cloned());
+            }
+            if let Some(src) = d["sources"].as_array() {
+                sql += &format!(" AND c.source IN ({})", vec!["?"; src.len()].join(","));
+                args.extend(src.iter().cloned());
+            }
+            if let Some(method) = only {
+                sql += " AND c.derivation=?";
+                args.push(json!(method));
+            }
+            // bodies of another level (überörtliche Träger, Land offices) and units the register
+            // files under the legacy kind by mistake are not the local office of the benefit
+            let mut exclude = String::new();
+            let mut exclude_args = vec![];
+            for pattern in d["exclude_names"].as_array().into_iter().flatten() {
+                exclude += " AND a.name NOT LIKE ?";
+                exclude_args.push(pattern.clone());
+            }
+            sql += &exclude;
+            args.extend(exclude_args.iter().cloned());
+            exec(db, &sql, &args)?;
+            // a Kreis that the preferred rows do not cover falls back to the next source
+            for fallback in d["fallbacks"].as_array().into_iter().flatten().filter(|_| only.is_none()) {
+                let fallback = fallback.as_object().context("fallback")?;
+                let fsql = "INSERT OR IGNORE INTO competence(authority_id,kind,level,area,rank,source,observed_on,source_ref,source_url,derivation,review_due,conditions,supervision_type,legal_basis) \
+                     SELECT c.authority_id,?,c.level,c.area,c.rank,c.source,c.observed_on,c.source_ref,c.source_url,\
+                     CASE WHEN c.derivation IS NULL OR c.derivation='' THEN ? ELSE c.derivation||';'||? END,c.review_due,?,NULL,? \
+                     FROM competence c JOIN authority a ON a.id=c.authority_id \
+                     WHERE c.kind=? AND c.rank=0 AND a.valid_to IS NULL AND substr(c.area,1,2)=? AND c.level=? \
+                     AND NOT EXISTS (SELECT 1 FROM competence x WHERE x.kind=? AND x.rank=0 AND x.level='kreis' AND x.area=substr(c.area,1,5))".to_string() + &exclude;
+                let mut fargs = vec![
+                        d["kind"].clone(),
+                        fallback["derivation"].clone(),
+                        fallback["derivation"].clone(),
+                        opt_json(&d["conditions"]),
+                        basis_key(db, basis)?,
+                        fallback["from_kind"].clone(),
+                        json!(land),
+                        fallback["level"].clone(),
+                        d["kind"].clone(),
+                    ];
+                fargs.extend(exclude_args.iter().cloned());
+                exec(db, &fsql, &fargs)?;
+            }
+        }
+    }
+    Ok(sgb2_bases)
+}
+
+pub(super) fn load(db: &Connection, stamp: &str) -> Result<BTreeMap<String, String>> {
+    let data = &*RULES;
     let date = data["date"].as_str().unwrap_or(stamp);
     // register noise: units the register files under a kind whose name marks another office (e.g.
     // Ausländerbehörde units answering for AsylbLG, Kiel "Stadtamt, Aufenthalt") lose that kind;
@@ -44,70 +151,7 @@ pub(super) fn load(db: &Connection, stamp: &str) -> Result<()> {
             &[r["family"].clone(), r["seq"].clone(), r["rule_id"].clone(), json!(r["conditions"].to_string()), opt_json(&r["to_kinds"]), r["to_family"].clone(), opt_json(&r["optional"]), opt_json(&r["sets"]), r["text_de"].clone(), json!(r["legal_basis"].to_string())],
         )?;
     }
-    // Register offices of a legacy kind become the office of a benefit kind in the Länder where
-    // the Land's implementing law names the same body (örtlicher Träger = Kreis/kreisfreie Stadt).
-    for d in data["derive"].as_array().context("benefit derivations")? {
-        for (land, basis) in d["lands"].as_object().context("derive lands")? {
-            let mut sql = String::from(
-                "INSERT OR IGNORE INTO competence(authority_id,kind,level,area,rank,source,observed_on,source_ref,source_url,derivation,review_due,conditions,supervision_type,legal_basis) \
-                 SELECT c.authority_id,?,c.level,c.area,c.rank,c.source,c.observed_on,c.source_ref,c.source_url,\
-                 CASE WHEN c.derivation IS NULL OR c.derivation='' THEN ? ELSE c.derivation||';'||? END,c.review_due,?,NULL,? \
-                 FROM competence c JOIN authority a ON a.id=c.authority_id \
-                 WHERE c.kind=? AND c.rank=0 AND a.valid_to IS NULL AND substr(c.area,1,2)=?",
-            );
-            let mut args = vec![
-                d["kind"].clone(),
-                d["derivation"].clone(),
-                d["derivation"].clone(),
-                opt_json(&d["conditions"]),
-                basis_key(db, basis)?,
-                d["from_kind"].clone(),
-                json!(land),
-            ];
-            if let Some(levels) = d["levels"].as_array() {
-                sql += &format!(" AND c.level IN ({})", vec!["?"; levels.len()].join(","));
-                args.extend(levels.iter().cloned());
-            }
-            if let Some(src) = d["sources"].as_array() {
-                sql += &format!(" AND c.source IN ({})", vec!["?"; src.len()].join(","));
-                args.extend(src.iter().cloned());
-            }
-            // bodies of another level (überörtliche Träger, Land offices) and units the register
-            // files under the legacy kind by mistake are not the local office of the benefit
-            let mut exclude = String::new();
-            let mut exclude_args = vec![];
-            for pattern in d["exclude_names"].as_array().into_iter().flatten() {
-                exclude += " AND a.name NOT LIKE ?";
-                exclude_args.push(pattern.clone());
-            }
-            sql += &exclude;
-            args.extend(exclude_args.iter().cloned());
-            exec(db, &sql, &args)?;
-            // a Kreis that the preferred rows do not cover falls back to the next source
-            for fallback in d["fallbacks"].as_array().into_iter().flatten() {
-                let fallback = fallback.as_object().context("fallback")?;
-                let fsql = "INSERT OR IGNORE INTO competence(authority_id,kind,level,area,rank,source,observed_on,source_ref,source_url,derivation,review_due,conditions,supervision_type,legal_basis) \
-                     SELECT c.authority_id,?,c.level,c.area,c.rank,c.source,c.observed_on,c.source_ref,c.source_url,\
-                     CASE WHEN c.derivation IS NULL OR c.derivation='' THEN ? ELSE c.derivation||';'||? END,c.review_due,?,NULL,? \
-                     FROM competence c JOIN authority a ON a.id=c.authority_id \
-                     WHERE c.kind=? AND c.rank=0 AND a.valid_to IS NULL AND substr(c.area,1,2)=? AND c.level=? \
-                     AND NOT EXISTS (SELECT 1 FROM competence x WHERE x.kind=? AND x.rank=0 AND x.level='kreis' AND x.area=substr(c.area,1,5))".to_string() + &exclude;
-                let mut fargs = vec![
-                        d["kind"].clone(),
-                        fallback["derivation"].clone(),
-                        fallback["derivation"].clone(),
-                        opt_json(&d["conditions"]),
-                        basis_key(db, basis)?,
-                        fallback["from_kind"].clone(),
-                        json!(land),
-                        fallback["level"].clone(),
-                        d["kind"].clone(),
-                    ];
-                fargs.extend(exclude_args.iter().cloned());
-                exec(db, &fsql, &fargs)?;
-            }
-        }
-    }
+    let sgb2_bases = derive(db, None)?;
     let mut ids = BTreeMap::new();
     // insertion order fixes the ids of new cards: cards published earlier come first
     let all = data["authorities"].as_object().context("benefit authorities")?;
@@ -186,11 +230,11 @@ pub(super) fn load(db: &Connection, stamp: &str) -> Result<()> {
             &[c["scope_level"].clone(), key, c["matter"].clone(), c["severity"].clone(), c["text_de"].clone(), c["source"].clone()],
         )?;
     }
-    Ok(())
+    Ok(sgb2_bases)
 }
 
 /// Store a legal basis once and return its key.
-fn basis_key(db: &Connection, v: &Value) -> Result<Value> {
+pub(super) fn basis_key(db: &Connection, v: &Value) -> Result<Value> {
     if v.is_null() {
         return Ok(Value::Null);
     }

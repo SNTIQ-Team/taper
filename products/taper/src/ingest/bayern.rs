@@ -270,6 +270,13 @@ pub(super) fn load(db: &Connection, path: &Path, stamp: &str) -> Result<()> {
 mod tests {
     use super::categories;
 
+    #[test]
+    fn a_mediation_unit_must_not_shadow_the_jobcenter() {
+        let unit = "Neutrale Schlichtungsstelle für Kooperationspläne im Hause des Erlanger Jobcenters";
+        assert!(!categories(unit).contains(&"jobcenter"));
+        assert!(categories("Erlanger Jobcenter").contains(&"jobcenter"));
+    }
+
     /// BayernPortal department names: "sozial" alone does not make a unit the Sozialamt
     /// (SGB XII office). Housing, youth-welfare social services and the urban-development
     /// programme "Soziale Stadt" are other offices; the generic match let such a subunit

@@ -1,13 +1,14 @@
 //! The public API host (api.sntiq.com without /kerf) as one Rust server: the service index,
-//! health, documentation pages and assets, the Taper routes under /taper and the Chamfer
-//! letter export. It answers like the retired Python service (FastAPI/Starlette): the same
-//! paths, methods, status codes, error bodies, redirects, CORS preflight and cache headers.
+//! health, documentation pages and assets, and the Taper routes under /taper. It answers like
+//! the retired Python service (FastAPI/Starlette): the same paths, methods, status codes, error
+//! bodies, redirects, CORS preflight and cache headers.
 //! The static pages are the Python renderer's output (src/platform/, see manifest.json).
 use crate::GraphCache;
-use sntiq_chamfer_export::service as chamfer;
 use sntiq_taper::{ROUTES, query_scope, request, store::Store};
 use std::{borrow::Cow, io, path::Path, sync::Arc, sync::OnceLock};
 use tiny_http::{Header, Method, Request, Response, StatusCode};
+mod cors;
+use cors::header;
 
 const CSS_HREF: &str = "/assets/sntiq-api.8b3a03c8bb.css";
 const PREVIOUS_CSS_HREF: &str = "/assets/sntiq-api.368e603c02.css";
@@ -19,6 +20,8 @@ const NOT_FOUND: &[u8] = br#"{"detail":"Not Found"}"#;
 const NOT_ALLOWED: &[u8] = br#"{"detail":"Method Not Allowed"}"#;
 const JSON: &str = "application/json";
 const HTML: &str = "text/html; charset=utf-8";
+/// The services this host answers for itself, as /health names them.
+const SERVICES: &str = r#"{"status":"ok","services":{"taper":"ok"}}"#;
 const IMMUTABLE: &str = "public, max-age=31536000, immutable";
 /// (file name, bytes, ETag and Last-Modified the Python FileResponse sent for the deployed file)
 const FONTS: [(&str, &[u8], &str, &str); 4] = [
@@ -80,10 +83,6 @@ impl Reply {
     }
 }
 
-fn header<'a>(req: &'a Request, name: &str) -> Option<&'a str> {
-    chamfer::header(req, name)
-}
-
 /// The methods a path accepts, or None when no route has this path.
 fn allowed(path: &str) -> Option<&'static str> {
     match path {
@@ -95,7 +94,6 @@ fn allowed(path: &str) -> Option<&'static str> {
         "/openapi.json" | "/taper/openapi.json" | "/taper/docs/oauth2-redirect" => {
             Some("GET, HEAD")
         }
-        "/chamfer/letter" => Some("POST"),
         _ => {
             if let Some(name) = path.strip_prefix("/assets/fonts/") {
                 return (!name.is_empty() && !name.contains('/')).then_some("GET");
@@ -236,33 +234,6 @@ fn decode(raw: &str) -> Cow<'_, str> {
     percent_encoding::percent_decode_str(raw).decode_utf8_lossy()
 }
 
-fn letter(req: &mut Request) -> Reply {
-    let mut buf = vec![];
-    let too_large = io::Read::read_to_end(
-        &mut io::Read::take(req.as_reader(), 512 * 1024 + 1),
-        &mut buf,
-    )
-    .is_err()
-        || buf.len() > 512 * 1024;
-    let out = if too_large {
-        chamfer::Output {
-            status: 413,
-            mime: JSON_STATIC,
-            filename: None,
-            bytes: br#"{"detail":"request body too large"}"#.to_vec(),
-        }
-    } else {
-        chamfer::letter(header(req, "content-type"), &buf)
-    };
-    let mut reply = Reply::new(out.status, out.mime, out.bytes);
-    if let Some(name) = out.filename {
-        reply = reply.with("Content-Disposition", format!("attachment; filename=\"{name}\""));
-        reply = reply.with("Cache-Control", "no-store");
-    }
-    reply
-}
-const JSON_STATIC: &str = "application/json";
-
 fn dispatch(req: &mut Request, db: &Path, graph: &GraphCache) -> Reply {
     let url = req.url().to_owned();
     let (raw_path, query) = url.split_once('?').unwrap_or((&url, ""));
@@ -275,7 +246,6 @@ fn dispatch(req: &mut Request, db: &Path, graph: &GraphCache) -> Reply {
     let fits = match &method {
         Method::Get => allow.contains("GET"),
         Method::Head => allow.contains("HEAD"),
-        Method::Post => allow == "POST",
         _ => false,
     };
     if !fits {
@@ -295,10 +265,7 @@ fn dispatch(req: &mut Request, db: &Path, graph: &GraphCache) -> Reply {
             include_bytes!("platform/taper-index.json"),
         ),
         "/taper" => Reply::empty(308).with("location", "/taper/"),
-        "/health" => health(
-            db,
-            br#"{"status":"ok","services":{"taper":"ok","chamfer":"ok"}}"#,
-        ),
+        "/health" => health(db, SERVICES.as_bytes()),
         "/taper/health" => health(db, br#"{"status":"ok"}"#),
         "/docs" => Reply::new(200, HTML, &include_bytes!("platform/docs.html")[..]),
         "/redoc" => Reply::new(200, HTML, &include_bytes!("platform/redoc.html")[..]),
@@ -341,7 +308,6 @@ fn dispatch(req: &mut Request, db: &Path, graph: &GraphCache) -> Reply {
             &include_bytes!("platform/sntiq-api.js")[..],
         )
         .with("Cache-Control", IMMUTABLE),
-        "/chamfer/letter" => letter(req),
         p if p.starts_with("/assets/fonts/") => {
             let name = &p["/assets/fonts/".len()..];
             match FONTS.iter().find(|f| f.0 == name) {
@@ -371,14 +337,14 @@ fn dispatch(req: &mut Request, db: &Path, graph: &GraphCache) -> Reply {
 }
 
 pub fn respond(mut req: Request, db: &Path, graph: &GraphCache) {
-    if let Some(response) = chamfer::preflight(&req) {
+    if let Some(response) = cors::preflight(&req) {
         let _ = req.respond(response);
         return;
     }
     let mut reply = dispatch(&mut req, db, graph);
     // CORSMiddleware on every non-preflight answer: echo an allowed Origin and vary by it.
     if let Some(origin) =
-        header(&req, "origin").filter(|o| chamfer::ALLOWED_ORIGINS.contains(o))
+        header(&req, "origin").filter(|o| cors::ALLOWED_ORIGINS.contains(o))
     {
         reply
             .headers
@@ -409,4 +375,32 @@ pub fn respond(mut req: Request, db: &Path, graph: &GraphCache) {
         None,
     );
     let _ = req.respond(response);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// sntiq.com puts letters together in the browser. LibreOffice is gone from the server, and nginx
+    /// answers 410 for the old address.
+    #[test]
+    fn the_letter_export_is_neither_served_nor_described() {
+        assert_eq!(allowed("/chamfer/letter"), None);
+        let pages = [include_str!("platform/index.json"), include_str!("platform/openapi.json"), include_str!("platform/overview.html"), SERVICES];
+        for page in pages {
+            assert!(!page.to_lowercase().contains("chamfer") && !page.contains("LetterPayload"), "{page}");
+        }
+        let index: serde_json::Value = serde_json::from_str(pages[0]).unwrap();
+        assert_eq!(index["services"].as_object().unwrap().keys().collect::<Vec<_>>(), ["kerf", "taper"]);
+        let api: serde_json::Value = serde_json::from_str(pages[1]).unwrap();
+        assert_eq!(api["paths"].as_object().unwrap().keys().collect::<Vec<_>>(), ["/", "/health"]);
+    }
+    #[test]
+    fn the_site_reads_the_api_from_the_browser_and_others_do_not() {
+        let (status, headers, body) = cors::preflight_parts("https://sntiq.com", "GET", Some("Content-Type, accept"));
+        assert_eq!((status, body.as_str()), (200, "OK"));
+        assert!(headers.contains(&("Access-Control-Allow-Origin", "https://sntiq.com".to_owned())));
+        let (status, headers, body) = cors::preflight_parts("https://evil.example", "POST", Some("x-custom"));
+        assert_eq!((status, body.as_str()), (400, "Disallowed CORS origin, method, headers"));
+        assert!(headers.iter().all(|(name, _)| *name != "Access-Control-Allow-Origin"));
+    }
 }

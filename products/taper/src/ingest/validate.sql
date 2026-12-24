@@ -24,8 +24,14 @@ SELECT 'first courts without an address' AS problem WHERE EXISTS (SELECT DISTINC
 UNION ALL
 SELECT 'parallel primary office assignments' AS problem WHERE EXISTS (SELECT c.area, COUNT(DISTINCT c.authority_id) n
                 FROM competence c
-                WHERE c.kind IN ('auslaenderbehoerde','jobcenter') AND c.level = 'gemeinde'
-                GROUP BY c.kind,c.area HAVING n > 1)
+                WHERE c.kind IN ('auslaenderbehoerde','jobcenter') AND c.level = 'gemeinde' AND c.rank = 0
+                GROUP BY c.kind,c.area HAVING n > 1 AND MIN(CASE WHEN c.kind='jobcenter'
+                    AND c.source='pvog' AND c.derivation LIKE 'pvog_parallel_jobcenter_service%'
+                    THEN 1 ELSE 0 END) = 0)
+UNION ALL
+SELECT 'unverified office service' WHERE EXISTS (
+    SELECT 1 FROM competence WHERE derivation LIKE 'unverified_jobcenter_service%'
+       OR derivation LIKE 'ba_traeger_area_inherited_by_office%')
 UNION ALL
 SELECT 'self-referential authority edges' AS problem WHERE EXISTS (SELECT e.from_authority, e.relation, a.name
                      FROM authority_edge e

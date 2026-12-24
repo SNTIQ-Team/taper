@@ -1,0 +1,512 @@
+{
+  "read_on": "2026-12-23",
+  "leika": "99107029017000",
+  "service": "386090325448",
+  "scope": "Local benefits administration outside state reception. A district service listing and an example municipal service page were checked separately. Neither fixes a branch, a filing channel or an individual entitlement.",
+  "reviews": {
+    "09163": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "645400143955",
+        "name": "Stadt Rosenheim - 502 - Sozialhilfe und Grundsicherung"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/645400143955/leistungen",
+        "sha256": "c6de7ae3499e69b4f3077a24ee97c6070759d19bbf79b069c334b8d72fc8ab9b",
+        "observed_at": "2026-12-23T15:54:26.381632+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=83022&behoerde=05664877386&gemeinde=683634231699",
+        "sha256": "f0973dd26f9fbad7973caef9c18d2cb619c4496928beb88fc85bbfadfc7c4f64",
+        "observed_at": "2026-12-23T16:00:00.672389+00:00"
+      },
+      "listed_authority": "Stadt Rosenheim - 502 - Sozialhilfe und Grundsicherung",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "5482118907462",
+          "service": "unit:5482118907462"
+        }
+      ]
+    },
+    "09172": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "4252458471209",
+        "name": "Landratsamt Berchtesgadener Land - Arbeitsbereich 121 - Hilfe zum Lebensunterhalt, Grundsicherung, Kriegsopferfürsorge, Bestattungskostenhilfe, Unterhalt, Asylbewerber, Hilfe zur Pflege, Bildung und Teilhabe, Versicherungsamt"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/4252458471209/leistungen",
+        "sha256": "beab74e2d802992e54ff65cebfa57ea649ec646c16af78ae53f1fa0eb3e31d54",
+        "observed_at": "2026-12-23T15:54:22.509468+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=83317&behoerde=70552145735&gemeinde=064191206669",
+        "sha256": "e6b67ddfc178648de8f303b1ab8a55750d8690de456e94ff42b1a2e432914805",
+        "observed_at": "2026-12-23T15:59:53.493386+00:00"
+      },
+      "listed_authority": "Landratsamt Berchtesgadener Land - Arbeitsbereich 121 - Hilfe zum Lebensunterhalt, Grundsicherung, Kriegsopferfürsorge, Bestattungskostenhilfe, Unterhalt, Asylbewerber, Hilfe zur Pflege, Bildung und Teilhabe, Versicherungsamt",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "9483999266480",
+          "service": "unit:9483999266480"
+        }
+      ]
+    },
+    "09173": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "2246548667494",
+        "name": "Landratsamt Bad Tölz-Wolfratshausen - Sachgebiet 54 - Asylwesen"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/2246548667494/leistungen",
+        "sha256": "3eef0e4d683deac726080efccc99d49b06281119458f45e295c0e4aa762b6767",
+        "observed_at": "2026-12-23T15:54:18.738850+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=82057&behoerde=63108336598&gemeinde=614635764666",
+        "sha256": "86691e109046636eb51a12d2f9dfb4bf443094b65ca513f50746864d86b96575",
+        "observed_at": "2026-12-23T15:59:41.468196+00:00"
+      },
+      "listed_authority": "Landratsamt Bad Tölz-Wolfratshausen - Sachgebiet 54 - Asylwesen",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "2799641673533",
+          "service": "unit:2799641673533"
+        }
+      ]
+    },
+    "09179": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "962075093776",
+        "name": "Landratsamt Fürstenfeldbruck - Referat 44 - Ausländerwesen"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/962075093776/leistungen",
+        "sha256": "0b1bbaf2f7178095a0518a832b9499b4601a3d14c7f69a077ea419145d7abb43",
+        "observed_at": "2026-12-23T15:54:28.815217+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=82110&behoerde=64442360449&gemeinde=698524649666",
+        "sha256": "28e9bf28e105b5fcae4f1243abef18b6b96e32735f1d75ab42825937e2545e22",
+        "observed_at": "2026-12-23T16:00:16.479131+00:00"
+      },
+      "listed_authority": "Landratsamt Fürstenfeldbruck - Referat 44 - Ausländerwesen",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2322",
+          "service": "L100042.LB.175943"
+        },
+        {
+          "scheme": "bayernportal_oe",
+          "value": "7519219725484",
+          "service": "unit:7519219725484"
+        },
+        {
+          "scheme": "bayernportal_oe",
+          "value": "7535997502484",
+          "service": "unit:7535997502484"
+        },
+        {
+          "scheme": "bayernportal_oe",
+          "value": "7552775279484",
+          "service": "unit:7552775279484"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.lra-ffb.de/gesundheit-soziales-asyl/asyl-und-migration/asylverfahren/finanzielle-leistungen/leistungen-nach-dem-asylbewerberleistungsgesetz/",
+        "sha256": "7889952319dbbbc4773ee7650263949dcbe658fc3d2af876694df0fdc0f84f9a",
+        "observed_at": "2026-12-23T15:53:20.680691+00:00"
+      },
+      "service_contact": {
+        "email": "asyl-leistungen@lra-ffb.de",
+        "source_url": "https://www.lra-ffb.de/gesundheit-soziales-asyl/asyl-und-migration/asylverfahren/finanzielle-leistungen/leistungen-nach-dem-asylbewerberleistungsgesetz/"
+      }
+    },
+    "09271": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "9837093672516",
+        "name": "Landratsamt Deggendorf - Asylbewerberleistungsgesetz"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/14998145400/leistungen?rekursiv=true",
+        "sha256": "4de704c6054a98fd0ac175fd645de3ddaa2d023d5cced5a78033ca008d8830e8",
+        "observed_at": "2026-12-23T15:57:19.029207+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=94447&behoerde=24775621465&gemeinde=160523515691",
+        "sha256": "3c89bb207cda08c3d22bfd06ddc5def7768edb6bf5d99c1c7bedee2d84b01e1c",
+        "observed_at": "2026-12-23T15:59:33.037242+00:00"
+      },
+      "listed_authority": "Landratsamt Deggendorf",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2284",
+          "service": "L100042.LB.26624"
+        },
+        {
+          "scheme": "bayernportal_oe",
+          "value": "2034982459517",
+          "service": "unit:2034982459517"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.landkreis-deggendorf.de/leben-arbeiten/auslaenderwesen/asylbewerberwesen/?asylbewerberleistungsgesetz=&orga=74739",
+        "sha256": "977106df1a710aba95d98f1a2367eff4284552f6bee726eff825f383f0f3527b",
+        "observed_at": "2026-12-23T15:53:22.559854+00:00"
+      },
+      "note": "Das Landratsamt führt auch eine Stelle für den Vollzug des Asylbewerberleistungsgesetzes. Die Aufteilung im Einzelfall ist zu klären.",
+      "also": [
+        "725399583967"
+      ]
+    },
+    "09275": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "114295083825",
+        "name": "Landratsamt Passau - Ausländerrecht"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/114295083825/leistungen",
+        "sha256": "3e9f655a34c894bac7148e42ebb697a8bc4fc4341df9c57e8e68bbad9918d670",
+        "observed_at": "2026-12-23T15:54:16.073557+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=94051&behoerde=99331238451&gemeinde=298190268689",
+        "sha256": "19ae7a8145d0f5990c8b6a0cc0d870716786cf874275a93343f04217a3677e62",
+        "observed_at": "2026-12-23T15:59:31.675357+00:00"
+      },
+      "listed_authority": "Landratsamt Passau - Ausländerrecht",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "2004868715283",
+          "service": "unit:2004868715283"
+        }
+      ]
+    },
+    "09276": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "205955858952",
+        "name": "Landratsamt Regen - Asylbewerber"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/81998026425/leistungen?rekursiv=true",
+        "sha256": "b1d558d452679d6716c2a0936fae81917be53e24e3162184bc2cc2f8751fd028",
+        "observed_at": "2026-12-23T15:57:48.360610+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=93471&behoerde=97108798498&gemeinde=979412505688",
+        "sha256": "ac6d7bf1ed136696dfcf6e9b0b2962f73751ba7b93c378f1ab8670c92fe25694",
+        "observed_at": "2026-12-23T16:00:10.295866+00:00"
+      },
+      "listed_authority": "Landratsamt Regen",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2437",
+          "service": "L100042.LB.26624"
+        },
+        {
+          "scheme": "bayernportal_oe",
+          "value": "897289252950",
+          "service": "unit:897289252950"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.landkreis-regen.de/asylbewerber/",
+        "sha256": "5c9733ddfcbc3140b79496f6bdf25eb77817581d07c6724a6e6b2521c15aea02",
+        "observed_at": "2026-12-23T15:53:23.588284+00:00"
+      },
+      "service_contact": {
+        "email": "asylblg@lra.landkreis-regen.de",
+        "source_url": "https://www.landkreis-regen.de/asylbewerber/"
+      }
+    },
+    "09371": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "1221195911536",
+        "name": "Landratsamt Amberg-Sulzbach - Soziale Angelegenheiten"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/25775964391/leistungen?rekursiv=true",
+        "sha256": "230ec643091bd180b37765eda5b1aa3e5a238d4266194f4bcd7ba7c0a5695b0a",
+        "observed_at": "2026-12-23T15:57:21.416843+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=91249&behoerde=87218695760&gemeinde=040079447683",
+        "sha256": "a2a32b6b86830e270919f6bffa4dd938f2ef268ff5796ce00be15f6314129671",
+        "observed_at": "2026-12-23T15:59:43.525214+00:00"
+      },
+      "listed_authority": "Landratsamt Amberg-Sulzbach",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2231",
+          "service": "L100042.LB.26624"
+        }
+      ],
+      "local_source": {
+        "url": "https://landkreis-as.de/landratsamt/stichwortsuche.php?stichwort=Asylbewerberleistung",
+        "sha256": "717503107976995ecbddd0abcea1674deb15158eec20b8e186620bbacb84d35f",
+        "observed_at": "2026-12-23T15:57:14.002651+00:00"
+      },
+      "service_contact": {
+        "email": "sozialamt@amberg-sulzbach.de",
+        "source_url": "https://landkreis-as.de/landratsamt/stichwortsuche.php?stichwort=Asylbewerberleistung"
+      },
+      "note": "Der Landkreis nennt SG 14 im Dienstgebäude 3 (Zeughaus), Schloßgraben 3, 92224 Amberg."
+    },
+    "09375": {
+      "office": {
+        "scheme": "pvog_oe",
+        "value": "L100042.OE.2441",
+        "name": "Landratsamt Regensburg"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/49109134426/leistungen?rekursiv=true",
+        "sha256": "ed189383822b07692d1f7a784bb64447524c0aeff7530859862ccb52b7f89302",
+        "observed_at": "2026-12-23T15:57:37.754544+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=84069&behoerde=69996710709&gemeinde=607746690670",
+        "sha256": "1fc11c7df054e0d775c6b382198fffbf812f8e3bbe605c3656a562f0fc720968",
+        "observed_at": "2026-12-23T15:59:59.025201+00:00"
+      },
+      "listed_authority": "Landratsamt Regensburg",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "9557210359504",
+          "service": "unit:9557210359504"
+        }
+      ],
+      "note": "Das BayernPortal nennt das Landratsamt. Die für Geldleistungen zuständige Abteilung ist gesondert zu klären."
+    },
+    "09475": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "423736778884",
+        "name": "Landratsamt Hof - Fachbereich 202 Jugend und Familie"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/423736778884/leistungen",
+        "sha256": "85048603595f9e3d6f82466ae22d4b4e1fbb79961c4316fb98bc47dd757ca33d",
+        "observed_at": "2026-12-23T15:57:27.851207+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=95111&behoerde=15997788477&gemeinde=999412365691",
+        "sha256": "7fc481ad3992679e87722d40dbcf192b08ab700b442a8fbde1e53fc2e70e2df5",
+        "observed_at": "2026-12-23T15:59:46.643698+00:00"
+      },
+      "listed_authority": "Landratsamt Hof - Fachbereich 202 Jugend und Familie",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2341",
+          "service": "L100042.LB.175943"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.landkreis-hof.de/buergerservice/ansprechpartner-leistungen-downloads/dienstleistungen-a-z/?dl=57226",
+        "sha256": "00feaa46a52c1ca3d0fac234016e8ae77e71a15ead82287b4783a94deeed53b1",
+        "observed_at": "2026-12-23T15:57:20.388152+00:00"
+      },
+      "service_contact": {
+        "email": "leistungasyl@landkreis-hof.de",
+        "source_url": "https://www.landkreis-hof.de/buergerservice/ansprechpartner-leistungen-downloads/dienstleistungen-a-z/?dl=57226"
+      }
+    },
+    "09479": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "9259027091420",
+        "name": "Landratsamt Wunsiedel i.Fichtelgebirge - FGr 221 - Hilfen in besonderen Lebenslagen, Kostenersatz"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/9259027091420/leistungen",
+        "sha256": "0185126fc5464dd19bafd62ff2f7a57aea6c671ba7bcd41b10b8dc734f586db7",
+        "observed_at": "2026-12-23T15:58:02.654010+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=95100&behoerde=95220039470&gemeinde=982634588691",
+        "sha256": "1cb03eb3afade7dd4c61eaf41c644c91251f44e156f496908dfe982622e0afe5",
+        "observed_at": "2026-12-23T16:00:15.098227+00:00"
+      },
+      "listed_authority": "Landratsamt Wunsiedel i.Fichtelgebirge - FGr 221 - Hilfen in besonderen Lebenslagen, Kostenersatz",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.250781",
+          "service": "L100042.LB.26493"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.landkreis-wunsiedel.de/landratsamt/sozialwesen/leistungen-nach-dem-asylbewerberleistungsgesetz",
+        "sha256": "03c63410821e87099e54948d915f66ce1996be033943fde910f57475149c281d",
+        "observed_at": "2026-12-23T15:57:12.572874+00:00"
+      }
+    },
+    "09573": {
+      "office": {
+        "scheme": "pvog_oe",
+        "value": "L100042.OE.2325",
+        "name": "Landratsamt Fürth"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/02887002407/leistungen?rekursiv=true",
+        "sha256": "2447c7c4cd42b96bbfbb02e108b2cca07ddf27131b879dbf09eb026556db6c94",
+        "observed_at": "2026-12-23T15:57:11.009288+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=90513&behoerde=02664548457&gemeinde=5424994502251",
+        "sha256": "c540e6bb5c6371ec69154c5639bc376cda41a3211da131f933c916c52716275c",
+        "observed_at": "2026-12-23T15:59:30.392252+00:00"
+      },
+      "listed_authority": "Landratsamt Fürth",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "7373558628472",
+          "service": "unit:7373558628472"
+        }
+      ],
+      "note": "Das BayernPortal nennt das Landratsamt. Die für Geldleistungen zuständige Abteilung ist gesondert zu klären."
+    },
+    "09764": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "039627539844",
+        "name": "Stadt Memmingen - 40 Sozialamt"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/74775971389/leistungen?rekursiv=true",
+        "sha256": "1619243e169b387fd84caca5287505efd516edf8a8a6450935140693a2cfd50d",
+        "observed_at": "2026-12-23T15:57:45.493174+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=87700&behoerde=74775971389&gemeinde=650968493679",
+        "sha256": "1d94af7720e2b693de8a5b267d04431ed10066a55b141293485678c92541e41c",
+        "observed_at": "2026-12-23T16:00:02.370173+00:00"
+      },
+      "listed_authority": "Stadt Memmingen",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.2222",
+          "service": "L100042.LB.26624"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.memmingen.de/digitales-amt/anliegen-a-z/dienstleistung/show/asylbewerber-finanzielle-leistungen.html",
+        "sha256": "a615fb1d68e67fdcb0cc3f37626de703d95d1f2ca577cfca18c6bde53d6ce1bc",
+        "observed_at": "2026-12-23T15:57:15.596059+00:00"
+      },
+      "note": "Die Stadt nennt für die persönliche Vorsprache die Abteilung 40 Soziale Leistungen in der Ulmer Straße 2. Die Zuständigkeit hängt von der Zuweisung oder Erlaubnis zum Wohnen im Stadtgebiet ab."
+    },
+    "09773": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "1642489968381",
+        "name": "Landratsamt Dillingen a.d.Donau - Team 223 Asyl und Integration"
+      },
+      "service_directory": {
+        "url": "https://www.bayernportal.de/dokumente/behoerde/1642489968381/leistungen",
+        "sha256": "d4f3e2a82bc09eba36f0f5e2cf4366fcc4fefe460f616ef3e239174f79347d16",
+        "observed_at": "2026-12-23T15:54:17.434283+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?plz=86502&behoerde=97885987625&gemeinde=792079783675",
+        "sha256": "a63e10b17b6184dd4796b0c2bbc17b4c9d0a63b06b42fb2a4832ba8b73014ca2",
+        "observed_at": "2026-12-23T15:59:34.473337+00:00"
+      },
+      "listed_authority": "Landratsamt Dillingen a.d.Donau - Team 223 - Asyl und Integration",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "9092771499492",
+          "service": "unit:9092771499492"
+        }
+      ]
+    },
+    "09574": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "892301537685",
+        "name": "Landratsamt Nürnberger Land - SG 41 - Sozialwesen und besondere soziale Angelegenheiten"
+      },
+      "service_directory": {
+        "url": "https://www.nuernberger-land.de/landratsamt/aufgaben-organisation/organigramm/sg-41-sozialwesen-und-besondere-soziale-angelegenheiten",
+        "sha256": "e71c0f87fb5801e38ff9d5b409d9e5358e329cc239f008ad8f713e5232479963",
+        "observed_at": "2026-12-23T17:11:04.480600+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?behoerde=21441611611&gemeinde=956190562682&plz=91241",
+        "sha256": "c9b5947b83b475545a8105ba2203de20c8f61824fbfce248de048fff3815bb41",
+        "observed_at": "2026-12-23T17:11:05.617324+00:00"
+      },
+      "listed_authority": "Landratsamt Nürnberger Land",
+      "superseded": [
+        {
+          "scheme": "bayernportal_oe",
+          "value": "9696197836531",
+          "service": "unit:9696197836531"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.nuernberger-land.de/serviceleistungen/auslaenderinnen-asyl/leistungen-zum-lebensunterhalt-fuer-asylbewerberinnen",
+        "sha256": "d66c4041b4ded8bfc9465a8fc8d44c177eb355d209e64a5ee7a43d241d8b2c26",
+        "observed_at": "2026-12-23T17:09:44.627287+00:00"
+      },
+      "service_contact": {
+        "email": "asylblg@nuernberger-land.de",
+        "source_url": "https://www.nuernberger-land.de/serviceleistungen/auslaenderinnen-asyl/leistungen-zum-lebensunterhalt-fuer-asylbewerberinnen"
+      },
+      "note": "Das Landratsamt nennt für die Leistungen zum Lebensunterhalt das Sachgebiet 41. Die Zuständigkeit für den Aufenthalt ist davon getrennt."
+    },
+    "09679": {
+      "office": {
+        "scheme": "bayernportal_oe",
+        "value": "6596839444106",
+        "name": "Landratsamt Würzburg - FB 44 - Sozialhilfe und sonstige soziale Leistungen"
+      },
+      "service_directory": {
+        "url": "https://www.landkreis-wuerzburg.de/Auf-einen-Klick/Aktuelles/index.php?FID=1617.191.1&ModID=9&NavID=2680.230&object=tx%7C2680.1",
+        "sha256": "358ecaee8d041c809257992838a5b9585178c6ca1b70da7e4f3e1d09f1bd1096",
+        "observed_at": "2026-12-23T17:11:03.282795+00:00"
+      },
+      "service_example": {
+        "url": "https://www.bayernportal.de/dokumente/leistung/386090325448?behoerde=19997060634&contrast=high&gemeinde=277745500696&plz=97276",
+        "sha256": "382e4f77784d2ccba5898970b334e0b9dbdbf1d4d02f120e33e7e9270c2cd19b",
+        "observed_at": "2026-12-23T17:09:46.797628+00:00"
+      },
+      "listed_authority": "Landratsamt Würzburg - FB 14 - Ausländeramt und Staatsangehörigkeit",
+      "superseded": [
+        {
+          "scheme": "pvog_oe",
+          "value": "L100042.OE.63460",
+          "service": "L100042.LB.26624"
+        }
+      ],
+      "local_source": {
+        "url": "https://www.landkreis-wuerzburg.de/B%C3%BCrger-Politik-Verwaltung/Landratsamt-Fachbereiche/Jugend-und-Soziales/Sozialhilfe-I-Asylbetreuung/Leistungen-f%C3%BCr-Asylbewerber/",
+        "sha256": "d7defe88a59848c85e39474d3e4d8f783e32aedd2b4f9238f8c9bde06284801f",
+        "observed_at": "2026-12-23T17:09:37.933243+00:00"
+      },
+      "service_contact": {
+        "email": "asylbewerberleistungsstelle@lra-wue.bayern.de",
+        "source_url": "https://www.landkreis-wuerzburg.de/B%C3%BCrger-Politik-Verwaltung/Landratsamt-Fachbereiche/Jugend-und-Soziales/Sozialhilfe-I-Asylbetreuung/Leistungen-f%C3%BCr-Asylbewerber/"
+      },
+      "note": "Das BayernPortal nennt FB 14. Der Landkreis selbst weist die Beantragung und die Auszahlung der Leistungen dem FB 44 zu. Die Angabe gilt für den Landkreis, nicht für die Stadt Würzburg."
+    }
+  }
+}

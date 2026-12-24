@@ -44,30 +44,9 @@
   },
   {
     "kind": "jobcenter",
-    "multi": false,
-    "probes": [
-      {
-        "q": "Bürgergeld",
-        "must_match": "bürgergeld|grundsicherung|sgb ii|arbeitsuchende",
-        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
-        "require": "jobcenter|arbeitsförderung|arbeit",
-        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
-      },
-      {
-        "q": "Grundsicherung für Arbeitsuchende",
-        "must_match": "grundsicherung|bürgergeld|sgb ii|arbeitsuchende",
-        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
-        "require": "jobcenter|arbeitsförderung|arbeit",
-        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
-      },
-      {
-        "q": "Arbeitslosengeld II",
-        "must_match": "arbeitslosengeld ii|alg ii|bürgergeld|grundsicherung",
-        "prefer": "jobcenter|arbeitsförderung|grundsicherung für arbeit",
-        "require": "jobcenter|arbeitsförderung|arbeit",
-        "deny": "Bundesagentur für Arbeit \\(BA\\)|Familienkasse|Wohngeld|Ministerium|Sozialamt$"
-      }
-    ]
+    "multi": true,
+    "exact_service": "99107108017000",
+    "probes": []
   },
   {
     "kind": "asylblg_behoerde",

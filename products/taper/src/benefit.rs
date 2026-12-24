@@ -200,6 +200,11 @@ pub fn evaluate(conditions: &Value, facts: &Map<String, Value>) -> (&'static str
                 continue;
             }
             let state = match facts.get(k) {
+                // a postcode in two districts leaves the offices of these two
+                None if k == "bezirk" && facts.get("bezirke").and_then(Value::as_array).is_some_and(|b| !b.contains(expected)) => {
+                    excluded = true;
+                    "not_satisfied"
+                }
                 None => {
                     needs.push(k.clone());
                     "missing"

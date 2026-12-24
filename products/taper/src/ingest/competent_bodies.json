@@ -1,0 +1,726 @@
+{
+ "read_on": "2026-12-23",
+ "about": "The body the law of the Land names for a kind of office, used where neither a register nor the page of the office names one. level: kreis, the Landkreis or the independent city; amt, the Amt, Samtgemeinde, Verbandsgemeinde or Verwaltungsgemeinschaft where the municipality has one, else the municipality; gemeinde, the municipality itself. own: towns that decide themselves although they belong to a Landkreis. areas: only there. moved: municipalities that belong to another one or left their Landkreis on 1 January 2026.",
+ "moved": {
+  "06435014": "06415000",
+  "16071038": "16071056",
+  "16071055": "16071056",
+  "16071042": "16071025",
+  "16077003": "16077043"
+ },
+ "rules": [
+  {
+   "kind": "jugendamt",
+   "land": "14",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 und 2 Landesjugendhilfegesetz (Sachsen)",
+   "url": "https://www.revosax.sachsen.de/vorschrift/1897"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "16",
+   "level": "kreis",
+   "norm": "§ 1 ThürKJHAG",
+   "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH000037DA"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "15",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 und 3 KJHG-LSA",
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST0000414F"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "13",
+   "level": "kreis",
+   "norm": "§ 1 KJHG-Org M-V",
+   "url": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV0000713D"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "12",
+   "level": "kreis",
+   "norm": "§ 124 Abs. 1 und 2 BbgKJG",
+   "url": "https://bravors.brandenburg.de/gesetze/bbgkjg"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "06",
+   "level": "kreis",
+   "norm": "§ 5 HKJGB",
+   "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000050F8",
+   "own": [
+    "06433012",
+    "06434001",
+    "06435014",
+    "06531005",
+    "06532023",
+    "06534014",
+    "06631009"
+   ],
+   "note": "Städte mit eigenem Jugendamt laut Statistischem Landesamt Hessen, Bericht K VI 6 - j/24."
+  },
+  {
+   "kind": "jugendamt",
+   "land": "05",
+   "level": "kreis",
+   "norm": "§ 1a und § 2 Abs. 1 AG-KJHG NRW mit der Verordnung vom 8. November 1991",
+   "url": "https://recht.nrw.de/system/files/BH/4308-20708.htm",
+   "own": [
+    "05154008",
+    "05154012",
+    "05154016",
+    "05154032",
+    "05154036",
+    "05158004",
+    "05158008",
+    "05158012",
+    "05158016",
+    "05158020",
+    "05158024",
+    "05158026",
+    "05158028",
+    "05158032",
+    "05158036",
+    "05162004",
+    "05162008",
+    "05162016",
+    "05162022",
+    "05162024",
+    "05166012",
+    "05166032",
+    "05166036",
+    "05170008",
+    "05170020",
+    "05170024",
+    "05170032",
+    "05170044",
+    "05170048",
+    "05334004",
+    "05334012",
+    "05334016",
+    "05334032",
+    "05334036",
+    "05358008",
+    "05362004",
+    "05362008",
+    "05362012",
+    "05362016",
+    "05362020",
+    "05362024",
+    "05362028",
+    "05362032",
+    "05362036",
+    "05362040",
+    "05370004",
+    "05370012",
+    "05370016",
+    "05370020",
+    "05374012",
+    "05374036",
+    "05374048",
+    "05374052",
+    "05378004",
+    "05378016",
+    "05378024",
+    "05378028",
+    "05378032",
+    "05382008",
+    "05382012",
+    "05382020",
+    "05382024",
+    "05382028",
+    "05382032",
+    "05382044",
+    "05382048",
+    "05382056",
+    "05382060",
+    "05382068",
+    "05554004",
+    "05554008",
+    "05554012",
+    "05554020",
+    "05558012",
+    "05558016",
+    "05562004",
+    "05562008",
+    "05562012",
+    "05562014",
+    "05562016",
+    "05562020",
+    "05562024",
+    "05562028",
+    "05562032",
+    "05562036",
+    "05566008",
+    "05566012",
+    "05566028",
+    "05566076",
+    "05570004",
+    "05570008",
+    "05570028",
+    "05754008",
+    "05754028",
+    "05754044",
+    "05758004",
+    "05758012",
+    "05758024",
+    "05766008",
+    "05766020",
+    "05766040",
+    "05766044",
+    "05770004",
+    "05770024",
+    "05770032",
+    "05774032",
+    "05954008",
+    "05954012",
+    "05954016",
+    "05954020",
+    "05954024",
+    "05954028",
+    "05954032",
+    "05954036",
+    "05958004",
+    "05958040",
+    "05958044",
+    "05962004",
+    "05962016",
+    "05962024",
+    "05962032",
+    "05962040",
+    "05962052",
+    "05962060",
+    "05970040",
+    "05974028",
+    "05974040",
+    "05974044",
+    "05978004",
+    "05978020",
+    "05978024",
+    "05978028",
+    "05978032",
+    "05978036",
+    "05978040"
+   ],
+   "served_by": {
+    "05954004": "05954008"
+   }
+  },
+  {
+   "kind": "jugendamt",
+   "land": "01",
+   "level": "kreis",
+   "norm": "§ 69 Abs. 1 SGB VIII mit dem Jugendförderungsgesetz SH",
+   "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LJA/Ansprechpartner/_functions/_JugendaemterSH",
+   "own": [
+    "01060063"
+   ],
+   "note": "Laut Landesjugendamt hat jeder Kreis, jede kreisfreie Stadt und die Stadt Norderstedt ein Jugendamt."
+  },
+  {
+   "kind": "jugendamt",
+   "land": "03",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 und 2 Nds. AG SGB VIII",
+   "url": "https://soziales.niedersachsen.de/download/189682",
+   "own": [
+    "03159016",
+    "03241001",
+    "03241003",
+    "03241009",
+    "03241010",
+    "03241011",
+    "03355022",
+    "03359010",
+    "03454032"
+   ],
+   "note": "Städte mit eigenem Jugendamt laut Liste der Jugendamtsbezirke des Landesjugendamts."
+  },
+  {
+   "kind": "jugendamt",
+   "land": "08",
+   "level": "kreis",
+   "norm": "§ 7 Abs. 1 und § 11 LKJHG BW",
+   "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007D6F",
+   "own": [
+    "08335043"
+   ]
+  },
+  {
+   "kind": "jugendamt",
+   "land": "09",
+   "level": "kreis",
+   "norm": "Art. 15 AGSG Bayern",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayAGSG-15"
+  },
+  {
+   "kind": "jugendamt",
+   "land": "10",
+   "level": "kreis",
+   "norm": "§ 69 Abs. 1 SGB VIII mit dem Ersten Ausführungsgesetz vom 9. Juli 1993 (Saarland)",
+   "url": "https://www.regionalverband-saarbruecken.de/fileadmin/RVSBR/Verwaltung_Politik/Downloads/Regionalverbandsrecht/Jugend_und_Familie/Satzung_Jugendamt.pdf"
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "05",
+   "level": "gemeinde",
+   "norm": "§ 1 Abs. 1 AG AsylbLG NRW",
+   "url": "https://recht.nrw.de/lrgv/gesetz/31122024-gesetz-zur-ausfuehrung-des-asylbewerberleistungsgesetzes-ag-asylblg/",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "01",
+   "level": "kreis",
+   "norm": "§ 7 Abs. 1 und 2 Landesaufnahmegesetz SH",
+   "url": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?d=jlr-NNLSH00002B33",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig. Der Kreis kann Gemeinden und Ämter mit der Durchführung betrauen."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "03",
+   "level": "kreis",
+   "norm": "§ 2 Abs. 1 und 3 Niedersächsisches Aufnahmegesetz",
+   "url": "https://www.niedersachsen.de/download/66027/Nds._GVBl._Nr._8_2004_vom_25.03.2004_S._99-102.pdf#page=2",
+   "own": [
+    "03159016",
+    "03241001"
+   ],
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig. Der Landkreis kann Gemeinden und Samtgemeinden heranziehen."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "06",
+   "level": "kreis",
+   "norm": "§ 1 AsylbLG-DVO Hessen",
+   "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE0000548B",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "07",
+   "level": "kreis",
+   "norm": "§ 2 Abs. 1 Nr. 2 und Abs. 2 Landesaufnahmegesetz RP",
+   "url": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00005B1F",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig. Der Landkreis kann Städte und Verbandsgemeinden mit der Durchführung betrauen."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "08",
+   "level": "kreis",
+   "norm": "§ 2 Abs. 2 Nr. 3 und Abs. 4 FlüAG BW, § 15 Abs. 1 LVG",
+   "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007EB1",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "09",
+   "level": "kreis",
+   "norm": "§ 12 Abs. 2 DVAsyl",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayDVAsyl-12",
+   "note": "Bei den Grundleistungen gewährt der örtliche Träger die Geldleistungen. Sachleistungen in Aufnahmeeinrichtungen und Gemeinschaftsunterkünften gewährt in der Regel die Regierung (§ 14 DVAsyl)."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "10",
+   "level": "kreis",
+   "norm": "§ 1 AGAsylbLG Saarland",
+   "url": "https://recht.saarland.de/perma?d=jlr-NNLSL0000A32D",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig. Der Landkreis kann die Aufgabe durch Satzung auf Gemeinden übertragen."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "12",
+   "level": "kreis",
+   "norm": "§ 3 Abs. 1 LAufnG Brandenburg",
+   "url": "https://bravors.brandenburg.de/gesetze/laufng#3",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "13",
+   "level": "kreis",
+   "norm": "§ 1 Satz 1 AG AsylbLG M-V",
+   "url": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV00007AF6",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "14",
+   "level": "kreis",
+   "norm": "§ 2 Abs. 1 Nr. 3 und Abs. 2 SächsFlüAG",
+   "url": "https://www.revosax.sachsen.de/vorschrift/9524",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "15",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 Nr. 7 AllgZustVO-Kom",
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST00004667",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig. Der Landkreis kann Gemeinden heranziehen."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "16",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 ThürDVOAsylbLG",
+   "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH00003EEF",
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "asylblg_behoerde",
+   "land": "04",
+   "level": "office",
+   "areas": [
+    "04011"
+   ],
+   "norm": "§ 1 Abs. 1 Nr. 2 der Bremer Verordnung vom 19. März 1993 über die Durchführung des AsylbLG",
+   "url": "https://www.service.bremen.de/senatorin-fuer-arbeit-soziales-jugend-und-integration/amt-fuer-soziale-dienste/amt-fuer-soziale-dienste-fachdienst-fluechtlinge-integration-familien/amt-fuer-soziale-dienste-fachdienst-fluechtlinge-integration-familien-wirtschaftliche-hilfen-referat-31-173279",
+   "office": {
+    "level": "office",
+    "ars": "04011",
+    "name": "Amt für Soziale Dienste Bremen - Fachdienst Flüchtlinge, Integration & Familien - Wirtschaftliche Hilfen",
+    "street": "Utbremer Straße 90",
+    "plz": "28217",
+    "city": "Bremen",
+    "email": "wihi.fluechtlinge@afsd.bremen.de"
+   },
+   "note": "Für Bewohner einer Aufnahmeeinrichtung des Landes ist das Land zuständig."
+  },
+  {
+   "kind": "standesamt",
+   "land": "01",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 PStGDV SH",
+   "url": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?d=jlr-NNLSH00002ADE",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "01",
+   "level": "amt",
+   "norm": "§ 1 LMG SH",
+   "url": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?d=jlr-NNLSH00002B8D"
+  },
+  {
+   "kind": "standesamt",
+   "land": "03",
+   "level": "amt",
+   "norm": "§ 1 Nds. AVO PStG, § 98 Abs. 1 NKomVG",
+   "url": "https://www.niedersachsen.de/download/66205/Nds._GVBl._Nr._27_2008_vom_22.12.2008_S._408-413.pdf",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "03",
+   "level": "amt",
+   "norm": "§ 1 Nds. AG BMG, § 98 Abs. 1 NKomVG",
+   "url": "https://www.niedersachsen.de/download/100432/Nds._GVBl._Nr._14_2015_vom_25.09.2015_S._185-194.pdf"
+  },
+  {
+   "kind": "standesamt",
+   "land": "05",
+   "level": "gemeinde",
+   "norm": "§ 1 Abs. 1 PStVO NRW",
+   "url": "https://recht.nrw.de/lrgv/rechtsverordnung/21112018-verordnung-zur-durchfuehrung-des-personenstandsgesetzes/",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "05",
+   "level": "gemeinde",
+   "norm": "§ 1 MG NRW",
+   "url": "https://recht.nrw.de/lrgv/gesetz/01052022-bekanntmachung-der-neufassung-des-meldegesetzes-fuer-das-land-nordrhein/"
+  },
+  {
+   "kind": "standesamt",
+   "land": "06",
+   "level": "gemeinde",
+   "norm": "§ 1 Abs. 1 HAG PStG",
+   "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000055A8",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "06",
+   "level": "gemeinde",
+   "norm": "§ 1 Abs. 1 BMGAG Hessen",
+   "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE000053C8"
+  },
+  {
+   "kind": "standesamt",
+   "land": "07",
+   "level": "amt",
+   "norm": "§ 1 der Landesverordnung zur Durchführung des Personenstandsgesetzes (RP)",
+   "url": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00005A73",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "07",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 AGBMG RP",
+   "url": "https://www.landesrecht.rlp.de/perma?d=jlr-NNLRP00005EF3"
+  },
+  {
+   "kind": "standesamt",
+   "land": "08",
+   "level": "gemeinde",
+   "norm": "§ 1 und § 2 Abs. 1 AGPStG BW",
+   "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007D2F",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "08",
+   "level": "gemeinde",
+   "norm": "§ 1 Abs. 2 BW AGBMG",
+   "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00007E7E"
+  },
+  {
+   "kind": "standesamt",
+   "land": "09",
+   "level": "amt",
+   "norm": "Art. 1 AGPStG Bayern, Art. 4 Abs. 1 VGemO",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayAGPStG",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "09",
+   "level": "amt",
+   "norm": "Art. 1 Abs. 1 BayAGBMG, Art. 4 Abs. 1 VGemO",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayAGBMG"
+  },
+  {
+   "kind": "standesamt",
+   "land": "12",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 AG-PStG Bbg",
+   "url": "https://bravors.brandenburg.de/gesetze/ag_pstg_bbg",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "12",
+   "level": "amt",
+   "norm": "§ 1 BbgMeldeG",
+   "url": "https://bravors.brandenburg.de/gesetze/bbgmeldeg"
+  },
+  {
+   "kind": "standesamt",
+   "land": "13",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 und 2 LPStAG M-V",
+   "url": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV000070E4",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "13",
+   "level": "amt",
+   "norm": "§ 1 LMG M-V",
+   "url": "https://www.landesrecht-mv.de/perma?d=jlr-NNLMV00007B34"
+  },
+  {
+   "kind": "standesamt",
+   "land": "14",
+   "level": "amt",
+   "norm": "§ 1 und § 2 des Sächsischen Ausführungsgesetzes zum Personenstandsgesetz, § 7 und § 36 SächsKomZG",
+   "url": "https://www.revosax.sachsen.de/vorschrift/10567",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "14",
+   "level": "amt",
+   "norm": "§ 1 Abs. 3 und § 4 Abs. 1 SächsAGBMG, § 7 Abs. 1 Nr. 1 und § 36 Abs. 3 SächsKomZG",
+   "url": "https://www.revosax.sachsen.de/vorschrift/14049"
+  },
+  {
+   "kind": "standesamt",
+   "land": "15",
+   "level": "amt",
+   "norm": "§ 1 PStG-AG LSA, § 90 KVG LSA",
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST000045B1",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "15",
+   "level": "amt",
+   "norm": "§ 1 BMG-AG LSA, § 90 KVG LSA",
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST0000467B"
+  },
+  {
+   "kind": "standesamt",
+   "land": "16",
+   "level": "amt",
+   "norm": "§ 1 ThürAGPStG, § 47 Abs. 1 und § 51 ThürKO",
+   "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH00003FDE",
+   "note": "Mehrere Gemeinden können ein gemeinsames Standesamt haben."
+  },
+  {
+   "kind": "buergeramt",
+   "land": "16",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 ThürAGBMG, § 47 Abs. 1 und § 51 ThürKO",
+   "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH00003F6D"
+  },
+  {
+   "kind": "buergeramt",
+   "land": "10",
+   "level": "gemeinde",
+   "norm": "§ 1 des Saarländischen Gesetzes zur Ausführung des Bundesmeldegesetzes",
+   "url": "https://recht.saarland.de/perma?d=jlr-NNLSL00009E7B"
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "amt",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.schwafoerden.de/portal/seiten/wohngeld-900000085-21920.html",
+   "areas": [
+    "03251"
+   ],
+   "note": "Der Landkreis hat die Gemeinde oder Samtgemeinde zur Durchführung herangezogen."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "amt",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.schwarmstedt.de/joomla/index.php/politik-rathaus/rathaus/sozialamt/wohngeld",
+   "areas": [
+    "03358"
+   ],
+   "note": "Der Landkreis hat die Gemeinde oder Samtgemeinde zur Durchführung herangezogen."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "amt",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.artland.de/buergerservice/dienstleistungen/wohngeld-900000240-0.html",
+   "areas": [
+    "03459"
+   ],
+   "note": "Der Landkreis hat die Gemeinde oder Samtgemeinde zur Durchführung herangezogen."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "gemeinde",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.lastrup.de/portal/seiten/wo-erledige-ich-was--900000058-31120.html",
+   "areas": [
+    "03453"
+   ],
+   "note": "In diesem Landkreis entscheiden die Gemeinden selbst über Wohngeld."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "gemeinde",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.berne.de/verwaltung/mitarbeiter/id/19507/frau-kock.html",
+   "areas": [
+    "03461"
+   ],
+   "note": "In diesem Landkreis entscheiden die Gemeinden selbst über Wohngeld."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "03",
+   "level": "kreis",
+   "norm": "§ 7 Abs. 1 ZustVO-GuS (Niedersachsen)",
+   "url": "https://www.landkreishildesheim.de/Leistungen/Soziales-Teilhabe/Wohngeld/",
+   "areas": [
+    "03153",
+    "03157",
+    "03254",
+    "03359",
+    "03454"
+   ],
+   "note": "Der Landkreis kann Gemeinden und Samtgemeinden durch Vertrag heranziehen."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "12",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 der Wohngeld-Durchführungsverordnung (Brandenburg)",
+   "url": "https://www.teltow-flaeming.de/was-erledige-ich-wo/dienstleistungen/details/wohngeld",
+   "areas": [
+    "12072"
+   ],
+   "own": [
+    "12072232",
+    "12072240"
+   ],
+   "note": "Laut Landkreis entscheiden nur Luckenwalde und Ludwigsfelde selbst."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "08",
+   "level": "kreis",
+   "norm": "§ 1 WoGGAG BW, § 15 Abs. 1 und § 19 LVG",
+   "url": "https://www.landesrecht-bw.de/perma?d=jlr-NNLBW00008D67",
+   "own": [
+    "08115045",
+    "08119079",
+    "08127076",
+    "08335043",
+    "08416041"
+   ],
+   "note": "Große Kreisstädte entscheiden für ihr Gebiet selbst, soweit sie die Aufgabe nicht dem Landkreis übertragen haben."
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "06",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 WoGZustV Hessen",
+   "url": "https://www.rv.hessenrecht.hessen.de/perma?d=jlr-NNLHE0000515E",
+   "own": [
+    "06435014"
+   ]
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "13",
+   "level": "amt",
+   "norm": "Art. 10 Abs. 1 Satz 2 und Abs. 2 des Gesetzes über die Funktionalreform (M-V)",
+   "url": "https://www.landesrecht-mv.de/"
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "01",
+   "level": "amt",
+   "norm": "§ 1 Abs. 1 WoGGDG SH",
+   "url": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?d=jlr-NNLSH00002C08"
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "05",
+   "level": "gemeinde",
+   "norm": "§ 3 der Verordnung über Zuständigkeiten auf dem Gebiet der sozialen Wohnraumförderung und anderer Maßnahmen des Wohnungswesens (NRW)",
+   "url": "https://recht.nrw.de/lrgv/rechtsverordnung/06122014-verordnung-ueber-zustaendigkeiten-auf-dem-gebiet-der-sozialen/"
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "15",
+   "level": "kreis",
+   "norm": "§ 3 Abs. 3 AllgZustVO-Kom",
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?d=jlr-NNLST00004667"
+  },
+  {
+   "kind": "wohngeldstelle",
+   "land": "16",
+   "level": "kreis",
+   "norm": "§ 1 Abs. 1 ThürWoGZVO",
+   "url": "https://landesrecht.thueringen.de/perma?d=jlr-NNLTH00003878"
+  }
+ ]
+}
