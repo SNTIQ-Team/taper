@@ -77,6 +77,29 @@ fn desk(db: &Connection, rule: &Value, ags: &str, ars: &str, kind: &str) -> Resu
         return Ok(None);
     };
     let mut row = one.clone();
+    // A union's counter may accept forms from several municipalities.
+    // The local review is required for the service; the Bürgeramt link
+    // verifies the existing office and its territorial scope independently.
+    if let Some(union) = rule.get("filing_union") {
+        let covered = kind == WOHN
+            && ars.starts_with(union.as_str().context("missing union key")?)
+            && row["body"] == *union
+            && db
+                .prepare_cached(
+                    "SELECT 1 FROM competence c JOIN authority a ON c.authority_id=a.id
+                  WHERE a.id=? AND c.area=? AND c.level='gemeinde' AND c.rank=0
+                    AND c.kind='buergeramt' AND c.source='pvog' AND c.conditions IS NULL
+                    AND a.phone=? AND a.source='pvog'",
+                )?
+                .exists(params![
+                    row["authority_id"].as_i64(),
+                    ags,
+                    s(&rule["contact"], "phone")
+                ])?;
+        if !covered {
+            return Ok(None);
+        }
+    }
     if let Some(operator) = rule.get("published_body") {
         // A registered subunit can be absent from every service list. It
         // has no inferred body yet. Bind only the explicitly named district.
@@ -107,6 +130,46 @@ fn desk(db: &Connection, rule: &Value, ags: &str, ars: &str, kind: &str) -> Resu
         }
     }
     Ok(matches_card(&row, rule, ars).then_some(row))
+}
+
+// A fresh PVOG service result can list a desk retired as unused earlier
+// in this very build. Never revive a historical or explicitly withdrawn
+// office. The current published detail must match the archived identity,
+// contacts and district. Resolve by external identifier, never by row ID.
+fn relisted_preview(
+    db: &Connection,
+    rule: &Value,
+    ags: &str,
+    ars: &str,
+    stamp: &str,
+    withdrawn: &BTreeSet<String>,
+) -> Result<Option<Value>> {
+    let oe = key_text(rule);
+    let district = &rule["published_body"];
+    if withdrawn.contains(oe) || !ags.starts_with(s(district, "key")) {
+        return Ok(None);
+    }
+    let row = db.prepare_cached(
+        "SELECT a.id,'gemeinde',?1,'override',?2,NULL,
+                a.name,a.street,a.plz,a.city,b.key,json_array(json_array(e.scheme,e.value))
+           FROM authority_external_id e JOIN authority a ON a.id=e.authority_id
+           JOIN administration b ON b.key=?3 AND b.name=?4
+            AND a.street=b.street AND a.plz=b.plz AND a.city=b.city
+          WHERE e.scheme='pvog_oe' AND e.value=?5 AND a.valid_to=?6
+            AND a.source='pvog' AND a.source_url='pvog:organisationunit:'||e.value
+            AND a.kind='asylblg_behoerde' AND a.phone=?7 AND a.fax=?8 AND a.email=?9
+            AND (SELECT count(*) FROM authority_external_id
+                 WHERE scheme=e.scheme AND value=e.value)=1
+            AND (SELECT count(*) FROM authority_external_id WHERE authority_id=a.id)=1
+            AND NOT EXISTS (SELECT 1 FROM competence WHERE authority_id=a.id)
+            AND NOT EXISTS (SELECT 1 FROM authority_body WHERE authority_id=a.id)
+            AND NOT EXISTS (SELECT 1 FROM office_contact_source WHERE authority_id=a.id)
+            AND NOT EXISTS (SELECT 1 FROM authority_edge WHERE from_authority=a.id OR to_authority=a.id)
+            AND NOT EXISTS (SELECT 1 FROM court_chain WHERE authority_id=a.id)
+            AND NOT EXISTS (SELECT 1 FROM court_authority WHERE authority_id=a.id)"
+    )?.query_row(params![ags, s(rule,"ref"), s(district,"key"), s(district,"name"), oe, stamp,
+                           s(rule,"phone"), s(rule,"fax"), s(rule,"email")], office_row).optional()?;
+    Ok(row.filter(|r| matches_card(r, rule, ars)))
 }
 
 fn key_text(rule: &Value) -> &str {
@@ -349,6 +412,83 @@ fn plan(
     ))
 }
 
+// Joining a third office to a shared result requires three independent
+// observations: the exact service for this ARS, the office list for that
+// service and the named department's published contact details.
+fn validate_relisting(review: &Value, rule: &Value) -> Result<()> {
+    let listing = &rule["relisted_pvog"];
+    let key = key_text(rule);
+    let lb = s(listing, "lb");
+    let areas = review["areas"].as_object().context("missing areas")?;
+    let offices = review["offices"].as_array().context("missing offices")?;
+    ensure!(
+        areas.len() == 1
+            && review["service"] == ASYL[0]
+            && review["classification"] == "shared"
+            && rule["role"] == "service"
+            && rule["published_body"].is_object()
+            && rule["external"][0] == "pvog_oe"
+            && rule["additional_source"].is_number()
+            && rule["contact"]["source"] == rule["additional_source"]
+            && rule["contact"]["additional_sources"]
+                == json!([listing["listing"], listing["service_source"]])
+            && rule["email"] == rule["contact"]["email"]
+            && rule["phone"] == rule["contact"]["phone"]
+            && s(rule, "email").contains('@')
+            && !s(rule, "phone").is_empty()
+            && !s(rule, "fax").is_empty()
+            && ["street", "plz", "city"]
+                .iter()
+                .all(|k| !s(rule, k).is_empty()
+                    && rule[*k] == rule["contact"]["visiting_address"][*k])
+            && offices
+                .iter()
+                .filter(|o| o.get("additional_source").is_some())
+                .count()
+                == 1
+            && offices.iter().any(|o| o["role"] == "parent"
+                && o["source"] == "pvog"
+                && o["body"] == rule["body"]
+                && o["name"] == rule["published_body"]["name"]
+                && o["ref"] == format!("{lb}@{{ars}}"))
+    );
+    let ars = areas
+        .values()
+        .next()
+        .and_then(Value::as_str)
+        .context("missing listing ARS")?;
+    let (registry, id) = key.split_once(".OE.").context("missing OE")?;
+    let numeric = |v: &str| !v.is_empty() && v.bytes().all(|c| c.is_ascii_digit());
+    ensure!(
+        registry.strip_prefix('L').is_some_and(numeric)
+            && numeric(id)
+            && lb
+                .strip_prefix(&format!("{registry}.LB."))
+                .is_some_and(numeric)
+    );
+    let api = "https://pvog.fitko.net/suchdienst/api";
+    for (index, url) in [
+        (
+            &rule["additional_source"],
+            format!("{api}/v5/organisationunits/detail?q={key}"),
+        ),
+        (
+            &listing["listing"],
+            format!("{api}/v2/organisationunits/titles?ars={ars}&lbId={lb}"),
+        ),
+        (
+            &listing["service_source"],
+            format!(
+                "{api}/v3/servicedescriptions/leikaid?leikaIds=99107029017000&ars={ars}&withOrgIds=true&size=50&page=0"
+            ),
+        ),
+    ] {
+        let i = index.as_u64().context("missing PVOG evidence")? as usize;
+        ensure!(review["sources"][i]["url"] == url);
+    }
+    Ok(())
+}
+
 fn validate(review: &Value) -> Result<()> {
     let evidence = review["sources"].as_array().context("missing sources")?;
     ensure!(!evidence.is_empty() && evidence[0]["sha256"].is_string());
@@ -424,7 +564,7 @@ fn validate(review: &Value) -> Result<()> {
     ensure!(
         offices
             .iter()
-            .filter(|o| o.get("published_office").is_some())
+            .filter(|o| o.get("published_office").is_some() || o.get("relisted_pvog").is_some())
             .count()
             <= 1
     );
@@ -477,14 +617,42 @@ fn validate(review: &Value) -> Result<()> {
                     && s(o, "parent_oe").bytes().all(|b| b.is_ascii_digit())
             );
         }
+        if o.get("filing_union").is_some() {
+            let union = s(o, "filing_union");
+            ensure!(
+                housing
+                    && class == "branches"
+                    && role == "filing"
+                    && union.len() == 9
+                    && union.bytes().all(|c| c.is_ascii_digit())
+                    && o["body"] == union
+                    && o["external"][0] == "pvog_oe"
+                    && o["additional_source"].is_number()
+                    && o["contact"]["source"] == o["additional_source"]
+                    && !s(&o["contact"], "phone").is_empty()
+                    && o["contact"]["additional_sources"]
+                        .as_array()
+                        .is_some_and(|v| v.len() >= 2)
+                    && ["street", "city", "plz"]
+                        .iter()
+                        .all(|k| !s(o, k).is_empty()
+                            && o["contact"]["visiting_address"][*k] == o[*k])
+                    && review["areas"].as_object().is_some_and(|t| !t.is_empty()
+                        && t.values()
+                            .all(|v| v.as_str().is_some_and(|ars| ars.starts_with(union))))
+            );
+        }
+        if o.get("relisted_pvog").is_some() {
+            validate_relisting(review, o)?;
+        }
         if let Some(op) = o.get("published_body") {
             let key = s(op, "key");
             ensure!(
                 o["additional_source"].is_number()
-                    && o["external"][0] == "bayernportal_oe"
+                    && ((o["external"][0] == "bayernportal_oe" && key.starts_with("09"))
+                        || o["relisted_pvog"].is_object())
                     && o["body"] == key
                     && key.len() == 5
-                    && key.starts_with("09")
                     && !s(op, "name").is_empty()
                     && s(o, "name").starts_with(&format!("{} - ", s(op, "name")))
                     && review["areas"]
@@ -495,7 +663,7 @@ fn validate(review: &Value) -> Result<()> {
         if let Some(index) = o.get("additional_source") {
             let i = index.as_u64().context("missing desk source")? as usize;
             ensure!(evidence.get(i).is_some_and(|e| e["sha256"].is_string()));
-            if o["published_body"].is_object() {
+            if o["published_body"].is_object() && o["external"][0] == "bayernportal_oe" {
                 ensure!(
                     evidence[i]["url"]
                         == format!(
@@ -513,6 +681,7 @@ fn validate(review: &Value) -> Result<()> {
                         || (o["external"][0] == "pvog_oe" && o["external"][1].is_string()))
                     && s(o, "ref").starts_with("service-review:")
                     && (o["published_body"].is_object()
+                        || o["filing_union"].is_string()
                         || review["areas"].as_object().is_some_and(|t| t.len() == 1))
             );
         }
@@ -537,7 +706,12 @@ fn validate(review: &Value) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn apply(db: &Connection, snapshots: &Value, stamp: &str) -> Result<()> {
+pub(super) fn apply(
+    db: &Connection,
+    snapshots: &Value,
+    withdrawn: &BTreeSet<String>,
+    stamp: &str,
+) -> Result<()> {
     let data: Value = serde_json::from_str(DATA)?;
     if stamp.get(..10).unwrap_or_default() < s(&data, "reviewed_on")
         || data["snapshots"]
@@ -555,7 +729,7 @@ pub(super) fn apply(db: &Connection, snapshots: &Value, stamp: &str) -> Result<(
         } else {
             &ASYL[..]
         };
-        for (ags, ars) in review["areas"].as_object().context("missing areas")? {
+        'place: for (ags, ars) in review["areas"].as_object().context("missing areas")? {
             let ars = ars.as_str().context("missing ARS")?;
             ensure!(
                 ags.len() == 8
@@ -584,12 +758,31 @@ pub(super) fn apply(db: &Connection, snapshots: &Value, stamp: &str) -> Result<(
             if let Some(rule) = desks.iter().find(|r| r["published_office"].is_object()) {
                 ensure!(rule["ref"] == format!("service-review:{group}:{ags}"));
                 published = published_preview(db, rule, ags)?;
+            } else if let Some(rule) = desks.iter().find(|r| r["relisted_pvog"].is_object()) {
+                ensure!(rule["ref"] == format!("service-review:{group}:{}", key_text(rule)));
+                let Some(row) = relisted_preview(db, rule, ags, ars, stamp, withdrawn)? else {
+                    continue;
+                };
+                // Restore only if all three service rosters still agree.
+                for &kind in kinds {
+                    let mut rows = current(db, kind, ags)?;
+                    rows.push(row.clone());
+                    let Some((_, p)) = plan(&data, review, ags, ars, kind, &rows) else {
+                        continue 'place;
+                    };
+                    if !parents_match(db, &p)? {
+                        continue 'place;
+                    }
+                }
+                published = Some(row);
             }
             'service: for &kind in kinds {
                 let mut rows = current(db, kind, ags)?;
                 let mut extra = vec![];
                 for rule in &desks {
-                    let candidate = if rule["published_office"].is_object() {
+                    let candidate = if rule["published_office"].is_object()
+                        || rule["relisted_pvog"].is_object()
+                    {
                         published.clone()
                     } else {
                         desk(db, rule, ags, ars, kind)?
@@ -607,6 +800,17 @@ pub(super) fn apply(db: &Connection, snapshots: &Value, stamp: &str) -> Result<(
                         continue;
                     }
                     for (id, rule, src) in extra {
+                        if !inserted && rule["relisted_pvog"].is_object() {
+                            ensure!(
+                                db.execute(
+                                    "UPDATE authority SET valid_to=NULL WHERE id=? AND valid_to=?",
+                                    params![id, stamp]
+                                )? == 1,
+                                "PVOG office changed during build"
+                            );
+                            super::local_reviews::record_contact(db, id, rule, src)?;
+                            inserted = true;
+                        }
                         if let Some(operator) = rule.get("published_body")
                             && !db
                                 .prepare_cached(
@@ -771,6 +975,114 @@ mod tests {
         conditional["offices"][1]["conditions"] = json!("district");
         missing[0]["conditions"] = json!("district");
         assert_eq!(attempt(&conditional, &missing), None);
+    }
+
+    #[test]
+    fn relisting_requires_an_exact_service_location_and_department() {
+        let data: Value = serde_json::from_str(DATA).unwrap();
+        let review = &data["reviews"]["A025"];
+        for (path, value) in [
+            ("listing", json!(5)),
+            ("service_source", json!(2)),
+            ("lb", json!("L100012.LB.123")),
+        ] {
+            let mut changed = review.clone();
+            changed["offices"][2]["relisted_pvog"][path] = value;
+            assert!(validate(&changed).is_err());
+        }
+        let mut wrong_place = review.clone();
+        wrong_place["areas"]["01051034"] = json!("010515166035");
+        assert!(validate(&wrong_place).is_err());
+        let mut wrong_desk = review.clone();
+        wrong_desk["offices"][2]["external"][1] = json!("L100012.OE.9087415");
+        assert!(validate(&wrong_desk).is_err());
+    }
+
+    #[test]
+    fn relisting_preserves_identity_and_refuses_withdrawal_or_drift() -> Result<()> {
+        let data: Value = serde_json::from_str(DATA)?;
+        let rule = &data["reviews"]["A025"]["offices"][2];
+        let key = key_text(rule);
+        let db = Connection::open_in_memory()?;
+        db.execute_batch(include_str!("schema.sql"))?;
+        let stamp = "2026-12-24T00:01:00Z";
+        db.execute("INSERT INTO administration(key,name,street,plz,city,observed_on)
+            VALUES('01051','Kreis Dithmarschen','Stettiner Straße 30','25746','Heide','2026-12-23')",[])?;
+        db.execute(
+            "INSERT INTO authority(id,kind,name,name_norm,street,plz,city,phone,fax,email,
+                    source,source_url,fetched_at,valid_to)
+            VALUES(42,'asylblg_behoerde',?,'example','Stettiner Straße 30','25746','Heide',?,?,?,
+                'pvog','pvog:organisationunit:'||?,'2026-06-10',?)",
+            params![
+                s(rule, "name"),
+                s(rule, "phone"),
+                s(rule, "fax"),
+                s(rule, "email"),
+                key,
+                stamp
+            ],
+        )?;
+        db.execute(
+            "INSERT INTO authority_external_id VALUES(42,'pvog_oe',?)",
+            [key],
+        )?;
+        let candidate = |stamp: &str, withdrawn: &BTreeSet<String>| {
+            relisted_preview(&db, rule, "01051034", "010515166034", stamp, withdrawn)
+        };
+        let no_withdrawal = BTreeSet::new();
+        assert_eq!(
+            candidate(stamp, &no_withdrawal)?.unwrap()["authority_id"],
+            42
+        );
+        assert!(candidate(stamp, &BTreeSet::from([key.to_string()]))?.is_none());
+        assert!(candidate("later", &no_withdrawal)?.is_none());
+        for sql in [
+            "UPDATE authority SET valid_to=NULL",
+            "UPDATE authority SET street='different'",
+            "UPDATE authority SET email='other@example.invalid'",
+            "UPDATE authority SET source_url='old'",
+            "UPDATE administration SET name='different'",
+            "INSERT INTO authority_external_id VALUES(42,'pvog_oe','second')",
+            "INSERT INTO authority SELECT 43,kind,name,name_norm,legal_form,street,plz,city,postal_address,
+             phone,fax,email,web,hours,erv_note,lat,lon,source,source_url,fetched_at,source_updated_at,valid_from,valid_to
+             FROM authority; INSERT INTO authority_external_id SELECT 43,scheme,value FROM authority_external_id",
+        ] {
+            db.execute_batch("SAVEPOINT drift")?;
+            db.execute_batch(sql)?;
+            assert!(candidate(stamp,&no_withdrawal)?.is_none(),"{sql}");
+            db.execute_batch("ROLLBACK TO drift; RELEASE drift")?;
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn union_counter_cannot_extend_to_another_service_or_area() -> Result<()> {
+        let data: Value = serde_json::from_str(DATA)?;
+        let group = &data["reviews"]["W001-Zeven"];
+        let rule = &group["offices"][2];
+        let mut bad = group.clone();
+        bad["areas"]["03357001"] = json!("033575406001");
+        assert!(validate(&bad).is_err());
+        let mut bad = group.clone();
+        bad["offices"][2]["role"] = json!("branch");
+        assert!(validate(&bad).is_err());
+        let db = Connection::open_in_memory()?;
+        db.execute_batch(include_str!("schema.sql"))?;
+        db.execute_batch("PRAGMA foreign_keys=OFF;
+            INSERT INTO authority(id,kind,name,name_norm,street,plz,city,phone,source,fetched_at)
+            VALUES(42,'sonstige','Zeven - BürgerService','zeven','Am Markt 4','27404','Zeven','04281 716-261','pvog','2026-12-23');
+            INSERT INTO authority_body(authority_id,body,body_key,source_name,evidence,observed_on)
+            VALUES(42,'Samtgemeinde Zeven','033575408','Zeven - BürgerService','[]','2026-12-23');
+            INSERT INTO authority_external_id VALUES(42,'pvog_oe','L100040.OE.365028405');
+            INSERT INTO competence(authority_id,kind,level,area,source)
+            VALUES(42,'buergeramt','gemeinde','03357057','pvog');")?;
+        assert!(desk(&db, rule, "03357057", "033575408057", WOHN)?.is_some());
+        assert!(desk(&db, rule, "03357057", "033575408057", ASYL[0])?.is_none());
+        assert!(desk(&db, rule, "03357057", "033575407057", WOHN)?.is_none());
+        assert!(desk(&db, rule, "03357013", "033575408013", WOHN)?.is_none());
+        db.execute("UPDATE competence SET rank=1", [])?;
+        assert!(desk(&db, rule, "03357057", "033575408057", WOHN)?.is_none());
+        Ok(())
     }
 
     #[test]

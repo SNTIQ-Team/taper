@@ -329,7 +329,7 @@ pub fn build(output: &Path, snapshots: &Path, at: Option<&str>) -> Result<Value>
     bodies::published::contacts(&tx, &sources)?;
     pvog::prune_asyl_edges(&tx, &stamp)?;
     dashless(&tx)?;
-    service_reviews::apply(&tx, &sources, &stamp)?;
+    service_reviews::apply(&tx, &sources, &withdrawn, &stamp)?;
     pvog::asyl_caveats(&tx)?;
     // A source-specific build can be inspected independently of a full institutional release.
     // The public version ID hashes these exact build_info values, including JSON layout.

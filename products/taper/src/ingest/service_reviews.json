@@ -28,15 +28,12 @@
         "03357010": "033575407010",
         "03357011": "033575404011",
         "03357012": "033575403012",
-        "03357013": "033575408013",
         "03357014": "033575404014",
         "03357015": "033575402015",
         "03357016": "033570016016",
         "03357017": "033575405017",
-        "03357018": "033575408018",
         "03357019": "033575405019",
         "03357020": "033575406020",
-        "03357021": "033575408021",
         "03357022": "033575406022",
         "03357023": "033575402023",
         "03357024": "033575401024",
@@ -71,8 +68,7 @@
         "03357053": "033575407053",
         "03357054": "033575401054",
         "03357055": "033575407055",
-        "03357056": "033575405056",
-        "03357057": "033575408057"
+        "03357056": "033575405056"
       },
       "classification": "branches",
       "select_for": [],
@@ -147,6 +143,97 @@
         }
       ]
     },
+    "A001-Zeven": {
+      "service": "asylblg_behoerde",
+      "areas": {
+        "03357013": "033575408013",
+        "03357018": "033575408018",
+        "03357021": "033575408021",
+        "03357057": "033575408057"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Die Samtgemeinde Zeven leitet Anträge nach dem AsylbLG an die Nebenstelle Bremervörde weiter. Für die Amtsallee 7 gilt laut Landkreis die PLZ 27432. Die Angabe auf der Seite der Samtgemeinde weicht ab. Bitte die Weiterleitung nicht mit der Zuständigkeit für alle Leistungen gleichsetzen. Für Leistungen nach dem AsylbLG führt der Landkreis Bremervörde, Rotenburg (Hopfengarten 2) und Zeven. Bitte den Standort vorab über asylleistungen@lk-row.de klären. Unterkunft und Heizung sind in §§ 1 und 2 der Heranziehungssatzung gesondert geregelt.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.389045042"
+          ],
+          "body": "03357",
+          "name": "Landkreis Rotenburg (Wümme) - Sozialamt - Dienststelle BRV",
+          "street": "Amtsallee 7",
+          "plz": "27432",
+          "city": "Bremervörde",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "L100040.LB.328382658@{ars}",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.389045031"
+          ],
+          "body": "03357",
+          "name": "Landkreis Rotenburg (Wümme) - Sozialamt - Dienststelle ROW",
+          "street": "Hopfengarten 2",
+          "plz": "27356",
+          "city": "Rotenburg (Wümme)",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "L100040.LB.328382658@{ars}",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.389045058"
+          ],
+          "body": "03357",
+          "name": "Sozialamt - Dienststelle Zeven Bremer Straße",
+          "street": "Bremer Str. 19",
+          "plz": "27404",
+          "city": "Zeven",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "L100040.LB.328382658@{ars}",
+          "role": "branch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lk-row.de/buergerservice/dienstleistungen/leistungen-nach-dem-asylbewerberleistungsgesetz-1082-0.html?myMedium=1&auswahl=0",
+          "observed_at": "2026-12-23T23:00:53.608847+00:00",
+          "sha256": "7720d4de38feb2d0c5ea374a464cbcc2e9b2e3300a3f0ddd35afd3091d0d8578"
+        },
+        {
+          "url": "https://www.lk-row.de/buergerservice/dienstleistungen/leistungen-nach-dem-asylbewerberleistungsgesetz-beantragen-900000258-0.html?myMedium=1&auswahl=0",
+          "observed_at": "2026-12-23T23:00:53.275750+00:00",
+          "sha256": "9e6e4e0e2fe137d65781753149ce1e870b675d6398de40469ab2b2aec08a1c34"
+        },
+        {
+          "url": "https://www.lk-row.de/medien/satzungen/900000039_heranziehungssatzung_ab_01.10.2025.pdf#page=1",
+          "observed_at": "2026-12-23T23:00:20.938037+00:00",
+          "sha256": "0d48caf1698263eda911df36cccd949aad3ddf76ff84de19143dacfb354d62ff"
+        },
+        {
+          "url": "https://www.lk-row.de/downloads/datei/Y2NlNmE5NGEwNjJiYzVhZTA0TitIbks0QkVvTnVNNE1URTdUeUNyMzZxNVpROEJmMm1zTFVaVkhPQkI5dEVYQW0vWTJGaVg4ZzVxc1NXdXl5d3NqUzBDeGhnZzR1Y1BBTkxZL3NoTUcrcm5MdEN5MzFBQWtwd3l3cDgyUkJxdXFRU3VORXZlYkR1M0tmSlpnYTluUEVyZWRwdFlJS2JHZ2ZWd3Fudz09#page=2",
+          "observed_at": "2026-12-23T23:00:21.658627+00:00",
+          "sha256": "472d0e1675ad70b7f5825987c804a22222d808735f8552bc0a08477dd9845419"
+        },
+        {
+          "url": "https://www.zeven.de/Rathaus/Seiten/Samtgemeinde-Zeven.html",
+          "observed_at": "2026-12-24T04:14:51.007937+01:00",
+          "sha256": "6a0a4e0c5fceaf63ecaf987a715f0bd5bcdc37e9397bef04a8bf2188cfe59887"
+        },
+        {
+          "url": "https://www.zeven.de/Rathaus/Dienstleistungen/Sozialhilfe-fuer-Asylbewerber-und-andere-Fluechtlinge.html",
+          "observed_at": "2026-12-24T04:13:34.575855+01:00",
+          "sha256": "6698ab9595d1ca6de0ccc43ca9516d1dd03fd4d159201375d8abb8ed80088092"
+        }
+      ]
+    },
     "W001": {
       "service": "wohngeldstelle",
       "areas": {
@@ -162,15 +249,12 @@
         "03357010": "033575407010",
         "03357011": "033575404011",
         "03357012": "033575403012",
-        "03357013": "033575408013",
         "03357014": "033575404014",
         "03357015": "033575402015",
         "03357016": "033570016016",
         "03357017": "033575405017",
-        "03357018": "033575408018",
         "03357019": "033575405019",
         "03357020": "033575406020",
-        "03357021": "033575408021",
         "03357022": "033575406022",
         "03357023": "033575402023",
         "03357024": "033575401024",
@@ -205,8 +289,7 @@
         "03357053": "033575407053",
         "03357054": "033575401054",
         "03357055": "033575407055",
-        "03357056": "033575405056",
-        "03357057": "033575408057"
+        "03357056": "033575405056"
       },
       "classification": "branches",
       "select_for": [],
@@ -263,6 +346,128 @@
           "url": "https://www.bremervoerde.de/rathaus-buergerservice/buergerservice/was-erledige-ich-wo-dienstleistungen/559-wohngeld",
           "observed_at": "2026-12-24T02:19:30.562160+01:00",
           "sha256": "7845bbb5fdddde583dcf7cd180aeff0ff476eabb235689e4da001d855b168867"
+        }
+      ]
+    },
+    "W001-Zeven": {
+      "service": "wohngeldstelle",
+      "areas": {
+        "03357013": "033575408013",
+        "03357018": "033575408018",
+        "03357021": "033575408021",
+        "03357057": "033575408057"
+      },
+      "classification": "branches",
+      "select_for": [],
+      "scope_de": "Die Samtgemeinde Zeven nennt die Nebenstelle des Landkreises in Bremervörde, Amtsallee 7. Für die Anschrift gilt laut Landkreis die PLZ 27432. Die Angabe auf der Seite der Samtgemeinde weicht ab. Der BürgerService im Rathausfoyer nimmt Wohngeldanträge zur Weiterleitung entgegen. Er entscheidet nicht über den Antrag. Der Landkreis führt beide Standorte. Rückfragen über wohngeld@lk-row.de oder 04261 983-4595.",
+      "offices": [
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.389045042"
+          ],
+          "body": "03357",
+          "name": "Landkreis Rotenburg (Wümme) - Sozialamt - Dienststelle BRV",
+          "street": "Amtsallee 7",
+          "plz": "27432",
+          "city": "Bremervörde",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100040.LB.8665924:L100040.OE.389045042",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.389045031"
+          ],
+          "body": "03357",
+          "name": "Landkreis Rotenburg (Wümme) - Sozialamt - Dienststelle ROW",
+          "street": "Hopfengarten 2",
+          "plz": "27356",
+          "city": "Rotenburg (Wümme)",
+          "level": "gemeinde",
+          "source": "pvog",
+          "ref": "pvog-wohngeld:L100040.LB.8665924:L100040.OE.389045031",
+          "role": "branch"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100040.OE.365028405"
+          ],
+          "body": "033575408",
+          "name": "Zeven - BürgerService",
+          "street": "Am Markt 4",
+          "plz": "27404",
+          "city": "Zeven",
+          "level": "gemeinde",
+          "source": "override",
+          "ref": "service-review:W001-Zeven:L100040.OE.365028405",
+          "role": "filing",
+          "additional_source": 5,
+          "filing_union": "033575408",
+          "contact": {
+            "source": 5,
+            "additional_sources": [
+              6,
+              4
+            ],
+            "phone": "04281 716-261",
+            "visiting_address": {
+              "street": "Am Markt 4",
+              "city": "Zeven",
+              "plz": "27404"
+            },
+            "scope": "Ausgabe und Annahme der Wohngeldformulare zur Weiterleitung im Rathausfoyer der Samtgemeinde Zeven."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lk-row.de/buergerservice/dienstleistungen/wohngeld-erstmalig-oder-neu-beantragen-1072-0.html?myMedium=1&auswahl=0",
+          "observed_at": "2026-12-23T23:03:08.683973+00:00",
+          "sha256": "5dec90d003dec162123b18d1ee601f95704e2a28cff8b46ff738d1705b02e84e"
+        },
+        {
+          "url": "https://www.lk-row.de/buergerservice/verwaltung/sozialamt-dienststelle-row-1332-23700.html?titel=Sozialamt+-+Dienststelle+ROW",
+          "observed_at": "2026-12-23T23:00:55.390587+00:00",
+          "sha256": "ab826da9f9bc06b297394fcf59e0bcc840d5c5c2cf8bfb082c7d04e41f65914f"
+        },
+        {
+          "url": "https://www.lk-row.de/buergerservice/verwaltung/sozialamt-dienststelle-brv-1333-23700.html?titel=Sozialamt+-+Dienststelle+BRV",
+          "observed_at": "2026-12-23T23:00:55.954449+00:00",
+          "sha256": "0b6f82a7432636e41d40c2c3cd5c19758817fe48b4909307b7f862610d5ee2b8"
+        },
+        {
+          "url": "https://www.bremervoerde.de/rathaus-buergerservice/buergerservice/was-erledige-ich-wo-dienstleistungen/559-wohngeld",
+          "observed_at": "2026-12-24T02:19:30.562160+01:00",
+          "sha256": "7845bbb5fdddde583dcf7cd180aeff0ff476eabb235689e4da001d855b168867"
+        },
+        {
+          "url": "https://www.zeven.de/Rathaus/Seiten/Samtgemeinde-Zeven.html",
+          "observed_at": "2026-12-24T04:14:51.007937+01:00",
+          "sha256": "6a0a4e0c5fceaf63ecaf987a715f0bd5bcdc37e9397bef04a8bf2188cfe59887"
+        },
+        {
+          "url": "https://www.zeven.de/Rathaus/Dienstleistungen/Wohngeld.html",
+          "observed_at": "2026-12-24T04:13:34.575467+01:00",
+          "sha256": "576db876dd11317e3607ed1f487b533c8be6ebb0f79978f4fa9d80e07fdd3c6e"
+        },
+        {
+          "url": "https://www.zeven.de/Rathaus/Aemter/Buergerservice.html",
+          "observed_at": "2026-12-24T04:14:51.007737+01:00",
+          "sha256": "d7b7b972940902e9fe7a60e36a60326376de8799c859256a9933a2134ea23703"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/sgb_1/__16.html",
+          "observed_at": "2026-12-24T00:55:54.301732+01:00",
+          "sha256": "10d91b2e2d473864e679226cfc489960f2087a5891a36d89c598ffed9de5c5e3"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/sgb_1/__26.html",
+          "observed_at": "2026-12-24T00:55:54.340491+01:00",
+          "sha256": "aa0d8a91077de0f3358c6a845130f0b13110d07323f024fbcd034221e6e36113"
         }
       ]
     },
@@ -3375,7 +3580,7 @@
       },
       "classification": "shared",
       "select_for": [],
-      "scope_de": "Für Friedrichskoog ist der Fachdienst 440 Soziales in Marne örtlicher Kontakt. Der PVOG führt am 24.12.2026 den Kreis und den Fachdienst 110 in Heide und Brunsbüttel. Der Haushalt 2025 nennt sechs örtliche Leistungsstellen. Bitte die Bearbeitung vorab mit dem Amt klären.",
+      "scope_de": "Für Friedrichskoog nennt der Zuständigkeitsfinder den Fachdienst 110 und die Kreisverwaltung Dithmarschen. Die allgemeine Kreisadresse ist gesondert ausgewiesen. Der Fachdienst führt Heide und Brunsbüttel, die Dienstleistung nennt die Anschrift in Heide. Örtlicher Kontakt bleibt der Fachdienst 440 Soziales in Marne. Der Haushalt 2025 nennt sechs lokale Leistungsstellen. Bitte die Bearbeitung vorab klären.",
       "offices": [
         {
           "external": [
@@ -3405,7 +3610,50 @@
           "level": "gemeinde",
           "source": "pvog",
           "ref": "L100012.LB.8970307@{ars}",
-          "role": "district"
+          "role": "parent"
+        },
+        {
+          "external": [
+            "pvog_oe",
+            "L100012.OE.265484014"
+          ],
+          "body": "01051",
+          "name": "Kreis Dithmarschen - Fachdienst 110 - Soziale Teilhabe - Standorte: Heide & Brunsbüttel",
+          "street": "Stettiner Straße 30",
+          "plz": "25746",
+          "city": "Heide",
+          "level": "gemeinde",
+          "source": "override",
+          "ref": "service-review:A025:L100012.OE.265484014",
+          "relisted_pvog": {
+            "lb": "L100012.LB.8970307",
+            "listing": 2,
+            "service_source": 6
+          },
+          "phone": "0481 97-0",
+          "fax": "0481 97-1499",
+          "email": "fd-soziale-teilhabe@dithmarschen.de",
+          "published_body": {
+            "name": "Kreis Dithmarschen",
+            "key": "01051"
+          },
+          "additional_source": 5,
+          "role": "service",
+          "contact": {
+            "source": 5,
+            "additional_sources": [
+              2,
+              6
+            ],
+            "email": "fd-soziale-teilhabe@dithmarschen.de",
+            "phone": "0481 97-0",
+            "visiting_address": {
+              "street": "Stettiner Straße 30",
+              "plz": "25746",
+              "city": "Heide"
+            },
+            "scope": "Der Zuständigkeitsfinder nennt für Friedrichskoog den Fachdienst 110 und die Kreisverwaltung. Für den Fachdienst mit Standorten in Heide und Brunsbüttel ist hier die Anschrift in Heide veröffentlicht. Den Termin und den konkreten Standort vorher klären."
+          }
         }
       ],
       "sources": [
@@ -3438,6 +3686,11 @@
           "url": "https://pvog.fitko.net/suchdienst/api/v5/organisationunits/detail?q=L100012.OE.265484014",
           "observed_at": "2026-12-24T01:52:11.859001+01:00",
           "sha256": "06af6e917330fe549fb71b36e5578622b03f9c45b9e94f311b85c0a49dfd9193"
+        },
+        {
+          "url": "https://pvog.fitko.net/suchdienst/api/v3/servicedescriptions/leikaid?leikaIds=99107029017000&ars=010515166034&withOrgIds=true&size=50&page=0",
+          "observed_at": "2026-12-24T01:20:57.049823+01:00",
+          "sha256": "9d1643ff015c9b054e1f85065e7249971c1bcedb272c9d59e7f3be5f9e08f5be"
         }
       ]
     },
@@ -9933,7 +10186,7 @@
       },
       "classification": "branches",
       "select_for": [],
-      "scope_de": "Bei Mietzuschuss außerhalb von Aachen-Mitte ist das Bezirksamt des Wohnbezirks anzusprechen. Beratung und abschließende Bearbeitung für Lastenzuschuss erfolgen ausschließlich in Aachen-Mitte, Hackländerstraße 1. Dort nennt die Stadt die Teams 56/420 und 56/430.",
+      "scope_de": "Für Mietzuschuss außerhalb von Aachen-Mitte ist das Bezirksamt des Wohnbezirks anzusprechen. Beratung und abschließende Bearbeitung für Lastenzuschuss erfolgen für die ganze Stadt in Aachen-Mitte, Hackländerstraße 1. In Brand werden dafür nur Vordrucke ausgegeben. Die Stadt nennt für Aachen-Mitte die Teams 56/420 und 56/430. Persönliche Vorsprache dort nur nach telefonischer Terminvereinbarung.",
       "offices": [
         {
           "external": [
@@ -9948,7 +10201,20 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-420",
-          "role": "service"
+          "role": "service",
+          "contact": {
+            "source": 8,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss für Aachen-Mitte, Lastenzuschuss für das gesamte Stadtgebiet. Persönliche Vorsprache nur mit vorheriger telefonischer Terminvereinbarung. Für Mietzuschuss außerhalb von Aachen-Mitte an das Bezirksamt des Wohnbezirks wenden.",
+            "visiting_address": {
+              "street": "Hackländerstraße 1",
+              "plz": "52064",
+              "city": "Aachen"
+            },
+            "email": "wohngeld@mail.aachen.de"
+          }
         },
         {
           "external": [
@@ -9963,7 +10229,20 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-430",
-          "role": "service"
+          "role": "service",
+          "contact": {
+            "source": 9,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss für Aachen-Mitte, Lastenzuschuss für das gesamte Stadtgebiet. Persönliche Vorsprache nur mit vorheriger telefonischer Terminvereinbarung. Für Mietzuschuss außerhalb von Aachen-Mitte an das Bezirksamt des Wohnbezirks wenden.",
+            "visiting_address": {
+              "street": "Hackländerstraße 1",
+              "plz": "52064",
+              "city": "Aachen"
+            },
+            "email": "wohngeld@mail.aachen.de"
+          }
         },
         {
           "external": [
@@ -9978,7 +10257,19 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-brand",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 1,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Brand. Für den Lastenzuschuss gibt Brand nur Vordrucke aus. Beratung und abschließende Bearbeitung in Aachen-Mitte.",
+            "visiting_address": {
+              "street": "Paul-Küpper-Platz 1",
+              "plz": "52078",
+              "city": "Aachen"
+            }
+          }
         },
         {
           "external": [
@@ -9993,7 +10284,19 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-eilendorf",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 2,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Eilendorf. Für den Lastenzuschuss an Aachen-Mitte wenden.",
+            "visiting_address": {
+              "street": "Heinrich-Thomas-Platz 1",
+              "plz": "52058",
+              "city": "Aachen"
+            }
+          }
         },
         {
           "external": [
@@ -10008,7 +10311,19 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-haaren",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 3,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Haaren. Für den Lastenzuschuss an Aachen-Mitte wenden.",
+            "visiting_address": {
+              "street": "Germanusstraße 32-34",
+              "plz": "52080",
+              "city": "Aachen"
+            }
+          }
         },
         {
           "external": [
@@ -10023,7 +10338,20 @@
           "level": "gemeinde",
           "source": "pvog",
           "ref": "pvog-wohngeld:L100002.LB.121394041:L100002.OE.194714998",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 4,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Kornelimünster/Walheim. Für den Lastenzuschuss an Aachen-Mitte wenden.",
+            "visiting_address": {
+              "street": "Schulberg 20",
+              "plz": "52058",
+              "city": "Aachen"
+            },
+            "email": "wohngeld-ba4@mail.aachen.de"
+          }
         },
         {
           "external": [
@@ -10038,7 +10366,20 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-laurensberg",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 5,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Laurensberg. Montag und Donnerstag nur nach telefonischer Terminvereinbarung. Für den Lastenzuschuss an Aachen-Mitte wenden.",
+            "visiting_address": {
+              "street": "Rathausstraße 12",
+              "plz": "52058",
+              "city": "Aachen"
+            },
+            "email": "wohngeld-ba5@mail.aachen.de"
+          }
         },
         {
           "external": [
@@ -10053,7 +10394,19 @@
           "level": "gemeinde",
           "source": "override",
           "ref": "service:aachen-richterich",
-          "role": "branch"
+          "role": "branch",
+          "contact": {
+            "source": 6,
+            "additional_sources": [
+              0
+            ],
+            "scope": "Mietzuschuss im Bezirk Richterich. Für den Lastenzuschuss an Aachen-Mitte wenden.",
+            "visiting_address": {
+              "street": "Roermonder Straße 559",
+              "plz": "52058",
+              "city": "Aachen"
+            }
+          }
         },
         {
           "external": [
@@ -10111,6 +10464,16 @@
           "url": "https://pvog.fitko.net/suchdienst/api/v2/organisationunits/titles?ars=053340002002&lbId=L100002.LB.121394041",
           "observed_at": "2026-12-24T01:23:53.121074+01:00",
           "sha256": "bae3f7bfe96fc83fd58e1e9d94bc232320e2f22823d961aad0b29df3d6b72d01"
+        },
+        {
+          "url": "https://serviceportal.aachen.de/suche/-/vr-bis-detail/einrichtung/47379/show",
+          "observed_at": "2026-12-24T03:52:04.482948+01:00",
+          "sha256": "5f167765e1f1465b824fb7e50c079b5612d46f0cdf864f7593d5b63eb02212b4"
+        },
+        {
+          "url": "https://serviceportal.aachen.de/de/suche/-/vr-bis-detail/einrichtung/5359780/show",
+          "observed_at": "2026-12-24T03:52:04.483224+01:00",
+          "sha256": "3c35f906fe615b4bd736a7c4074095b5f76f2dbfeee65af6063a11ebf1e99bed"
         }
       ]
     },

@@ -39,6 +39,54 @@ def main():
 
     w = "wohngeldstelle"
     a, g, n = "asylblg_behoerde", "asylblg_grund", "asylblg_analog"
+    # The Samtgemeinde accepts housing applications for forwarding. All
+    # county branches survive and the municipal desk never decides a case.
+    for ags in ("03357013","03357018","03357021","03357057"):
+        b = review(ags, w, [3247, 3249], intake=[3270])
+        desk = b["filing_offices"][0]
+        assert desk["street"] == "Am Markt 4"
+        assert desk["service_role"] == "filing" and desk["body"]["key"] == "033575408"
+        assert desk["service_contact"]["phone"] == "04281 716-261"
+        assert desk["service_contact"]["source"]["url"] == "https://www.zeven.de/Rathaus/Dienstleistungen/Wohngeld.html"
+        assert "Weiterleitung" in b["service_review"]["scope_de"]
+        assert any(o["id"] == 3247 and o["plz"] == "27432" for o in b["candidates"])
+        for kind in (a, g, n):
+            b = review(ags,kind,[3247,3249,3250])
+            assert "Samtgemeinde Zeven" in b["service_review"]["scope_de"]
+            assert "Bremervörde" in b["service_review"]["scope_de"]
+        assert not resolve(ags,"buergeramt").get("service_review")
+    for ags in ("03357001", "03357008", "03357039", "03357055"):
+        for kind,main in ((w,[3247,3249]),(a,[3247,3249,3250])):
+            b = review(ags,kind,main)
+            assert all("zeven.de/" not in x["url"] for x in b["service_review"]["sources"])
+
+    # A full listing for Friedrichskoog names both the general Kreis entry and
+    # Fachdienst 110 at the same address. Keep the local office in Marne too.
+    for kind in (a, g, n):
+        b = review("01051034", kind, [2221, 2248], other=[2222])
+        desk = next(o for o in b["candidates"] if o["id"] == 2221)
+        assert desk["name"].startswith("Kreis Dithmarschen - Fachdienst 110")
+        assert desk["body"]["key"] == "01051"
+        assert desk["service_contact"]["email"] == "fd-soziale-teilhabe@dithmarschen.de"
+        assert desk["service_contact"]["source"]["url"].endswith("detail?q=L100012.OE.265484014")
+        assert desk["service_contact"]["visiting_address"]["street"] == "Stettiner Straße 30"
+        assert any("ars=010515166034&lbId=L100012.LB.8970307" in s["url"]
+                   for s in desk["service_contact"]["additional_sources"])
+        assert b["related_offices"][0]["service_role"] == "parent"
+        assert any(o["id"] == 2248 and o["city"] == "Marne" for o in b["candidates"])
+
+    # Aachen has two different back-office teams at Hackländerstraße and six
+    # district desks. Brand provides forms only for the owner subsidy.
+    ac = review("05334002", w, [20367, 20369, 20371, 20373, 20377, 20378, 20384, 20385], other=[20366])
+    desks = {o["id"]: o for o in ac["candidates"]}
+    assert "Vordruck" in desks[20367]["service_contact"]["scope"]
+    assert "Lastenzuschuss" in desks[20367]["service_contact"]["scope"]
+    for i, unit in ((20384,"47379"), (20385,"5359780")):
+        specific = desks[i]["service_contact"]
+        assert specific["source"]["url"].endswith("/einrichtung/" + unit + "/show")
+        assert specific["email"] == "wohngeld@mail.aachen.de"
+        assert "Aachen-Mitte" in specific["scope"] and "Lastenzuschuss" in specific["scope"]
+    assert len({o["service_contact"]["source"]["url"] for o in ac["candidates"]}) == 8
     # Same body, distinct offices. No implicit default branch, even for one postcode.
     b = review("05711000", w, [20578, 20581, 20582], intake=[20579, 20580])
     assert len({o["street"] for o in b["candidates"] + b["filing_offices"]}) == 5
